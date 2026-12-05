@@ -5,5 +5,5 @@
 | Muhammad Afandi Hilmi Nurudin | 120102231400 | @ |
 | Ray Michael Surya  | 120102231400 | @ |
 | Mayra Nabila Kinasih | 12010223140052 | @mayranabilakin |
-| Aulia Dwi Rahmayani | 120102231400 | @ |
+| Aulia Dwi Rahmayani | 120102231400 | @ | @auliadwirahmayani |
 | Mushoyyamah Khasanah  | 120102231400 | @ |
