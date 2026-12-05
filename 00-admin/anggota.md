@@ -1,9 +1,9 @@
-* Kelompok 6
+# Kelompok 6
 
 | Nama | NIM | Akun GitHub |
 | :--- | :--- | :--- |
-|  | 120102231400 | @ |
-|  | 120102231400 | @ |
-|  | 120102231400 | @ |
-|  | 120102231400 | @ |
-|  | 120102231400 | @ |
+| Muhammad Afandi Hilmi Nurudin | 120102231400 | @ |
+| Ray Michael Surya  | 120102231400 | @ |
+| Mayra Nabila Kinasih | 12010223140052 | @mayranabilakin |
+| Aulia Dwi Rahmayani | 120102231400 | @ |
+| Mushoyyamah Khasanah  | 120102231400 | @ |
