@@ -1,14 +1,12 @@
 # Kelompok 6 – Lab Pemrograman
 
-Repositori ini berisi lima proyek pengembangan website yang dibuat sebagai bagian dari tugas mata kuliah Lab Pemrograman, Program Studi Bisnis Digital, Fakultas Ekonomika dan Bisnis, Universitas Diponegoro.
-
-Setiap proyek dikembangkan oleh satu anggota kelompok dengan mengangkat ide dan permasalahan yang berbeda dalam kehidupan sehari-hari, khususnya di lingkungan mahasiswa.
+Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 ide proyek sebagai bagian dari tugas mata kuliah Lab Pemrograman, Program Studi Bisnis Digital, Universitas Diponegoro.
 
 ## Daftar Proyek
 
 ### 1. Studora
 
-**Pengembang:** Kikin
+**Pengembang:** Mayra Nabila Kinasih
 
 Studora merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
 
@@ -20,19 +18,19 @@ StudySpot merupakan platform informasi dan ulasan tempat belajar, seperti kafe, 
 
 ### 3. BukuBalik
 
-**Pengembang:** Soyaa
+**Pengembang:** Mushoyyamah Khasanah
 
 BukuBalik merupakan platform jual beli dan pertukaran buku bekas, terutama buku kuliah dan buku referensi mahasiswa. Platform ini bertujuan mempermudah mahasiswa mendapatkan buku yang dibutuhkan dengan memanfaatkan buku yang sudah tidak digunakan.
 
 ### 4. MakanApaHariIni
 
-**Pengembang:** Fandi
+**Pengembang:** Muhammad Afandi Hilmi Nurudin
 
 MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga.
 
 ### 5. KantinOrder
 
-**Pengembang:** Ray
+**Pengembang:** Ray Michael Surya
 
 KantinOrder merupakan platform pemesanan makanan kantin secara online sebelum pembeli datang. Platform ini menyediakan daftar menu, pilihan waktu pengambilan, serta dasbor bagi penjual untuk mengelola pesanan.
 
