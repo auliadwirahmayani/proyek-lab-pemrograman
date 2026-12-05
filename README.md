@@ -1,6 +1,6 @@
 # Kelompok 6 – Lab Pemrograman
 
-Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 ide proyek sebagai bagian dari tugas mata kuliah Lab Pemrograman, Program Studi Bisnis Digital, Universitas Diponegoro.
+Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 list ide proyek 
 
 ## Daftar Proyek
 
