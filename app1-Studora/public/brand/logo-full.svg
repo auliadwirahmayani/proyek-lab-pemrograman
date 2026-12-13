@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64" role="img" aria-label="Studora">
+  <rect width="64" height="64" rx="14" fill="#0B6B52"/>
+  <path d="M42 20H26A8 8 0 0 0 26 36H38A8 8 0 0 1 38 52H22" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="44" font-family="'Plus Jakarta Sans','Inter',system-ui,sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5" fill="#14201B">Studora</text>
+</svg>

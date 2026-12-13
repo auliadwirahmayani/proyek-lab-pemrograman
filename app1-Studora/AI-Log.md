@@ -28,3 +28,13 @@
 - Hasil: harga Rp 15.000; biaya QRIS Rp 405 (terima Rp 14.595), QRIS Instant Rp 525 (terima Rp 14.475).
 - Keputusan teknis: harga peluncuran rendah karena belum ada ulasan; keputusan harga ada pada pemilik proyek, bukan data pasar.
 - Diperiksa manual: ya, pemilik menyetujui perubahan harga di chat.
+
+## Milestone 2 — Branding dan design system (14 Desember 2026)
+- AI/harness: Claude Code (aplikasi desktop), model Claude Sonnet 5.5
+- Tujuan penggunaan AI: menyusun identitas visual (logo SVG, palet, font, bentuk, nada tulisan) dan design tokens.
+- Prompt penting: "Kerjakan Milestone 2 (branding dan design system)"; jawaban pemilik atas pertanyaan: kesan "bersih dan minimalis", nada "netral sopan (Anda)".
+- File dibuat/diubah: public/brand/logo-mark.svg, logo-full.svg, logo-mark-white.svg, favicon.svg, docs/design-system.md, AI-Log.md
+- Hasil: palet hijau tunggal di atas putih, font Plus Jakarta Sans + Inter, radius 6/10/16, skala spasi 4 px, skala teks 12-40 px. Kontras semua pasangan teks/latar utama dihitung dengan rumus WCAG: semua di atas 4,5:1. Logo dirender dengan Edge headless pada 96, 32, 24, 16 px dan tetap terbaca.
+- Kendala dan solusi: kombinasi teks gelap di atas hijau utama hanya 2,59:1, jadi dilarang dan diganti teks putih (6,48:1). Warna garis input `#8FA39A` hanya 2,67:1 terhadap putih, jadi garis input memakai warna muted. Wordmark di logo-full.svg masih berupa teks (bergantung font); perlu diubah ke path untuk materi cetak.
+- Keputusan teknis: satu warna aksen hijau (mengingatkan pada spreadsheet, tidak generik seperti ungu gradasi). Alternatif ditolak: (1) palet hangat oranye/kuning, ditolak karena pemilik memilih minimalis dan oranye pada putih sulit mencapai kontras 4,5:1 untuk teks; (2) ikon grid/tabel sebagai logo, ditolak karena detail garis hilang pada 32 px dan terlalu mirip ikon spreadsheet umum; (3) maskot, ditolak karena opsional dan tidak sesuai kesan minimalis; (4) font display dekoratif, ditolak karena menurunkan keterbacaan dan menambah beban muat. Anti-Slop belum terpasang dari sesi ini (perintah /plugin diketik pengguna sendiri). Pen.dev tidak dipakai di sini (dijadwalkan Milestone 3).
+- Diperiksa manual: sebagian. Kontras dihitung dengan skrip dan logo dilihat pada tangkapan layar; kesan visual akhir belum dinilai pemilik.
