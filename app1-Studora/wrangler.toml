@@ -1,0 +1,6 @@
+# Konfigurasi Cloudflare Pages untuk Semestar.
+# Rahasia (API key Sumopod, Resend, secret webhook) TIDAK ditulis di sini:
+# lokal di .dev.vars, online di Settings > Variables and Secrets di dashboard Cloudflare.
+name = "semestar"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"

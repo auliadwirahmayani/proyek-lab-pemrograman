@@ -1,5 +1,7 @@
 # Keputusan Teknis
 
+Catatan: proyek berganti nama dari Studora ke **Semestar** di Milestone 4 (lihat poin 6).
+
 Tanggal riset: 14 Desember 2026. Batas paket gratis bisa berubah; cek ulang sebelum peluncuran.
 
 | Lapisan | Keputusan | Alasan | Sumber |
@@ -15,7 +17,7 @@ Tanggal riset: 14 Desember 2026. Batas paket gratis bisa berubah; cek ulang sebe
 
 ## Batas paket gratis (hasil riset)
 
-| Layanan | Batas gratis | Dampak untuk Studora |
+| Layanan | Batas gratis | Dampak untuk Semestar |
 |---|---|---|
 | Pages Functions | Berbagi kuota Workers Free: 100.000 request per hari, reset 00.00 UTC. Aset statis gratis dan tak terbatas. | Cukup untuk toko kecil; hanya checkout, webhook, dan download yang memanggil Function. |
 | Pages | 20.000 file per project, 500 build per bulan. | Aman. |
@@ -25,8 +27,11 @@ Tanggal riset: 14 Desember 2026. Batas paket gratis bisa berubah; cek ulang sebe
 
 ## Catatan dan risiko
 
-1. **Pages vs Workers:** dokumentasi Cloudflare menyarankan proyek baru memakai Workers (dengan static assets). Keputusan final di Milestone 4 setelah cek langkah setup terbaru. Struktur kode dibuat tidak terikat ke salah satunya.
+1. **Pages vs Workers (diputuskan di Milestone 4, 14 Desember 2026): Cloudflare Pages.** Dokumentasi Cloudflare menyarankan proyek baru memakai Workers dan menyebut fitur baru difokuskan ke Workers, tetapi Pages tetap didukung dan sudah punya semua yang dibutuhkan Semestar (Functions, D1, R2, secret, root directory untuk monorepo, build watch paths). Pages dipilih karena kriteria roadmap meminta URL pages.dev dan folder `functions/`. Website dibuat statis (Astro `output: "static"`) dan kode server ditulis di `functions/` tanpa adapter, jadi pindah ke Workers nanti hanya mengganti cara deploy dan pembungkus fungsi, bukan halaman. Sumber: [Workers best practices](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/), [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/), [Pages monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/), [Build watch paths](https://developers.cloudflare.com/pages/configuration/build-watch-paths/).
+   - **Repo bersama:** aplikasi GitHub "Cloudflare Workers and Pages" harus dipasang oleh pemilik repo (akun auliadwirahmayani), dengan repo `proyek-lab-pemrograman` dicentang di Repository access. Satu repo juga tidak boleh dihubungkan ke dua akun Cloudflare berbeda, jadi anggota lain yang ingin deploy dari repo yang sama perlu dikoordinasikan. Sumber: [GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/), [Troubleshooting](https://developers.cloudflare.com/pages/configuration/git-integration/troubleshooting/).
+   - **Pengaturan project:** Root directory `app1-Studora`, build command `npm run build`, output `dist`, build watch paths include `app1-Studora/*`, supaya push anggota lain tidak membangun ulang Semestar.
 2. **Webhook sebagai satu-satunya sumber status** karena belum ada endpoint cek status (lihat `sumopod-notes.md`). Webhook harus idempoten dan diverifikasi.
 3. **Domain pengirim Resend:** perlu dicek apakah pengiriman ke pembeli sungguhan mensyaratkan domain terverifikasi. Belum diverifikasi di riset ini; periksa di Milestone 10.
 4. **Link website untuk KYC Sumopod** menuntut situs sudah online (lihat `sumopod-notes.md`).
 5. Rahasia (API key, secret webhook, kunci Resend) hanya di `.dev.vars` dan secret Cloudflare, tidak di repo.
+6. **Nama dan alamat website (Milestone 4):** alamat `studora.pages.dev` sudah dipakai project Cloudflare orang lain, dan pencarian web menemukan beberapa produk pelajar bernama Studora (salah satunya aplikasi belajar AI di App Store). Pemilik memutuskan ganti nama menjadi **Semestar** (semester + star; bintangnya Dora). Alamat resmi: `https://semestar.pages.dev`. Project lama `studora-2no.pages.dev` hanya percobaan pertama. Pencarian "Semestar" tidak menemukan produk dengan nama sama, tetapi itu baru satu kali pencarian web, bukan cek merek dagang (PDKI).

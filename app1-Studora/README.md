@@ -1,8 +1,8 @@
-# STUDORA
+# SEMESTAR
 
 *Organize Your College Life.*
 
-Studora adalah toko digital yang menjual template produktivitas untuk pelajar dan mahasiswa dalam bentuk spreadsheet (Excel dan Google Sheets). Pembeli tidak perlu membuat akun: pilih produk, isi nama dan email, bayar lewat QRIS, lalu terima akses download yang aman.
+Semestar (sebelumnya bernama Studora) adalah toko digital yang menjual template produktivitas untuk pelajar dan mahasiswa dalam bentuk spreadsheet (Excel dan Google Sheets). Pembeli tidak perlu membuat akun: pilih produk, isi nama dan email, bayar lewat QRIS, lalu terima akses download yang aman.
 
 **Pengembang:** Mayra Nabila Kinasih (Kelompok 6, Lab Pemrograman)
 
@@ -14,14 +14,37 @@ Studora adalah toko digital yang menjual template produktivitas untuk pelajar da
 4. StudyFlow
 5. Student Bundle
 
-## Rencana teknologi
+## Teknologi
 
-Astro atau React + Vite, Cloudflare Pages + Functions, D1, R2, Resend, dan Sumopod Managed Payment. Keputusan final dicatat di `docs/` pada Milestone 1.
+Astro 7 (output statis) + Tailwind CSS 4, Cloudflare Pages + Pages Functions (folder `functions/`), D1, R2, Resend, dan Sumopod Managed Payment. Alasan setiap pilihan ada di `docs/keputusan-teknis.md`.
+
+Website contoh: https://semestar.pages.dev
+
+Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, karena alamat `studora.pages.dev` sudah dipakai orang lain dan ada beberapa aplikasi pelajar lain bernama Studora. Nama folder `app1-Studora` tetap, karena folder ini bagian dari repo kelompok. Logo di `public/brand/` masih bertuliskan STUDORA sampai dibuat ulang.
 
 ## Status
 
-Milestone 0: persiapan repository. Belum ada kode aplikasi.
+Milestone 4: project Astro sudah berjalan dan halaman contoh sudah online. Deploy masih manual dari laptop; deploy otomatis setiap push menunggu izin aplikasi Cloudflare di repo kelompok.
 
 ## Cara menjalankan
 
-Akan ditambahkan setelah project dibuat (Milestone 4).
+Butuh Node.js 22.23 atau lebih baru (versi yang dipakai tercatat di `.node-version`). Semua perintah dijalankan dari folder `app1-Studora`.
+
+| Perintah | Fungsi |
+|---|---|
+| `npm install` | Memasang semua paket (sekali saja, atau setelah `package.json` berubah) |
+| `npm run dev` | Menjalankan website di http://localhost:4321 (tanpa folder `functions/`) |
+| `npm run build` | Membuat versi siap online di folder `dist/` |
+| `npm run pages:dev` | Menjalankan hasil build beserta `functions/` seperti di Cloudflare, di http://localhost:8788 (jalankan `npm run build` dulu) |
+| `npm run lint` | Mengecek kode dengan ESLint |
+| `npm run format` | Merapikan kode dengan Prettier |
+| `npm run deploy` | Build lalu upload ke Cloudflare Pages (perlu `npx wrangler login` sekali) |
+
+## Struktur folder
+
+- `src/`: halaman, layout, dan gaya (token warna di `src/styles/global.css`).
+- `functions/`: kode server (Cloudflare Pages Functions). Contoh: `functions/api/health.ts` untuk `/api/health`.
+- `db/`: skema dan migrasi D1 (diisi nanti).
+- `public/`: file yang disajikan apa adanya (logo, favicon).
+- `docs/`: catatan keputusan, design system, dan desain halaman.
+- `wrangler.toml`: pengaturan Cloudflare Pages. Rahasia tidak boleh ditulis di sini; simpan di `.dev.vars` (lokal) dan secret Cloudflare.
