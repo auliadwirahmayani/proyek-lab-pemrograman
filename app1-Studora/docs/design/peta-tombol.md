@@ -1,0 +1,186 @@
+# Peta Tombol dan Halaman Studora
+
+Dibuat untuk Milestone 3. Syarat selesainya: **setiap tombol punya halaman tujuan atau aksi yang jelas.** Desain halamannya ada di `STUDORA.pen`, halaman *Milestone 3 · Wireframe & UI*. Gambar ekspornya ada di folder ini (lihat `README.md`).
+
+Cara membaca tabel:
+- **Tujuan** berupa alamat (`/checkout`) berarti tombol itu membuka halaman lain.
+- **Aksi** berarti tombol itu melakukan sesuatu di halaman yang sama, misalnya menghapus barang.
+- Alamat bertanda `[nomor]` atau `[token]` diisi otomatis oleh sistem.
+
+## Daftar halaman
+
+| No | Halaman | Alamat | Satu `<h1>` |
+|---|---|---|---|
+| 1 | Beranda | `/` | Kuliah lebih teratur, mulai dari satu template. |
+| 2 | Katalog | `/template` | Template Studora |
+| 3 | Detail produk | `/template/[slug]` (`taskflow`, `gradeflow`, `moneyflow`) | Nama template, misalnya TaskFlow |
+| 4 | Keranjang | `/keranjang` | Keranjang |
+| 5 | Checkout | `/checkout` | Checkout |
+| 6 | Status pesanan (bayar) | `/pesanan/[nomor]` | Berubah sesuai status (lihat bagian 6) |
+| 7 | Unduh file | `/unduh/[token]` | File template kamu |
+| 8 | Cek pesanan | `/cek-pesanan` | Cek Pesanan |
+| 9 | Kebijakan | `/kebijakan` | Kebijakan Studora |
+
+## 0. Bagian yang ada di semua halaman
+
+### Header
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Logo Studora | `/` |
+| Template | `/template` |
+| Cara Beli | `/#cara-beli` (bagian Cara Beli di beranda) |
+| Cek Pesanan | `/cek-pesanan` |
+| Keranjang (ikon tas + jumlah barang) | `/keranjang` |
+| Ikon keranjang (HP saja, 44 px) | `/keranjang` |
+| Menu (HP saja, ikon garis tiga, 44 px) | Aksi: membuka panel menu berisi Template, Cara Beli, Cek Pesanan, Keranjang (desain: `UI HP · Panel Menu terbuka`) |
+| Tutup ✕ (di panel menu HP) | Aksi: menutup panel menu. Memilih salah satu menu juga menutup panel. |
+
+### Footer
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Kebijakan Privasi | `/kebijakan#privasi` |
+| Syarat Pembelian | `/kebijakan#syarat` |
+| Kebijakan Refund | `/kebijakan#refund` |
+| Cek Pesanan | `/cek-pesanan` |
+| Hubungi Kami | Aksi: membuka aplikasi email (`mailto:`) ke email toko. **Alamat email toko belum ada**, diisi di Milestone 13. |
+
+## 1. Beranda `/`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+Urutan bagian: Hero → **Pilih template** (jejeran 3 template, langsung terlihat saat menggulir) → Cara beli → Sudah pernah beli? → Footer. Tidak ada bagian "Segera hadir".
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Lihat Template (tombol utama, kuning) | `#template` (gulir ke Pilih template) |
+| Cara Beli (tombol kedua) | `#cara-beli` (gulir ke bagian Cara Beli) |
+| Jeda animasi (desktop saja) | Aksi: menghentikan atau melanjutkan Dora dan titik halftone (`aria-pressed`) |
+| Kartu TaskFlow / GradeFlow / MoneyFlow (seluruh kartu) | `/template/taskflow`, `/template/gradeflow`, `/template/moneyflow` |
+| Lihat Detail (di tiap kartu) | Halaman detail template itu |
+| Cek Pesanan (bagian "Sudah pernah beli?") | `/cek-pesanan` |
+
+## 2. Katalog `/template`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Kartu TaskFlow / GradeFlow / MoneyFlow (seluruh kartu) | `/template/[slug]` template itu |
+| Lihat Detail (di tiap kartu) | `/template/[slug]` template itu |
+
+Tiga template tampil berjejer. StudyFlow dan Student Bundle tidak ditampilkan sama sekali sampai siap dijual.
+
+## 3. Detail produk `/template/[slug]`
+
+Satu rancangan dipakai untuk ketiga template. Contoh di desain: TaskFlow.
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Gambar kecil pratinjau | Aksi: mengganti gambar besar |
+| Beli Sekarang (tombol utama) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/checkout` |
+| Masukkan Keranjang (tombol kedua) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/keranjang` |
+| Kebijakan Refund | `/kebijakan#refund` |
+| Template (jejak halaman "Template › TaskFlow" di atas judul) | `/template` |
+
+## 4. Keranjang `/keranjang`
+
+Bisa berisi lebih dari satu template (contoh di desain: TaskFlow + GradeFlow). Produk digital, jadi jumlahnya selalu 1 per template (tidak ada tombol tambah/kurang).
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Nama produk | `/template/[slug]` template itu |
+| Hapus | Aksi: mengeluarkan produk dari keranjang |
+| Lanjut ke Checkout (tombol utama) | `/checkout` |
+| Lihat Template Lain | `/template` |
+| **Keadaan kosong:** Lihat Template | `/template` |
+
+## 5. Checkout `/checkout`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Kolom Nama, Email | Isian. Pesan galat muncul di bawah kolom bila kosong atau salah format. |
+| Kotak centang "Saya sudah membaca Kebijakan Refund" | Aksi: wajib dicentang sebelum bayar |
+| Tautan "Kebijakan Refund" | `/kebijakan#refund` (tab baru, supaya isian tidak hilang) |
+| Bayar dengan QRIS (tombol utama) | Aksi: membuat pesanan, lalu membuka halaman bayar QRIS milik Sumopod (`payment_link_url`). Setelah bayar, Sumopod mengembalikan pembeli ke `/pesanan/[nomor]`. |
+| Ubah Keranjang | `/keranjang` |
+
+Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email, atau centang refund belum lengkap.
+
+## 6. Status pesanan `/pesanan/[nomor]`
+
+Satu alamat, empat tampilan. Status selalu ditulis dengan kata, bukan hanya warna (lihat `design-system.md` bagian 2).
+
+### 6a. Menunggu bayar (pending)
+
+`<h1>`: "Menunggu pembayaran"
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Bayar dengan QRIS (tombol utama) | Halaman bayar QRIS Sumopod (`payment_link_url`) |
+| Salin nomor pesanan | Aksi: menyalin nomor pesanan |
+| Perbarui Status | Aksi: memuat ulang halaman ini untuk melihat status terbaru |
+
+Batas waktu bayar ditulis jelas: 24 jam setelah pesanan dibuat (sesuai `sumopod-notes.md`).
+
+### 6b. Lunas (paid)
+
+`<h1>`: "Pembayaran berhasil"
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Unduh File (tombol utama) | `/unduh/[token]` |
+| Salin nomor pesanan | Aksi: menyalin nomor pesanan |
+| Kembali ke Beranda | `/` |
+
+### 6c. Gagal (failed)
+
+`<h1>`: "Pembayaran gagal"
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Coba Bayar Lagi (tombol utama) | `/checkout` (nama dan email terisi lagi dari pesanan ini) |
+| Hubungi Kami | Aksi: `mailto:` email toko, subjek berisi nomor pesanan |
+
+### 6d. Kedaluwarsa (expired)
+
+`<h1>`: "Waktu bayar habis"
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Pesan Lagi (tombol utama) | `/checkout` (nama dan email terisi lagi) |
+| Lihat Template | `/template` |
+
+## 7. Unduh file `/unduh/[token]`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Unduh [nama template] (.xlsx) (satu tombol per template yang dibeli) | Aksi: mengunduh file itu dari penyimpanan privat lewat token |
+| Cara membuka di Google Sheets | `#google-sheets` (gulir ke langkah singkat di halaman yang sama) |
+| Cek Pesanan | `/cek-pesanan` |
+
+**Keadaan tautan tidak berlaku** (token salah atau pesanan belum lunas): `<h1>` "Tautan unduhan tidak berlaku", tombol "Cek Pesanan" → `/cek-pesanan`.
+
+## 8. Cek pesanan `/cek-pesanan`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Kolom Email, Nomor pesanan | Isian |
+| Cek Pesanan (tombol utama) | Aksi: mencari pesanan. Jika cocok, membuka `/pesanan/[nomor]`. Jika tidak, pesan galat di halaman yang sama. |
+
+Pesan galat: "Pesanan tidak ditemukan. Periksa lagi email dan nomor pesanan di email konfirmasi kamu."
+
+## 9. Kebijakan `/kebijakan`
+
+| Tombol / tautan | Tujuan / aksi |
+|---|---|
+| Privasi / Syarat Pembelian / Refund (daftar isi samping, desktop; pilihan di atas, HP) | `#privasi`, `#syarat`, `#refund` |
+| Hubungi Kami | Aksi: `mailto:` email toko |
+
+Isi refund masih **usulan** (`fitur.md`) dan diberi tanda "Draf" di desain sampai pemilik menyetujuinya.
+
+## Hal yang belum pasti
+
+- **Halaman bayar QRIS:** desain ini memakai halaman bayar milik Sumopod (`payment_link_url`). Jika respons Sumopod ternyata hanya memberi `payment_code`, kode QR digambar sendiri di halaman 6a. Dipastikan saat uji sandbox (Milestone 10).
+- **Email toko** untuk "Hubungi Kami" belum ada.
+- **Isi template** (nama lembar, tangkapan layar TaskFlow, GradeFlow, MoneyFlow) menunggu file produk asli (Milestone 13). Di desain ditandai sebagai tempat gambar.
+- **Harga GradeFlow dan MoneyFlow** belum ditetapkan pemilik. Desain sementara memakai Rp 15.000, sama dengan TaskFlow.

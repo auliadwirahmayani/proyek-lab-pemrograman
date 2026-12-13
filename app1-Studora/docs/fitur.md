@@ -2,11 +2,11 @@
 
 ## Produk peluncuran
 
-Hanya **TaskFlow** (template spreadsheet pengelola tugas kuliah). GradeFlow, MoneyFlow, StudyFlow, dan Student Bundle ditampilkan sebagai "Segera hadir" tanpa tombol beli.
+**TaskFlow, GradeFlow, dan MoneyFlow** (diubah pemilik di Milestone 3, 14 Desember 2026; sebelumnya hanya TaskFlow). Ketiganya tampil berjejer di beranda dan katalog dan bisa dibeli. StudyFlow dan Student Bundle belum ditampilkan sama sekali (tidak ada bagian "Segera hadir"). Konsekuensi: file GradeFlow dan MoneyFlow harus siap di Milestone 13, dan keranjang bisa berisi lebih dari satu template.
 
 ## Harga
 
-**Rp 15.000** per TaskFlow (harga peluncuran). Ini asumsi awal, belum diuji ke pasar; bisa dinaikkan setelah ada pembeli dan ulasan.
+**Rp 15.000** per TaskFlow (harga peluncuran). Harga GradeFlow dan MoneyFlow belum ditetapkan; desain Milestone 3 sementara memakai Rp 15.000. Ini asumsi awal, belum diuji ke pasar; bisa dinaikkan setelah ada pembeli dan ulasan.
 
 | Metode | Biaya | Diterima penjual | Potongan |
 |---|---|---|---|

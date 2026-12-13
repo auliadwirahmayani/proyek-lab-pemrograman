@@ -116,7 +116,7 @@ Bayangan selalu keras (tanpa blur) dan jatuh ke kanan-bawah. Tidak ada gradasi u
   - Hover: naik 2 px, bayangan menjadi `shadow-lg`.
   - Ditekan: bayangan 0, tombol turun 3 px.
 - **Tombol kedua:** sama, dengan latar putih. Di atas kobalt, tombol kobalt memakai teks putih dan hover `kobalt-700`.
-- **Label tombol hero:** "Lihat TaskFlow" dan "Cara Beli". Jangan pakai label untuk fitur yang belum ada (misalnya "Lihat Demo").
+- **Label tombol hero:** "Lihat Template" (gulir ke jejeran 3 template) dan "Cara Beli". Semula "Lihat TaskFlow"; diganti di Milestone 3 karena sekarang ada 3 template. Jangan pakai label untuk fitur yang belum ada (misalnya "Lihat Demo").
 - **Fokus keyboard:** garis luar 3 px `kobalt-600` dengan jarak 2 px. Di atas kobalt, garisnya kuning. Garis fokus tidak boleh dihapus.
 - **Nonaktif:** latar `disabled-bg`, teks `disabled-ink`, garis `border-subtle`, tanpa bayangan.
 - **Input:** garis 2 px ink, radius md, label di atas, pesan galat merah di bawah.
