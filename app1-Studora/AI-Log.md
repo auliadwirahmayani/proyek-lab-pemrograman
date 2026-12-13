@@ -9,3 +9,13 @@
 - Kendala dan solusi: izin push baru terbukti saat push pertama (dry-run tidak cukup sebagai bukti).
 - Keputusan teknis: memakai AI-Log.md yang sudah ada, bukan LOG-AI.md, agar tidak ada dua log. Perintah git yang dijalankan: git pull, git status, git add app1-Studora, git commit, git push.
 - Diperiksa manual: ya, remote, branch, dan identitas commit dicek lewat git remote -v, git branch, git config.
+
+## Milestone 1 — Riset, keputusan teknis, dan validasi akses Sumopod (14 Desember 2026)
+- AI/harness: Claude Code (aplikasi desktop), model Claude Sonnet 5.5
+- Tujuan penggunaan AI: membaca dua screenshot dashboard Sumopod, meriset batas paket gratis (Cloudflare Pages/D1/R2, Resend), dan menyusun dokumen docs/.
+- Prompt penting: "TaskFlow dulu, harga kamu usulkan aja"
+- File dibuat/diubah: docs/keputusan-teknis.md, docs/fitur.md, docs/sumopod-notes.md
+- Hasil: akses Managed Payment terbukti; KYC Live terbuka untuk Individual; ditemukan metode QRIS Instant (koreksi roadmap). Harga usulan Rp 25.000 untuk TaskFlow.
+- Kendala dan solusi: dokumentasi Sumopod tidak memuat skema respons, endpoint status, dan batas nominal; dicatat sebagai "belum jelas". Screenshot tidak di-commit karena menampilkan 4 karakter terakhir API key.
+- Keputusan teknis: peluncuran hanya TaskFlow; harga dan refund adalah usulan AI yang belum diuji ke pasar. Pages vs Workers diputuskan di Milestone 4. Sumber: developers.cloudflare.com (Pages, D1, R2) dan resend.com/pricing, dibaca lewat pencarian web, bukan lewat akun.
+- Diperiksa manual: sebagian. Screenshot dashboard dilihat pemilik; angka batas gratis belum dicek langsung di halaman resmi oleh manusia.
