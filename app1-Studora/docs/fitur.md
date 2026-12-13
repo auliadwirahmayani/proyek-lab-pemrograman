@@ -6,16 +6,16 @@ Hanya **TaskFlow** (template spreadsheet pengelola tugas kuliah). GradeFlow, Mon
 
 ## Harga
 
-**Rp 25.000** per TaskFlow. Ini asumsi awal, belum diuji ke pasar; bisa diubah sebelum peluncuran.
+**Rp 15.000** per TaskFlow (harga peluncuran). Ini asumsi awal, belum diuji ke pasar; bisa dinaikkan setelah ada pembeli dan ulasan.
 
 | Metode | Biaya | Diterima penjual | Potongan |
 |---|---|---|---|
-| QRIS (0,7% + Rp 300) | Rp 475 | Rp 24.525 | 1,9% |
-| QRIS Instant (1,5% + Rp 300) | Rp 675 | Rp 24.325 | 2,7% |
+| QRIS (0,7% + Rp 300) | Rp 405 | Rp 14.595 | 2,7% |
+| QRIS Instant (1,5% + Rp 300) | Rp 525 | Rp 14.475 | 3,5% |
 
-Catatan: penarikan dana dikenai Rp 2.500 per permintaan (minimum contoh Rp 12.500), jadi tarik setelah beberapa penjualan terkumpul, bukan per transaksi.
+Catatan: penarikan dana dikenai Rp 2.500 per permintaan (minimum contoh Rp 12.500). Menarik setelah 1 penjualan menghilangkan sekitar 17%; menunggu sekitar 10 penjualan (sekitar Rp 146.000) hanya sekitar 1,7%. Jadi tarik setelah beberapa penjualan terkumpul.
 
-Alasan angka Rp 25.000: cukup murah untuk pembelian spontan mahasiswa, dan biaya tetap Rp 300 masih hanya sekitar 1,2% dari harga. Template serupa di marketplace umumnya di kisaran puluhan ribu rupiah (perkiraan, belum diverifikasi).
+Alasan Rp 15.000: produk pertama belum punya ulasan, jadi harga rendah memudahkan pembelian awal. Menaikkan harga nanti lebih mudah daripada menurunkannya. Biaya tetap Rp 300 menjadi sekitar 2% dari harga. Perbandingan dengan template serupa di marketplace belum diverifikasi.
 
 ## Kebijakan refund (usulan)
 
