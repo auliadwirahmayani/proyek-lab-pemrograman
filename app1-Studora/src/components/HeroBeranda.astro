@@ -1,92 +1,83 @@
 ---
 import Container from "./Container.astro";
 import Button from "./Button.astro";
-import Icon from "./Icon.astro";
 
 // Hero beranda yang bergerak (docs/design-system.md bagian 7 dan 7a).
+// Bentuknya kotak biru bersudut bulat selebar isi halaman (keputusan pemilik
+// di Milestone 6: hero selebar layar terasa terlalu lebar di layar besar).
 // Lapisan dari belakang ke depan:
-// 1. Kanvas halftone (WebGL, shader docs/shaders/halftone.glsl). Kanvas ini
-//    ditarik ke atas sampai menutupi header kobalt, jadi titik bisa muncul di
-//    belakang tombol menu (HP). Isi header tetap di depan (Header.astro: z-10).
+// 1. Kanvas halftone (WebGL, shader docs/shaders/halftone.glsl).
 // 2. Panggung Tara: Tara menggelinding dari kanan lalu memudar sebelum tulisan.
 // 3. Tulisan dan tombol (z-10).
 // Aturan:
 // - Desktop/tablet: titik bergelombang di kanan tulisan, membesar dekat kursor.
-//   Tombol "Jeda animasi" (aria-pressed) menghentikan Tara dan titik.
-// - HP (≤ 480 px): tanpa Tara, tanpa animasi, tanpa tombol jeda; titik diam
-//   hanya di pojok kanan atas.
-// - prefers-reduced-motion: mulai dalam keadaan dijeda (Tara diam di kanan,
-//   titik digambar sekali). Pengunjung tetap bisa menekan tombol untuk memutar.
+// - HP (≤ 480 px): tanpa Tara dan tanpa animasi; titik diam hanya di pojok
+//   kanan atas kotak.
+// - prefers-reduced-motion: Tara diam di kanan, titik digambar sekali.
 // - Tanpa JavaScript atau tanpa WebGL: hero tetap biru polos dan bisa dipakai.
+// - Tidak ada tombol "Jeda animasi" (keputusan pemilik di Milestone 6, walau
+//   WCAG 2.2.2 dan aturan Anti-Slop R-39 memintanya; lihat AI-Log M6).
 // Hemat untuk HP: titik HP yang diam digambar dengan kanvas 2D biasa (rumus
 // sama dengan shader), jadi WebGL tidak dinyalakan sama sekali di HP.
 // WebGL dan Tara baru dinyalakan setelah halaman dan font selesai dimuat.
 ---
 
-<section data-hero class="relative bg-kobalt-600 text-putih">
-  <div
-    data-hero-latar
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 -top-16 bottom-0 md:-top-[76px]"
+<Container class="pt-4 md:pt-6">
+  <section
+    data-hero
+    class="relative overflow-hidden rounded-xl border-2 border-ink bg-kobalt-600 text-putih"
   >
-    <canvas
-      data-hero-kanvas
-      class="block size-full max-[480px]:hidden"
-    ></canvas>
-    <canvas
-      data-hero-kanvas-hp
-      class="block size-full min-[481px]:hidden"
-    ></canvas>
-  </div>
-
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 overflow-hidden max-[480px]:hidden"
-  >
-    <img
-      data-hero-tara
-      src="/brand/logo-mark.svg"
-      alt=""
-      width="130"
-      height="128"
-      class="absolute top-[20%] left-0 hidden h-auto w-[150px] will-change-transform"
-    />
-  </div>
-
-  <Container class="relative z-10 pt-8 pb-12 md:pt-16 md:pb-20 lg:flex lg:min-h-[520px] lg:flex-col lg:justify-center lg:py-16">
-    <h1
-      data-hero-ukur
-      class="max-w-2xl text-[32px] leading-[38px] text-kuning-400 md:text-5xl md:leading-[60px]"
+    <div
+      data-hero-latar
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
     >
-      Kuliah lebih teratur, mulai dari satu template.
-    </h1>
-    <p data-hero-ukur class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
-      Template spreadsheet siap pakai untuk mahasiswa. Bayar pakai QRIS, file
-      dikirim ke email setelah pembayaran berhasil.
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-      <Button href="#template" icon="panah-bawah" onKobalt data-hero-ukur>
-        Lihat Template
-      </Button>
-      <Button href="#cara-beli" variant="kedua" onKobalt data-hero-ukur>
-        Cara Beli
-      </Button>
+      <canvas
+        data-hero-kanvas
+        class="block size-full max-[480px]:hidden"
+      ></canvas>
+      <canvas
+        data-hero-kanvas-hp
+        class="block size-full min-[481px]:hidden"
+      ></canvas>
     </div>
 
-    <Button
-      variant="kedua"
-      onKobalt
-      data-hero-jeda
-      aria-pressed="false"
-      hidden
-      class="group mt-6 self-end aria-pressed:translate-y-[3px] aria-pressed:bg-kobalt-50 aria-pressed:shadow-none lg:absolute lg:right-10 lg:bottom-10 lg:mt-0"
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 max-[480px]:hidden"
     >
-      <Icon name="jeda" size={18} class="group-aria-pressed:hidden" />
-      <Icon name="putar" size={18} class="hidden group-aria-pressed:block" />
-      Jeda animasi
-    </Button>
-  </Container>
-</section>
+      <img
+        data-hero-tara
+        src="/brand/logo-mark.svg"
+        alt=""
+        width="130"
+        height="128"
+        class="absolute top-[22%] left-0 hidden h-auto w-[150px] will-change-transform"
+      />
+    </div>
+
+    <div class="relative z-10 px-5 pt-8 pb-10 md:px-12 md:py-16 lg:flex lg:min-h-[480px] lg:flex-col lg:justify-center">
+      <h1
+        data-hero-ukur
+        class="max-w-2xl text-[32px] leading-[38px] text-kuning-400 md:text-5xl md:leading-[60px]"
+      >
+        Kuliah lebih teratur, mulai dari satu template.
+      </h1>
+      <p data-hero-ukur class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
+        Template spreadsheet siap pakai untuk mahasiswa. Bayar pakai QRIS, file
+        dikirim ke email setelah pembayaran berhasil.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <Button href="#template" icon="panah-bawah" onKobalt data-hero-ukur>
+          Lihat Template
+        </Button>
+        <Button href="#cara-beli" variant="kedua" onKobalt data-hero-ukur>
+          Cara Beli
+        </Button>
+      </div>
+    </div>
+  </section>
+</Container>
 
 <script>
   import SHADER from "../../docs/shaders/halftone.glsl?raw";
@@ -146,7 +137,7 @@ import Icon from "./Icon.astro";
     return { gl, u };
   }
 
-  // Titik HP: rumus mask "mNarrow" dan gelombang dari halftone.glsl pada
+  // Titik HP: rumus mask "mNarrow" (disesuaikan) dan gelombang dari halftone.glsl pada
   // waktu 0, tetapi digambar dengan kanvas 2D (cukup beberapa ratus lingkaran).
   function gambarTitikHp(kanvas: HTMLCanvasElement) {
     const ctx = kanvas.getContext("2d");
@@ -166,7 +157,9 @@ import Icon from "./Icon.astro";
     for (let gx = UKURAN / 2; gx < w; gx += UKURAN) {
       for (let gy = UKURAN / 2; gy < h; gy += UKURAN) {
         // gy dihitung dari bawah, seperti gl_FragCoord di shader.
-        const mask = ss(w * 0.38, w * 0.8, gx) * ss(h - 88, h - 24, gy);
+        // Pita sedikit lebih sempit dari mNarrow di shader (0.38–0.8, 88 px),
+        // karena di dalam kotak hero judul dimulai dekat tepi atas.
+        const mask = ss(w * 0.55, w * 0.92, gx) * ss(h - 64, h - 16, gy);
         if (mask <= 0) continue;
         const gelombang = 0.5 + 0.5 * Math.sin(-(gx / w) * 6 + (gy / h) * 2.5);
         const r = UKURAN * 0.5 * mask * (0.2 + gelombang * 0.8);
@@ -187,9 +180,7 @@ import Icon from "./Icon.astro";
       "[data-hero-kanvas-hp]",
     );
     const tara = hero.querySelector<HTMLImageElement>("[data-hero-tara]");
-    const tombol = hero.querySelector<HTMLButtonElement>("[data-hero-jeda]");
-    const header = document.querySelector("header");
-    if (!latar || !kanvas || !kanvasHp || !tara || !tombol) return;
+    if (!latar || !kanvas || !kanvasHp || !tara) return;
 
     const mqHp = matchMedia("(max-width: 480px)");
     const mqKurangi = matchMedia("(prefers-reduced-motion: reduce)");
@@ -197,6 +188,8 @@ import Icon from "./Icon.astro";
     let webgl: ReturnType<typeof siapkanWebGL> | undefined;
     let siap = false; // true setelah halaman selesai dimuat
 
+    // Diam (Tara di kanan, titik tidak bergelombang) kalau pengunjung memilih
+    // "kurangi animasi" di pengaturan perangkatnya.
     let dijeda = mqKurangi.matches;
     let terlihat = true;
     let waktu = 0;
@@ -225,9 +218,6 @@ import Icon from "./Icon.astro";
     }
 
     function ukurUlang() {
-      // Kanvas naik setinggi header, supaya titik bisa berada di belakang header.
-      latar!.style.top = `-${header?.offsetHeight ?? 0}px`;
-      tombol!.hidden = mqHp.matches;
       if (mqHp.matches) {
         // Digambar ulang hanya kalau lebarnya berubah.
         if (kanvasHp!.clientWidth !== lebarHp) {
@@ -317,14 +307,10 @@ import Icon from "./Icon.astro";
       }
     }
 
-    function aturJeda(nilai: boolean) {
-      dijeda = nilai;
-      tombol!.setAttribute("aria-pressed", String(nilai));
+    mqKurangi.addEventListener("change", (e) => {
+      dijeda = e.matches;
       jalankan();
-    }
-
-    tombol.addEventListener("click", () => aturJeda(!dijeda));
-    mqKurangi.addEventListener("change", (e) => aturJeda(e.matches));
+    });
     mqHp.addEventListener("change", () => {
       ukurUlang();
       jalankan();
@@ -351,7 +337,6 @@ import Icon from "./Icon.astro";
       jalankan();
     }).observe(hero);
 
-    tombol.setAttribute("aria-pressed", String(dijeda));
     ukurUlang();
 
     // WebGL dan Tara dinyalakan setelah halaman dan font selesai dimuat,

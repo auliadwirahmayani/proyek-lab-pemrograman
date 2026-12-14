@@ -56,7 +56,6 @@ Urutan bagian: Hero → **Pilih template** (jejeran 3 template, langsung terliha
 |---|---|
 | Lihat Template (tombol utama, kuning) | `#template` (gulir ke Pilih template) |
 | Cara Beli (tombol kedua) | `#cara-beli` (gulir ke bagian Cara Beli) |
-| Jeda animasi (layar di atas 480 px; di HP hero diam sehingga tombol ini tidak ada) | Aksi: menghentikan atau melanjutkan Tara dan titik halftone (`aria-pressed`) |
 | Kartu TaskFlow / GradeFlow / MoneyFlow (seluruh kartu) | `/template/taskflow`, `/template/gradeflow`, `/template/moneyflow` |
 | Lihat Detail (di tiap kartu) | Halaman detail template itu |
 | Cek Pesanan (bagian "Sudah pernah beli?") | `/cek-pesanan` |
