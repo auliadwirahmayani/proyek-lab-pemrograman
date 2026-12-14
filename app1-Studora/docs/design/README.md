@@ -1,4 +1,4 @@
-# Desain Halaman Studora (Milestone 3)
+# Desain Halaman Semestar (Milestone 3)
 
 Sumber desain: file pen.dev `STUDORA.pen`, halaman **Milestone 3 · Wireframe & UI** (di luar repo). Gambar di folder ini adalah hasil ekspornya. Tujuan setiap tombol ada di `peta-tombol.md`.
 
@@ -32,7 +32,8 @@ Nama file sama di ketiga folder (kecuali `00-panel-menu.png`, hanya ada di `hp/`
 
 ## Catatan
 
-- **Gambar diam.** Di desktop, Dora menggelinding dan titik halftone bergerak. Gambar ekspor menampilkan keadaan dijeda. Gerak aslinya bisa dicoba di pratinjau web (`preview/beranda.html`, di sebelah file `STUDORA.pen`, di luar repo).
+- **Gambar diam.** Di desktop, Tara menggelinding dan titik halftone bergerak. Gambar ekspor menampilkan keadaan dijeda. Gerak aslinya bisa dicoba di pratinjau web (`preview/beranda.html`, di sebelah file `STUDORA.pen`, di luar repo).
 - **Data contoh.** Nama, email, nomor `STD-XXXXXX`, dan tanggal di desain hanyalah contoh tampilan, bukan data asli.
 - **Tempat gambar produk.** Kotak "Tangkapan layar … menyusul" diganti gambar asli di Milestone 13.
+- **Nama merek.** Gambar di folder ini dibuat di Milestone 3, saat merek masih bernama STUDORA dan maskotnya Dora. Sejak Milestone 4 namanya Semestar dan maskotnya Tara (logo baru ada di `public/brand/`). Tata letak halaman tidak berubah, hanya logo dan nama.
 - **Harga.** GradeFlow dan MoneyFlow sementara Rp 15.000 sampai pemilik menetapkan harga.

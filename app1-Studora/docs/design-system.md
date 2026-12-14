@@ -1,13 +1,14 @@
-# Design System Studora
+# Design System Semestar
 
-Arah visual: **Pop Blok**. Warnanya biru kobalt dan kuning, dengan garis hitam tegas dan bayangan keras tanpa blur. Maskotnya Dora, bintang kuning berkacamata. Tagline: "Organize Your College Life."
+Arah visual: **Pop Blok**. Warnanya biru kobalt dan kuning, dengan garis hitam tegas dan bayangan keras tanpa blur. Maskotnya Tara, bintang kuning berkacamata. Tagline: "Organize Your College Life."
 
 Sumber desain ada di file pen.dev `STUDORA.pen`, halaman *Eksplorasi Desain*:
 
 - `Papan 5 Arah Desain Biru-Kuning`: kelima arah yang dibandingkan.
-- `Logo Final · Pop Blok`: tiga susunan logo.
+- `Logo Semestar · Pop Blok`: tiga cara menonjolkan STAR; pemilik memilih alternatif B.
+- `Logo Final · Pop Blok`: logo lama STUDORA (arsip, sebelum ganti nama di Milestone 4).
 - `Design System · Pop Blok`: lembar token di dokumen ini.
-- `Aset Ekspor Logo`: sumber file di `public/brand/`.
+- `Aset Ekspor Logo Semestar`: sumber file di `public/brand/`. (`Aset Ekspor Logo` yang lama adalah arsip STUDORA.)
 
 Token juga tersimpan sebagai variabel di file `.pen` itu.
 
@@ -17,24 +18,27 @@ File di `public/brand/` (diekspor dari pen.dev; tulisan sudah berupa path, jadi 
 
 | File | Isi | Dipakai untuk |
 |---|---|---|
-| `logo-horizontal.svg` | Dora + STUDORA + tagline, teks hitam | **Logo utama**: header website, nota, email |
-| `logo-horizontal-putih.svg` | Sama, teks putih | Di atas latar kobalt atau gelap |
-| `logo-stacked.svg` | Dora di atas, STUDORA dan tagline di bawah | **Versi media sosial**: foto profil, stiker, sampul |
-| `logo-stacked-putih.svg` | Sama, teks putih | Media sosial dengan latar kobalt |
-| `logo-mark.svg` | Dora saja | Avatar, ikon aplikasi, ukuran kecil |
-| `favicon.svg` | Dora di kotak kobalt bersudut bulat | Ikon tab browser |
+| `logo-horizontal.svg` | Tara + SEME**STAR** + tagline. SEME hitam, STAR kobalt | **Logo utama**: header website, nota, email |
+| `logo-horizontal-putih.svg` | Sama, SEME putih, STAR kuning | Di atas latar kobalt atau gelap |
+| `logo-stacked.svg` | Tara di atas, SEME**STAR** dan tagline di bawah | **Versi media sosial**: foto profil, stiker, sampul |
+| `logo-stacked-putih.svg` | Sama, SEME putih, STAR kuning | Media sosial dengan latar kobalt |
+| `logo-mark.svg` | Tara saja | Avatar, ikon aplikasi, ukuran kecil |
+| `favicon.svg` | Tara di kotak kobalt bersudut bulat | Ikon tab browser |
 
-**Maskot Dora** (nama dari stuDORA): bintang kuning `#FFCD1C` yang gemuk dan bersudut bulat. Ia punya garis luar hitam tebal, bayangan keras ke kanan-bawah, kacamata bulat, mata kecil, pipi merah muda tipis, dan senyum kecil.
+**Wordmark:** nama Semestar = semester + star. Supaya tidak dikira salah ketik "semester", bagian STAR diberi warna merek: kobalt `#1E3FC7` di latar terang, kuning `#FFCD1C` di latar kobalt atau gelap. Huruf Bricolage Grotesque 800, huruf kapital semua.
+
+**Maskot Tara** (nama dari semesTAR; dulu bernama Dora dari stuDORA, diganti saat merek berganti nama di Milestone 4): bintang kuning `#FFCD1C` yang gemuk dan bersudut bulat. Ia punya garis luar hitam tebal, bayangan keras ke kanan-bawah, kacamata bulat, mata kecil, pipi merah muda tipis, dan senyum kecil.
 
 **Aturan logo:**
-- Ruang kosong di sekeliling logo minimal setengah lebar Dora.
+- Ruang kosong di sekeliling logo minimal setengah lebar Tara.
 - Jangan diputar, diregangkan, atau diganti warna. Pengecualian: versi `-putih` untuk latar gelap.
-- Di latar kuning, pakai versi teks hitam. Garis hitam Dora sudah memisahkannya dari latar.
+- Di latar kuning, pakai versi teks hitam (STAR tetap kobalt). Garis hitam Tara sudah memisahkannya dari latar.
+- Jangan pisahkan SEME dan STAR dengan spasi, dan jangan ubah warna STAR jadi sama dengan SEME.
 - Ukuran minimum: logo horizontal setinggi 32 px, ikon 16 px.
 - Di header website, tagline ditulis kecil di bawah wordmark. Jangan pakai pil/eyebrow di atas judul hero.
 
 **Hasil uji ukuran:**
-- Di 32 px, kacamata dan mata Dora masih terlihat, dan tulisan STUDORA masih terbaca.
+- Di 32 px, kacamata dan mata Tara masih terlihat, dan tulisan SEMESTAR masih terbaca.
 - Di 16 px, mata sengaja dihilangkan. Yang tersisa bintang, garis luar, dan kacamata, supaya tidak jadi titik buram.
 
 ## 2. Warna
@@ -130,9 +134,9 @@ Bayangan selalu keras (tanpa blur) dan jatuh ke kanan-bawah. Tidak ada gradasi u
 | `--duration-base` | 250 ms | Muncul/hilang |
 | `--ease-out` | `cubic-bezier(.2,.8,.2,1)` | Semua transisi |
 
-- **Maskot di hero:** Dora menggelinding dari kanan ke kiri, satu lintasan 7 detik, berulang. Di desktop ia hanya bergerak di separuh kanan hero (area panggung dengan `overflow: hidden`) dan memudar sebelum area judul. Jadi Dora tidak pernah menutupi judul dan subjudul. Di HP (lebar 480 px ke bawah) maskot besar tidak ditampilkan supaya hero pendek dan pengguna tidak perlu banyak scroll. Dora tetap terlihat di logo.
+- **Maskot di hero:** Tara menggelinding dari kanan ke kiri, satu lintasan 7 detik, berulang. Di desktop ia hanya bergerak di separuh kanan hero (area panggung dengan `overflow: hidden`) dan memudar sebelum area judul. Jadi Tara tidak pernah menutupi judul dan subjudul. Di HP (lebar 480 px ke bawah) maskot besar tidak ditampilkan supaya hero pendek dan pengguna tidak perlu banyak scroll. Tara tetap terlihat di logo.
 - **Latar hero:** shader halftone di `docs/shaders/halftone.glsl`. Titik 24 px `#5577F0` di atas kobalt bergelombang, dan membesar di dekat kursor. Titik memenuhi seluruh ruang di kanan tulisan: kode website mengukur ujung kanan judul, subjudul, dan tombol, lalu mengirimnya ke uniform `u_edge` shader. Tepi kiri memudar perlahan dari 200 px sebelum ujung tulisan sampai 260 px sesudahnya: titik makin kecil dan warnanya makin samar, jadi tidak ada garis batas. Efek kursor ikut memudar di area itu. Di HP titik hanya ada di pojok kanan atas (di belakang tombol menu) dan diam, tanpa gelombang (uniform `u_mobile` = 1 di desain). Di desktop, area teks dan pita menu tetap polos, termasuk saat kursor lewat.
-- **Tombol jeda:** di HP hero tidak bergerak, jadi tombol jeda tidak perlu. Di desktop, setiap hero yang bergerak wajib punya tombol "Jeda animasi" (minimal 44 px, `aria-pressed`) yang menghentikan Dora dan shader. Aturan Anti-Slop R-39 mewajibkan ini untuk gerak yang lebih dari 5 detik.
+- **Tombol jeda:** di HP hero tidak bergerak, jadi tombol jeda tidak perlu. Di desktop, setiap hero yang bergerak wajib punya tombol "Jeda animasi" (minimal 44 px, `aria-pressed`) yang menghentikan Tara dan shader. Aturan Anti-Slop R-39 mewajibkan ini untuk gerak yang lebih dari 5 detik.
 - **Kurangi animasi:** dengan `prefers-reduced-motion: reduce`, maskot diam di kanan dan shader digambar sekali lalu berhenti. Pratinjau web sudah menerapkan keduanya.
 
 ## 7a. Arah dan alasan (hasil audit Anti-Slop)
@@ -144,11 +148,11 @@ Audit lengkap ada di `docs/anti-slop/audit-001-2026-12-14.md`.
   - RHYTHM 2: konsisten, dengan sesekali jeda yang berbeda.
   - MOTION 2: hover, ditambah satu gerak utama di hero.
   - Satu fokus per layar: di hero, fokusnya judul.
-- **Motif identitas:** Dora dan titik halftone. Keduanya hanya muncul di tempat yang ditentukan.
-- **Kenapa bintang:** Dora adalah "bintang kelas" dari stuDORA, sebuah karakter dengan nama, wajah, dan kacamata. Jangan pakai ikon bintang atau kilau lain di UI (rating, hiasan, ikon "AI"), supaya bintang hanya milik Dora.
+- **Motif identitas:** Tara dan titik halftone. Keduanya hanya muncul di tempat yang ditentukan.
+- **Kenapa bintang:** Tara adalah "bintang" dari semesTAR, sebuah karakter dengan nama, wajah, dan kacamata. Jangan pakai ikon bintang atau kilau lain di UI (rating, hiasan, ikon "AI"), supaya bintang hanya milik Tara.
 - **Kenapa titik halftone:** mengambil motif cetakan komik/pop, cocok dengan gaya Pop Blok. Titik hanya di hero, tidak di bagian lain, dan tidak di belakang teks.
-- **Bayangan keras:** hanya untuk elemen yang bisa diklik (tombol, kartu produk yang bisa dibuka) dan Dora. Kartu informasi, input, dan badge tanpa bayangan, supaya bayangan tetap berarti "bisa diklik".
-- **Aksen kuning:** kuning penuh hanya untuk tombol utama dan Dora. Badge "Baru" boleh hitam dengan teks kuning (kecil). Status menunggu memakai kuning muda.
+- **Bayangan keras:** hanya untuk elemen yang bisa diklik (tombol, kartu produk yang bisa dibuka) dan Tara. Kartu informasi, input, dan badge tanpa bayangan, supaya bayangan tetap berarti "bisa diklik".
+- **Aksen kuning:** kuning penuh hanya untuk tombol utama dan Tara. Badge "Baru" boleh hitam dengan teks kuning (kecil). Status menunggu memakai kuning muda.
 - **Font papan kerja:** JetBrains Mono dan label kapital renggang hanya dipakai di papan desain pen.dev, tidak di website.
 - **Tampilan HP:** dirancang di frame `Hero HP · Pop Blok` (lebar 375 px). Judul 32 px, tombol selebar layar setinggi 48 px, menu jadi satu tombol 44 px, tanpa maskot besar dan tanpa animasi. Tinggi hero di HP sekitar 470 px. Di pratinjau web, lebar 375 px tidak memunculkan geser ke samping.
 - **Untuk Milestone 3:** susun bagian halaman dari isi nyata TaskFlow, jangan dari template. Jangan pakai testimoni atau angka buatan, FAQ generik, deretan 3 kartu fitur yang identik, atau footer 4 kolom bawaan. Setiap halaman punya satu `<h1>`.
@@ -211,11 +215,14 @@ Untuk Tailwind v4, nilai di atas bisa dipetakan ke `@theme`, misalnya `--color-k
 | Identitas hijau minimalis tanpa maskot (versi pertama M2) | Ditolak pemilik; diganti arah biru-kuning dengan maskot. |
 | Arah 01 Kampus Cerah, 02 Observatorium, 03 Lembar Kerja, 05 Fokus Tenang | Pemilik memilih Pop Blok karena paling mencolok untuk promosi media sosial mahasiswa. Keempatnya tetap ada di `STUDORA.pen` sebagai arsip. |
 | Maskot bintang versi pertama (tanpa kacamata) | Pemilik ingin lebih profesional tapi tetap gemes. Diganti dengan bintang yang lebih gemuk dan berkacamata. |
-| Logo C: Dora menggantikan huruf O ("STUD★RA") | Kurang jelas dibaca sekilas. |
-| Dora menggantikan huruf A (dicoba pemilik) | Membingungkan dibaca. |
-| Logo B sebagai logo utama | Dipakai khusus untuk media sosial; untuk header website, logo A lebih hemat tempat. |
+| Logo C STUDORA: maskot menggantikan huruf O ("STUD★RA") | Kurang jelas dibaca sekilas. |
+| Maskot menggantikan huruf A di STUDORA (dicoba pemilik) | Membingungkan dibaca. |
+| Logo B STUDORA sebagai logo utama | Dipakai khusus untuk media sosial; untuk header website, logo A lebih hemat tempat. |
 | Titik halftone kecil `#3456DA` 14 px | Gerakannya tidak terlihat (kontras dengan latar 1,35:1). Diganti titik 24 px `#5577F0`, hanya di sisi kanan. |
 | Pil eyebrow "Organize Your College Life." di atas judul hero | Pola dekorasi khas AI (audit no. 13). Tagline dipindah ke bawah wordmark. |
 | Tombol "Lihat Demo" | Demo belum ada, jadi tombolnya palsu (audit no. 4). Diganti "Lihat Isi Template". |
 | Tombol "Cara Kerja" | Terlalu umum (audit no. 14). Diganti "Cara Beli". |
 | Kalimat "file langsung terkirim" | Belum terbukti (audit no. 5). Diganti "file dikirim ke email setelah pembayaran berhasil". |
+| Semestar A: STAR di kotak kuning bergaris (stiker) | Pemilik memilih B yang lebih sederhana dan ringan. |
+| Semestar C: huruf A di STAR diganti bintang Tara | Kurang terbaca di ukuran kecil. |
+| Nama maskot tetap Dora | Nama Dora berasal dari stuDORA, jadi tidak nyambung lagi. Diganti Tara (dari semesTAR). |

@@ -1,4 +1,4 @@
-# Peta Tombol dan Halaman Studora
+# Peta Tombol dan Halaman Semestar
 
 Dibuat untuk Milestone 3. Syarat selesainya: **setiap tombol punya halaman tujuan atau aksi yang jelas.** Desain halamannya ada di `STUDORA.pen`, halaman *Milestone 3 · Wireframe & UI*. Gambar ekspornya ada di folder ini (lihat `README.md`).
 
@@ -12,14 +12,14 @@ Cara membaca tabel:
 | No | Halaman | Alamat | Satu `<h1>` |
 |---|---|---|---|
 | 1 | Beranda | `/` | Kuliah lebih teratur, mulai dari satu template. |
-| 2 | Katalog | `/template` | Template Studora |
+| 2 | Katalog | `/template` | Template Semestar |
 | 3 | Detail produk | `/template/[slug]` (`taskflow`, `gradeflow`, `moneyflow`) | Nama template, misalnya TaskFlow |
 | 4 | Keranjang | `/keranjang` | Keranjang |
 | 5 | Checkout | `/checkout` | Checkout |
 | 6 | Status pesanan (bayar) | `/pesanan/[nomor]` | Berubah sesuai status (lihat bagian 6) |
 | 7 | Unduh file | `/unduh/[token]` | File template kamu |
 | 8 | Cek pesanan | `/cek-pesanan` | Cek Pesanan |
-| 9 | Kebijakan | `/kebijakan` | Kebijakan Studora |
+| 9 | Kebijakan | `/kebijakan` | Kebijakan Semestar |
 
 ## 0. Bagian yang ada di semua halaman
 
@@ -27,7 +27,7 @@ Cara membaca tabel:
 
 | Tombol / tautan | Tujuan / aksi |
 |---|---|
-| Logo Studora | `/` |
+| Logo Semestar | `/` |
 | Template | `/template` |
 | Cara Beli | `/#cara-beli` (bagian Cara Beli di beranda) |
 | Cek Pesanan | `/cek-pesanan` |
@@ -56,7 +56,7 @@ Urutan bagian: Hero → **Pilih template** (jejeran 3 template, langsung terliha
 |---|---|
 | Lihat Template (tombol utama, kuning) | `#template` (gulir ke Pilih template) |
 | Cara Beli (tombol kedua) | `#cara-beli` (gulir ke bagian Cara Beli) |
-| Jeda animasi (desktop saja) | Aksi: menghentikan atau melanjutkan Dora dan titik halftone (`aria-pressed`) |
+| Jeda animasi (desktop saja) | Aksi: menghentikan atau melanjutkan Tara dan titik halftone (`aria-pressed`) |
 | Kartu TaskFlow / GradeFlow / MoneyFlow (seluruh kartu) | `/template/taskflow`, `/template/gradeflow`, `/template/moneyflow` |
 | Lihat Detail (di tiap kartu) | Halaman detail template itu |
 | Cek Pesanan (bagian "Sudah pernah beli?") | `/cek-pesanan` |
