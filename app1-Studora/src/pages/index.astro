@@ -1,52 +1,107 @@
 ---
 import Base from "../layouts/Base.astro";
+import Container from "../components/Container.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { produk } from "../data/produk";
+
+// Beranda versi Milestone 5: memakai layout dan komponen dasar.
+// Hero bergerak (titik halftone + Tara menggelinding + tombol Jeda animasi)
+// ditambahkan di Milestone 6.
+
+const langkah = [
+  {
+    judul: "Pilih template",
+    isi: "Buka detail template untuk melihat isi dan harganya.",
+  },
+  {
+    judul: "Isi nama dan email, lalu bayar QRIS",
+    isi: "Tanpa membuat akun. Scan dari aplikasi bank atau e-wallet.",
+  },
+  {
+    judul: "Terima file",
+    isi: "File dikirim ke email setelah pembayaran berhasil, dan bisa diunduh dari halaman pesanan.",
+  },
+];
 ---
 
-<Base title="Semestar · Organize Your College Life">
-  <header class="bg-kobalt-600">
-    <div class="mx-auto flex max-w-6xl items-center px-5 py-5 md:px-10">
-      <a
-        href="/"
-        class="inline-flex rounded-md focus-visible:outline-kuning-400"
-      >
-        <img
-          src="/brand/logo-horizontal-putih.svg"
-          alt="Semestar · Organize Your College Life."
-          width="312"
-          height="78"
-          class="h-10 w-auto md:h-12"
-        />
-      </a>
-    </div>
-  </header>
+<Base title="Semestar · Organize Your College Life" header="kobalt">
+  <section class="bg-kobalt-600 text-putih">
+    <Container class="pt-8 pb-12 md:pt-16 md:pb-20">
+      <h1 class="max-w-2xl text-[32px] leading-[38px] text-kuning-400 md:text-5xl md:leading-[60px]">
+        Kuliah lebih teratur, mulai dari satu template.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
+        Template spreadsheet siap pakai untuk mahasiswa. Bayar pakai QRIS, file
+        dikirim ke email setelah pembayaran berhasil.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <Button href="#template" icon="panah-bawah" onKobalt>
+          Lihat Template
+        </Button>
+        <Button href="#cara-beli" variant="kedua" onKobalt>
+          Cara Beli
+        </Button>
+      </div>
+    </Container>
+  </section>
 
-  <main>
-    <section class="bg-kobalt-600 pb-16 text-putih md:pb-24">
-      <div class="mx-auto max-w-6xl px-5 pt-10 md:px-10 md:pt-16">
-        <h1 class="max-w-3xl text-[32px] leading-[38px] md:text-5xl">
-          Kuliah lebih teratur, mulai dari satu template.
-        </h1>
-        <p class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
-          Template spreadsheet untuk tugas, nilai, dan keuangan mahasiswa. Bisa
-          dipakai di Excel dan Google Sheets.
+  <section id="template" class="scroll-mt-4 py-14 md:py-20">
+    <Container>
+      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <h2 class="text-3xl">Pilih template</h2>
+        <p class="text-ink-muted">
+          Semua bisa dibuka di Excel dan Google Sheets.
         </p>
       </div>
-    </section>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {produk.map((p) => (
+          <li>
+            <ProductCard produk={p} />
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
 
-    <section class="mx-auto max-w-6xl px-5 py-12 md:px-10">
-      <div class="rounded-lg border-2 border-ink bg-kuning-100 p-5 md:p-6">
-        <h2 class="text-xl">Toko sedang dibangun</h2>
+  <section id="cara-beli" class="scroll-mt-4 bg-kobalt-50 py-14 md:py-20">
+    <Container>
+      <h2 class="text-3xl">Cara beli</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x-2 md:divide-ink">
+        {langkah.map((l, i) => (
+          <li class="flex gap-5 border-b-2 border-ink pb-6 last:border-b-0 md:border-b-0 md:px-8 md:pb-0 md:first:pl-0">
+            <span
+              aria-hidden="true"
+              class="font-heading text-5xl leading-none font-extrabold text-kobalt-600"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="font-body text-xl font-bold">{l.judul}</h3>
+              <p class="mt-2 text-ink-muted">{l.isi}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 flex items-start gap-3 text-sm text-ink-muted">
+        <Icon name="surat" size={18} class="mt-0.5" />
+        Email belum masuk? Cek folder spam, atau buka Cek Pesanan.
+      </p>
+    </Container>
+  </section>
+
+  <section class="py-14 md:py-16">
+    <Container class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-3xl">Sudah pernah beli?</h2>
         <p class="mt-2 text-ink-muted">
-          Ini halaman contoh untuk memastikan website sudah online. Katalog
-          TaskFlow, GradeFlow, dan MoneyFlow beserta pembayaran QRIS menyusul.
+          Buka lagi pesananmu dengan email dan nomor pesanan.
         </p>
       </div>
-    </section>
-  </main>
-
-  <footer class="border-t-2 border-ink">
-    <div class="mx-auto max-w-6xl px-5 py-6 text-sm text-ink-muted md:px-10">
-      © 2026 Semestar
-    </div>
-  </footer>
+      <Button href="/cek-pesanan" variant="kedua" icon="cari">
+        Cek Pesanan
+      </Button>
+    </Container>
+  </section>
 </Base>

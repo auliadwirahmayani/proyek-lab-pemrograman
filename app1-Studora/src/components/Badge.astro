@@ -1,0 +1,40 @@
+---
+// Badge berbentuk pil (docs/design-system.md bagian 2 dan 6).
+// Tanpa bayangan, karena badge tidak bisa diklik.
+// Status pesanan selalu ditulis dengan kata, tidak hanya dibedakan warna.
+
+type Variant = "baru" | "menunggu" | "lunas" | "gagal" | "kedaluwarsa";
+
+interface Props {
+  variant: Variant;
+  class?: string;
+}
+
+const { variant, class: className } = Astro.props;
+
+const gaya: Record<Variant, { kelas: string; teks: string }> = {
+  baru: { kelas: "bg-ink text-kuning-400", teks: "Baru" },
+  menunggu: {
+    kelas: "bg-status-menunggu-bg text-status-menunggu",
+    teks: "Menunggu bayar",
+  },
+  lunas: { kelas: "bg-status-lunas-bg text-status-lunas", teks: "Lunas" },
+  gagal: { kelas: "bg-status-gagal-bg text-status-gagal", teks: "Gagal" },
+  kedaluwarsa: {
+    kelas: "bg-status-kedaluwarsa-bg text-status-kedaluwarsa",
+    teks: "Kedaluwarsa",
+  },
+};
+
+const { kelas, teks } = gaya[variant];
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold",
+    kelas,
+    className,
+  ]}
+>
+  <slot>{teks}</slot>
+</span>

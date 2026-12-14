@@ -1,19 +1,27 @@
 ---
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+// Kerangka semua halaman: header, isi (<main>), footer.
+// Setiap halaman wajib punya tepat satu <h1> di dalam isinya.
 
 interface Props {
   title: string;
   description?: string;
+  /** "kobalt" untuk beranda (header menyatu dengan hero biru). */
+  header?: "kobalt" | "putih";
 }
 
 const {
   title,
   description = "Template spreadsheet untuk mahasiswa: tugas, nilai, dan keuangan.",
+  header = "putih",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth motion-reduce:scroll-auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +29,17 @@ const {
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="min-h-dvh bg-putih text-ink antialiased">
-    <slot />
+  <body class="flex min-h-dvh flex-col bg-putih text-ink antialiased">
+    <a
+      href="#isi"
+      class="sr-only z-50 rounded-md border-2 border-ink bg-kuning-400 px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Langsung ke isi
+    </a>
+    <Header variant={header} />
+    <main id="isi" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

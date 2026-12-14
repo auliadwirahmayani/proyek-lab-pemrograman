@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+import { formatRupiah, type Produk } from "../data/produk";
+
+// Kartu produk (desain: docs/design/desktop/02-katalog.png).
+// Seluruh kartu bisa diklik: tautan ada di nama produk, lalu diperluas
+// menutupi kartu dengan ::after. Jadi hanya satu tautan per kartu
+// (satu kali Tab), dan "Lihat Detail" hanya tampilan tombol.
+
+interface Props {
+  produk: Produk;
+  /** h2 di katalog, h3 di bawah judul bagian (beranda). */
+  headingLevel?: "h2" | "h3";
+}
+
+const { produk, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+const href = `/template/${produk.slug}`;
+---
+
+<article class="group relative flex h-full flex-col rounded-lg border-2 border-ink bg-putih p-4 shadow-md transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-kobalt-600 motion-reduce:transition-none md:p-5">
+  <div class="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-md border-2 border-ink bg-kobalt-50 px-4 text-center">
+    <Icon name={produk.ikon} size={40} class="text-kobalt-600" />
+    <p class="text-xs text-ink-muted">Tangkapan layar {produk.nama} menyusul</p>
+  </div>
+
+  <Heading class="mt-5 text-2xl">
+    <a
+      href={href}
+      class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none"
+    >
+      {produk.nama}
+    </a>
+  </Heading>
+  <p class="mt-2 text-ink-muted">{produk.ringkas}</p>
+
+  <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+    <p class="font-heading text-2xl font-extrabold">
+      {formatRupiah(produk.harga)}
+    </p>
+    <span
+      aria-hidden="true"
+      class="inline-flex min-h-11 items-center rounded-md border-2 border-ink bg-putih px-4 text-sm font-bold shadow-sm"
+    >
+      Lihat Detail
+    </span>
+  </div>
+</article>

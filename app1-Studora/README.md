@@ -20,11 +20,11 @@ Astro 7 (output statis) + Tailwind CSS 4, Cloudflare Pages + Pages Functions (fo
 
 Website contoh: https://semestar.pages.dev
 
-Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, karena alamat `studora.pages.dev` sudah dipakai orang lain dan ada beberapa aplikasi pelajar lain bernama Studora. Nama folder `app1-Studora` tetap, karena folder ini bagian dari repo kelompok. Logo di `public/brand/` masih bertuliskan STUDORA sampai dibuat ulang.
+Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, karena alamat `studora.pages.dev` sudah dipakai orang lain dan ada beberapa aplikasi pelajar lain bernama Studora. Nama folder `app1-Studora` tetap, karena folder ini bagian dari repo kelompok. Logo di `public/brand/` sudah memakai nama Semestar.
 
 ## Status
 
-Milestone 4 selesai: project Astro berjalan dan halaman contoh online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
+Milestone 5 selesai: layout (header, panel menu HP, footer) dan komponen dasar (tombol, kartu produk, badge, ikon) dipakai di semua halaman. Halaman yang fiturnya belum dibuat (keranjang, cek pesanan, isi kebijakan) menampilkan penjelasan "sedang dibuat", jadi tidak ada tautan ke halaman kosong. Website online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
 
 ### Urutan aman setiap ada perubahan
 
@@ -51,7 +51,11 @@ Butuh Node.js 22.23 atau lebih baru (versi yang dipakai tercatat di `.node-versi
 
 ## Struktur folder
 
-- `src/`: halaman, layout, dan gaya (token warna di `src/styles/global.css`).
+- `src/pages/`: halaman. Satu file = satu alamat, misalnya `template/index.astro` untuk `/template`.
+- `src/layouts/Base.astro`: kerangka semua halaman (header, isi, footer).
+- `src/components/`: komponen yang dipakai ulang: `Header`, `Footer`, `Button`, `ProductCard`, `Badge`, `Icon`, `Container`, `SedangDibuat`.
+- `src/data/produk.ts`: daftar template beserta harga (cukup ubah di sini).
+- `src/styles/global.css`: token warna, huruf, radius, dan bayangan (Tailwind `@theme`).
 - `functions/`: kode server (Cloudflare Pages Functions). Contoh: `functions/api/health.ts` untuk `/api/health`.
 - `db/`: skema dan migrasi D1 (diisi nanti).
 - `public/`: file yang disajikan apa adanya (logo, favicon).

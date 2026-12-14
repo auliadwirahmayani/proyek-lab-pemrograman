@@ -1,0 +1,67 @@
+---
+import Icon from "./Icon.astro";
+import type { NamaIkon } from "./ikon";
+
+// Tombol Pop Blok (docs/design-system.md bagian 6).
+// - utama: kuning, untuk satu aksi terpenting di layar.
+// - kedua: putih.
+// - kobalt: biru dengan teks putih.
+// Ada `href` → dirender sebagai <a>. Tanpa `href` → <button>.
+// Bayangan keras hanya untuk elemen yang bisa diklik (aturan 7a).
+
+interface Props {
+  variant?: "utama" | "kedua" | "kobalt";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  icon?: NamaIkon;
+  /** Tombol selebar wadahnya (dipakai di HP). */
+  full?: boolean;
+  /** Tombol berada di atas latar kobalt: garis fokus jadi kuning. */
+  onKobalt?: boolean;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const {
+  variant = "utama",
+  href,
+  type = "button",
+  disabled = false,
+  icon,
+  full = false,
+  onKobalt = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const warna = {
+  utama: "bg-kuning-400 text-ink",
+  kedua: "bg-putih text-ink",
+  kobalt: "bg-kobalt-600 text-putih hover:bg-kobalt-700",
+};
+
+const kelas = [
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-ink px-5 py-2.5",
+  "text-sm font-bold leading-5 shadow-sm select-none",
+  "transition-[translate,box-shadow,background-color] duration-150 ease-out motion-reduce:transition-none",
+  "hover:-translate-y-0.5 hover:shadow-lg active:translate-y-[3px] active:shadow-none",
+  "disabled:cursor-not-allowed disabled:translate-y-0 disabled:border-border-subtle disabled:bg-disabled-bg disabled:text-disabled-ink disabled:shadow-none",
+  warna[variant],
+  full && "w-full",
+  onKobalt && "focus-visible:outline-kuning-400",
+  className,
+];
+---
+
+{href && !disabled ? (
+  <a href={href} class:list={kelas} {...rest}>
+    {icon && <Icon name={icon} size={18} />}
+    <slot />
+  </a>
+) : (
+  <button type={type} disabled={disabled} class:list={kelas} {...rest}>
+    {icon && <Icon name={icon} size={18} />}
+    <slot />
+  </button>
+)}

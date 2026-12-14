@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import { produk, formatRupiah, type Produk } from "../../data/produk";
+
+// Detail produk versi Milestone 5: nama, ringkasan, harga.
+// Galeri, isi template, dan tombol beli dibuat di Milestone 6 dan 8.
+
+export const getStaticPaths = (() =>
+  produk.map((p) => ({
+    params: { slug: p.slug },
+    props: { p },
+  }))) satisfies GetStaticPaths;
+
+const { p } = Astro.props as { p: Produk };
+---
+
+<Base title={`${p.nama} · Semestar`} description={p.ringkas}>
+  <Container class="py-10 md:py-16">
+    <nav aria-label="Jejak halaman" class="text-sm text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li>
+          <a href="/template" class="font-medium text-kobalt-600 underline">
+            Template
+          </a>
+        </li>
+        <li aria-hidden="true">›</li>
+        <li aria-current="page">{p.nama}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
+      <div class="flex aspect-[16/10] flex-col items-center justify-center gap-3 rounded-lg border-2 border-ink bg-kobalt-50 px-4 text-center">
+        <Icon name={p.ikon} size={56} class="text-kobalt-600" />
+        <p class="text-sm text-ink-muted">Tangkapan layar {p.nama} menyusul</p>
+      </div>
+
+      <div>
+        <h1 class="text-4xl md:text-5xl">{p.nama}</h1>
+        <p class="mt-4 text-lg text-ink-muted">{p.ringkas}</p>
+        <p class="mt-6 font-heading text-3xl font-extrabold">
+          {formatRupiah(p.harga)}
+        </p>
+        <div class="mt-6 rounded-lg border-2 border-ink bg-kuning-100 p-5">
+          <h2 class="text-xl">Belum bisa dibeli</h2>
+          <p class="mt-2 text-ink-muted">
+            Toko Semestar masih dibangun. Isi lengkap template dan pembayaran
+            QRIS menyusul.
+          </p>
+        </div>
+        <div class="mt-6">
+          <Button href="/template" variant="kedua" icon="panah-kiri">
+            Lihat Template Lain
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { produk } from "../../data/produk";
+---
+
+<Base title="Template · Semestar">
+  <Container class="py-12 md:py-16">
+    <h1 class="text-3xl md:text-5xl">Template Semestar</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-muted">
+      Pilih template yang kamu butuhkan. Semua bisa dibuka di Excel dan Google
+      Sheets.
+    </p>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {produk.map((p) => (
+        <li>
+          <ProductCard produk={p} headingLevel="h2" />
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Base>

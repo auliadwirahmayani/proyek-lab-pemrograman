@@ -1,0 +1,35 @@
+---
+import { paths, type NamaIkon } from "./ikon";
+
+// Ikon garis sederhana (24×24, garis 2 px, ujung bulat), digambar sendiri
+// supaya tidak perlu paket ikon. Warna ikut warna teks (currentColor).
+// Ikon bersifat hiasan (aria-hidden); arti tombol selalu ditulis dengan kata.
+// Catatan design-system 7a: tidak ada ikon bintang, karena bintang hanya milik Tara.
+
+interface Props {
+  name: NamaIkon;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["shrink-0", className]}
+>
+  {paths[name].map((d) => (
+    <path d={d} />
+  ))}
+</svg>

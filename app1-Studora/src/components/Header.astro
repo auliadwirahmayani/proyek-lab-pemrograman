@@ -1,0 +1,183 @@
+---
+import Icon from "./Icon.astro";
+import type { NamaIkon } from "./ikon";
+
+// Header situs (docs/design/peta-tombol.md bagian 0).
+// - variant "kobalt": dipakai di beranda, menyatu dengan hero biru.
+// - variant "putih": dipakai di halaman lain, dengan garis bawah hitam.
+// Di bawah 1024 px menu berubah menjadi tombol ☰ yang membuka panel
+// (<dialog>, desain hp/00-panel-menu.png). <dialog> sudah mengurus tombol
+// Esc dan menjaga fokus keyboard tetap di dalam panel.
+// Jumlah barang di keranjang belum ditampilkan; keranjang dibuat di milestone berikutnya.
+
+interface Props {
+  variant?: "kobalt" | "putih";
+}
+
+const { variant = "putih" } = Astro.props;
+const kobalt = variant === "kobalt";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const menu: { label: string; href: string; ikon: NamaIkon }[] = [
+  { label: "Template", href: "/template", ikon: "kisi" },
+  { label: "Cara Beli", href: "/#cara-beli", ikon: "daftar-angka" },
+  { label: "Cek Pesanan", href: "/cek-pesanan", ikon: "cari" },
+];
+
+const aktif = (href: string) =>
+  href === path || (href !== "/" && path.startsWith(href + "/"));
+
+const tombolKotak =
+  "inline-flex size-11 items-center justify-center rounded-md border-2 border-ink bg-putih text-ink shadow-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-[3px] active:shadow-none motion-reduce:transition-none";
+---
+
+<header
+  class:list={[
+    kobalt ? "bg-kobalt-600 text-putih" : "border-b-2 border-ink bg-putih",
+  ]}
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-10 md:py-4">
+    <a
+      href="/"
+      class:list={[
+        "inline-flex shrink-0 rounded-md",
+        kobalt && "focus-visible:outline-kuning-400",
+      ]}
+    >
+      <img
+        src={
+          kobalt
+            ? "/brand/logo-horizontal-putih.svg"
+            : "/brand/logo-horizontal.svg"
+        }
+        alt="Semestar, ke beranda"
+        width="312"
+        height="78"
+        class="h-10 w-auto md:h-11"
+      />
+    </a>
+
+    <nav aria-label="Menu utama" class="hidden items-center gap-8 lg:flex">
+      <ul class="flex items-center gap-8">
+        {menu.map((m) => (
+          <li>
+            <a
+              href={m.href}
+              aria-current={aktif(m.href) ? "page" : undefined}
+              class:list={[
+                "rounded-sm py-2 font-medium decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline",
+                kobalt
+                  ? "decoration-kuning-400 focus-visible:outline-kuning-400"
+                  : "decoration-kobalt-600",
+              ]}
+            >
+              {m.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a
+        href="/keranjang"
+        aria-current={aktif("/keranjang") ? "page" : undefined}
+        class:list={[
+          "inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-ink bg-putih px-4 text-sm font-bold text-ink shadow-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-[3px] active:shadow-none motion-reduce:transition-none",
+          kobalt && "focus-visible:outline-kuning-400",
+        ]}
+      >
+        <Icon name="tas" size={18} />
+        Keranjang
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <a
+        href="/keranjang"
+        aria-label="Keranjang"
+        class:list={[tombolKotak, kobalt && "focus-visible:outline-kuning-400"]}
+      >
+        <Icon name="tas" size={22} />
+      </a>
+      <button
+        type="button"
+        data-menu-buka
+        aria-label="Buka menu"
+        aria-haspopup="dialog"
+        aria-controls="panel-menu"
+        aria-expanded="false"
+        class:list={[tombolKotak, kobalt && "focus-visible:outline-kuning-400"]}
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <dialog
+    id="panel-menu"
+    aria-label="Menu"
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-putih text-ink backdrop:bg-ink/40 open:flex open:flex-col lg:hidden"
+  >
+    <div class="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-3 md:px-10">
+      <img
+        src="/brand/logo-horizontal.svg"
+        alt="Semestar"
+        width="312"
+        height="78"
+        class="h-10 w-auto"
+      />
+      <button
+        type="button"
+        data-menu-tutup
+        aria-label="Tutup menu"
+        class="inline-flex size-11 items-center justify-center rounded-md border-2 border-ink bg-putih"
+      >
+        <Icon name="tutup" size={22} />
+      </button>
+    </div>
+    <nav aria-label="Menu utama" class="px-4 md:px-10">
+      <ul>
+        {[
+          ...menu,
+          { label: "Keranjang", href: "/keranjang", ikon: "tas" as const },
+        ].map((m) => (
+          <li class="border-b border-border-subtle">
+            <a
+              href={m.href}
+              data-menu-tautan
+              aria-current={aktif(m.href) ? "page" : undefined}
+              class="flex min-h-14 items-center gap-4 py-3 text-xl font-medium aria-[current=page]:text-kobalt-600"
+            >
+              <Icon name={m.ikon} size={24} class="text-kobalt-600" />
+              {m.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const panel = document.querySelector<HTMLDialogElement>("#panel-menu");
+  const buka = document.querySelector<HTMLButtonElement>("[data-menu-buka]");
+
+  if (panel && buka) {
+    buka.addEventListener("click", () => {
+      panel.showModal();
+      buka.setAttribute("aria-expanded", "true");
+    });
+    panel.addEventListener("close", () => {
+      buka.setAttribute("aria-expanded", "false");
+    });
+    panel
+      .querySelector("[data-menu-tutup]")
+      ?.addEventListener("click", () => panel.close());
+    // Memilih menu juga menutup panel (penting untuk tautan #cara-beli di halaman yang sama).
+    panel
+      .querySelectorAll("[data-menu-tautan]")
+      .forEach((a) => a.addEventListener("click", () => panel.close()));
+    // Layar dilebarkan sampai menu desktop muncul: tutup panel.
+    matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+      if (e.matches && panel.open) panel.close();
+    });
+  }
+</script>

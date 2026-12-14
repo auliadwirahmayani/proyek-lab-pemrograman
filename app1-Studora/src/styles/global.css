@@ -21,6 +21,16 @@
   --color-disabled-bg: #f4f4f5;
   --color-disabled-ink: #52525b;
 
+  /* Warna status pesanan (design-system.md bagian 2), contoh: text-status-lunas bg-status-lunas-bg */
+  --color-status-menunggu: #7a4a00;
+  --color-status-menunggu-bg: #fff4c2;
+  --color-status-lunas: #0b5d3f;
+  --color-status-lunas-bg: #ddf3e8;
+  --color-status-gagal: #9b1c1c;
+  --color-status-gagal-bg: #fde4e4;
+  --color-status-kedaluwarsa: #3f3f46;
+  --color-status-kedaluwarsa-bg: #e8e8ec;
+
   --font-heading:
     "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
   --font-body: "DM Sans Variable", system-ui, sans-serif;

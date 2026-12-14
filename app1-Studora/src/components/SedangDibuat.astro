@@ -1,0 +1,35 @@
+---
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+
+// Isi sementara untuk halaman yang fiturnya dikerjakan di milestone berikutnya.
+// Tujuannya: setiap tautan di header dan footer membuka halaman yang berisi
+// penjelasan jujur dan jalan kembali, bukan halaman kosong atau 404.
+
+interface Props {
+  judul: string;
+  /** Penjelasan singkat apa yang nanti ada di halaman ini. */
+  nanti: string;
+}
+
+const { judul, nanti } = Astro.props;
+---
+
+<Container class="py-12 md:py-20">
+  <h1 class="text-3xl md:text-4xl">{judul}</h1>
+  <p class="mt-4 max-w-xl text-lg text-ink-muted">{nanti}</p>
+  <div class="mt-8 max-w-xl rounded-lg border-2 border-ink bg-kuning-100 p-5 md:p-6">
+    <h2 class="text-xl">Halaman ini sedang dibuat</h2>
+    <p class="mt-2 text-ink-muted">
+      Toko Semestar masih dibangun, jadi fitur ini belum bisa dipakai. Sementara
+      itu, kamu bisa melihat template yang akan dijual.
+    </p>
+  </div>
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <Button href="/template">Lihat Template</Button>
+    <Button href="/" variant="kedua">
+      Kembali ke Beranda
+    </Button>
+  </div>
+  <slot />
+</Container>
