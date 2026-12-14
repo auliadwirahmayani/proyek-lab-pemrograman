@@ -114,6 +114,8 @@ Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email
 
 *(Milestone 10, versi sederhana)* Sumopod mengembalikan pembeli ke sini setelah bayar (`success_return_url`) atau batal (`cancel_return_url` = `/pesanan/[nomor]?batal=1`). Halaman masih statis dan tidak bertanya ke server, karena kembali ke alamat ini tidak membuktikan pembayaran. Isinya: `<h1>` "Pesanan kamu tercatat" (atau "Pembayaran belum selesai" bila `?batal=1`, atau "Nomor pesanan tidak dikenali" bila nomornya salah), nomor pesanan dengan tombol **Salin Nomor**, kotak "Status otomatis sedang dibuat", lalu **Kembali ke Checkout** (`/checkout`, hanya saat batal), **Lihat Template** (`/template`), dan **Kembali ke Beranda** (`/`). Empat tampilan di bawah ini (6a–6d) dibuat di Milestone 12 setelah webhook Milestone 11 ada.
 
+*(Milestone 12)* Status diambil dari `GET /api/orders/status`. Beda dari desain: 6a memperbarui status otomatis setiap 5 detik (paling lama 2 menit); 6b tidak punya tombol "Unduh File" karena link hanya dikirim lewat email (`keputusan-teknis.md` poin 10), diganti kotak "File dikirim ke email kamu" berisi email yang disamarkan dan tombol **Kirim Ulang Email**; 6c dan 6d belum punya "Hubungi Kami" karena email toko belum ada, dan checkout tidak mengisi ulang nama/email (isi keranjang tetap tersimpan di browser).
+
 Satu alamat, empat tampilan. Status selalu ditulis dengan kata, bukan hanya warna (lihat `design-system.md` bagian 2).
 
 ### 6a. Menunggu bayar (pending)
@@ -176,6 +178,8 @@ Batas waktu bayar ditulis jelas: 24 jam setelah pesanan dibuat (sesuai `sumopod-
 | Cek Pesanan (tombol utama) | Aksi: mencari pesanan. Jika cocok, membuka `/pesanan/[nomor]`. Jika tidak, pesan galat di halaman yang sama. |
 
 Pesan galat: "Pesanan tidak ditemukan. Periksa lagi email dan nomor pesanan di email konfirmasi kamu."
+
+*(Milestone 12)* Ditambah pemeriksaan Turnstile di bawah kolom, dan batas 10 percobaan per 15 menit per IP ("Terlalu banyak percobaan…").
 
 ## 9. Kebijakan `/kebijakan`
 

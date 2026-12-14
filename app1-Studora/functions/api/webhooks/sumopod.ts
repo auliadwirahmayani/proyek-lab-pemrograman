@@ -19,6 +19,12 @@
 //    baris downloads memakai ON CONFLICT(order_id, product_slug) DO NOTHING.
 // 5. Setiap surat dicatat di payment_events (termasuk yang ditolak) dengan
 //    hasilnya di kolom result.
+// 6. (Milestone 12) Bila token baru terbit, email berisi link /unduh/<token>
+//    dikirim ke pembeli (functions/lib/kirim-unduhan.ts). Pengiriman berjalan
+//    lewat waitUntil, SETELAH balasan 200 untuk Sumopod, jadi email yang lambat
+//    tidak membuat Sumopod menunggu. Email gagal tidak membatalkan lunas:
+//    hasilnya dicatat di orders.email_error dan pembeli bisa menekan
+//    "Kirim Ulang Email" di /pesanan/<nomor>.
 //
 // Balasan: 2xx = surat diterima (Sumopod berhenti mengirim ulang). Surat yang
 // ditolak dibalas 4xx sehingga tampil gagal di tab Webhooks Sumopod dan bisa
@@ -40,8 +46,10 @@ import {
   buatToken,
   hashToken,
 } from "../../lib/token-unduhan";
+import type { EnvEmail } from "../../lib/email";
+import { kirimEmailUnduhan, type TokenBaru } from "../../lib/kirim-unduhan";
 
-interface Env extends EnvPembayaran {
+interface Env extends EnvPembayaran, EnvEmail {
   DB: D1Database;
 }
 
@@ -118,7 +126,11 @@ function bacaIsi(json: unknown): IsiWebhook {
   };
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async ({
+  request,
+  env,
+  waitUntil,
+}) => {
   const mentah = await request.text();
   if (mentah.length > UKURAN_MAKS) {
     return balas(413, { ok: false, pesan: "Isi terlalu besar" });
@@ -219,8 +231,26 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   // 4. Ubah status pesanan.
   if (isi.kabar === "completed") {
-    const hasil = await tandaiLunas(env.DB, pesanan, isi.paymentId, sekarang);
+    const { hasil, tokenBaru } = await tandaiLunas(
+      env.DB,
+      pesanan,
+      isi.paymentId,
+      sekarang,
+    );
     await catat(true, hasil);
+    if (tokenBaru.length > 0) {
+      // Token asli hanya ada di sini; kirim sekarang (setelah balasan).
+      waitUntil(
+        kirimEmailUnduhan(
+          env.DB,
+          env,
+          new URL(request.url),
+          pesanan.id,
+          tokenBaru,
+          false,
+        ),
+      );
+    }
     return balas(200, { ok: true, hasil });
   }
 
@@ -250,14 +280,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
  * dari Sumopod berarti uang pembeli sudah masuk.
  *
  * Token asli hanya ada di memori di sini; database menyimpan hash-nya.
- * Milestone 12 mengirim tautan /unduh/<token> ke email pembeli dari titik ini.
+ * Token yang benar-benar baru tersimpan (RETURNING product_slug) dikembalikan
+ * supaya pemanggil bisa mengirimkannya lewat email (Milestone 12).
  */
 async function tandaiLunas(
   db: D1Database,
   pesanan: BarisPesanan,
   paymentId: string | null,
   sekarang: string,
-): Promise<string> {
+): Promise<{ hasil: string; tokenBaru: TokenBaru[] }> {
   const { results: isiPesanan } = await db
     .prepare(`SELECT product_slug FROM order_items WHERE order_id = ?`)
     .bind(pesanan.id)
@@ -306,7 +337,18 @@ async function tandaiLunas(
     ),
   ]);
 
-  const tokenBaru = sisipan.reduce((n, s) => n + s.results.length, 0);
-  if (ubah.meta.changes > 0) return `lunas-token-${tokenBaru}`;
-  return tokenBaru > 0 ? `sudah-lunas-token-${tokenBaru}` : "sudah-lunas";
+  const slugBaru = new Set(
+    sisipan.flatMap((s) => s.results.map((r) => r.product_slug)),
+  );
+  const tokenBaru = token
+    .filter((t) => slugBaru.has(t.slug))
+    .map((t) => ({ slug: t.slug, token: t.token }));
+  const n = tokenBaru.length;
+  const hasil =
+    ubah.meta.changes > 0
+      ? `lunas-token-${n}`
+      : n > 0
+        ? `sudah-lunas-token-${n}`
+        : "sudah-lunas";
+  return { hasil, tokenBaru };
 }

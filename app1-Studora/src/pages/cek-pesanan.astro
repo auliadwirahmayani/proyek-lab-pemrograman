@@ -1,14 +1,309 @@
 ---
 import Base from "../layouts/Base.astro";
-import SedangDibuat from "../components/SedangDibuat.astro";
+import Container from "../components/Container.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+
+// Halaman /cek-pesanan (Milestone 12; desain docs/design/peta-tombol.md
+// bagian 8). Pembeli yang kehilangan email atau halaman pesanannya mengisi
+// email + nomor pesanan. Isian diperiksa dengan Zod (skema-cek.ts) yang sama
+// dengan server, lalu dikirim ke POST /api/orders/lookup bersama token
+// Turnstile. Bila cocok, halaman pindah ke /pesanan/<nomor>.
+//
+// Email atau nomor yang salah selalu dibalas dengan pesan yang sama, dan
+// percobaan dibatasi 10 kali per 15 menit (lihat functions/api/orders/lookup.ts).
+
+// Kunci situs Turnstile publik; sama dengan checkout (Checkout.astro).
+const kunciTurnstile =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+
+const kolom =
+  "mt-2 block min-h-13 w-full rounded-md border-2 border-ink bg-putih px-4 text-base aria-invalid:border-error";
+const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
 ---
 
 <Base
   title="Cek Pesanan · Semestar"
   description="Buka lagi pesanan template Semestar dengan email dan nomor pesanan."
+  noindex
 >
-  <SedangDibuat
-    judul="Cek Pesanan"
-    nanti="Di sini nanti kamu bisa membuka lagi pesananmu dengan email dan nomor pesanan."
-  />
+  <Container class="py-10 md:py-16">
+    <div class="mx-auto max-w-xl">
+      <h1 class="text-4xl md:text-5xl">Cek Pesanan</h1>
+      <p class="mt-3 text-lg text-ink-muted">
+        Isi email yang kamu pakai saat checkout dan nomor pesanan dari email
+        konfirmasi. Dari halaman pesanan, kamu bisa melihat status dan meminta
+        link unduhan dikirim ulang ke email.
+      </p>
+
+      <form data-form-cek novalidate class="mt-8">
+        <div>
+          <label for="email" class="font-bold">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="300"
+            aria-describedby="email-galat"
+            class={kolom}
+          />
+          <p id="email-galat" data-galat="email" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <label for="nomor" class="font-bold">
+            Nomor pesanan
+          </label>
+          <input
+            id="nomor"
+            name="nomor"
+            type="text"
+            autocapitalize="characters"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="60"
+            placeholder="SMT-…"
+            aria-describedby="nomor-info nomor-galat"
+            class={kolom}
+          />
+          <p id="nomor-info" class="mt-2 text-sm text-ink-muted">
+            Contoh: SMT-7K3Q9XWD2MPAR8TB4FHN
+          </p>
+          <p id="nomor-galat" data-galat="nomor" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Cloudflare Turnstile: memastikan yang mengisi manusia, bukan bot. -->
+        <div class="mt-6">
+          <div
+            data-turnstile
+            data-kunci={kunciTurnstile}
+            class="min-h-[65px]"
+          ></div>
+          <p
+            id="turnstile-galat"
+            data-galat="turnstileToken"
+            hidden
+            class={galat}
+          >
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <Button
+            type="submit"
+            icon="cari"
+            full
+            data-tombol-cek
+            aria-describedby="galat-umum"
+          >
+            <span data-label-cek>Cek Pesanan</span>
+          </Button>
+          <p id="galat-umum" data-galat-umum role="alert" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+      </form>
+    </div>
+  </Container>
 </Base>
+
+<script>
+  import { skemaCekPesanan } from "../components/pesanan/skema-cek";
+
+  type NamaIsian = "email" | "nomor" | "turnstileToken";
+  const urutan: NamaIsian[] = ["email", "nomor", "turnstileToken"];
+
+  interface Turnstile {
+    render: (
+      el: HTMLElement,
+      opsi: Record<string, unknown>,
+    ) => string | undefined;
+    reset: (id?: string) => void;
+  }
+  const w = window as typeof window & {
+    turnstile?: Turnstile;
+    semestarTurnstileSiap?: () => void;
+  };
+
+  const form = document.querySelector<HTMLFormElement>("[data-form-cek]");
+  if (form) {
+    const email = form.querySelector<HTMLInputElement>("#email")!;
+    const nomor = form.querySelector<HTMLInputElement>("#nomor")!;
+    const tombol = form.querySelector<HTMLButtonElement>("[data-tombol-cek]")!;
+    const label = form.querySelector<HTMLElement>("[data-label-cek]")!;
+    const galatUmum = form.querySelector<HTMLElement>("[data-galat-umum]")!;
+    const kotakTurnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
+    const kolomUntuk: Partial<Record<NamaIsian, HTMLInputElement>> = {
+      email,
+      nomor,
+    };
+
+    let token = "";
+    let idWidget: string | undefined;
+    let sedangKirim = false;
+
+    // Nomor bisa diisi otomatis dari ?nomor=... (misalnya dari tautan bantuan).
+    const dariAlamat = new URLSearchParams(window.location.search).get("nomor");
+    if (dariAlamat) nomor.value = dariAlamat.slice(0, 60);
+
+    function tampilkanGalat(n: NamaIsian, pesan?: string) {
+      const p = form!.querySelector<HTMLElement>(`[data-galat="${n}"]`)!;
+      p.querySelector("span")!.textContent = pesan ?? "";
+      p.hidden = !pesan;
+      const k = kolomUntuk[n];
+      if (k) {
+        if (pesan) k.setAttribute("aria-invalid", "true");
+        else k.removeAttribute("aria-invalid");
+      }
+    }
+
+    function tampilkanGalatUmum(pesan?: string) {
+      galatUmum.querySelector("span")!.textContent = pesan ?? "";
+      galatUmum.hidden = !pesan;
+    }
+
+    function tokenBaru() {
+      token = "";
+      w.turnstile?.reset(idWidget);
+    }
+
+    const ambilIsian = () => ({
+      email: email.value,
+      nomor: nomor.value,
+      turnstileToken: token,
+    });
+
+    // Periksa satu kolom saat ditinggalkan (sama seperti checkout).
+    for (const n of ["email", "nomor"] as const) {
+      kolomUntuk[n]!.addEventListener("blur", () => {
+        if (!kolomUntuk[n]!.value) return;
+        const cek = skemaCekPesanan.safeParse(ambilIsian());
+        const masalah = cek.success
+          ? undefined
+          : cek.error.issues.find((m) => m.path[0] === n);
+        tampilkanGalat(n, masalah?.message);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sedangKirim) return;
+      tampilkanGalatUmum();
+      const cek = skemaCekPesanan.safeParse(ambilIsian());
+      const pesan = new Map<string, string>();
+      if (!cek.success) {
+        for (const m of cek.error.issues) {
+          const n = String(m.path[0]);
+          if (!pesan.has(n)) pesan.set(n, m.message);
+        }
+      }
+      for (const n of urutan) tampilkanGalat(n, pesan.get(n));
+      if (!cek.success) {
+        const pertama = urutan.find((n) => pesan.has(n));
+        if (pertama) kolomUntuk[pertama]?.focus();
+        return;
+      }
+
+      sedangKirim = true;
+      tombol.disabled = true;
+      tombol.setAttribute("aria-busy", "true");
+      label.textContent = "Mencari…";
+      let pindah = false;
+      try {
+        const res = await fetch("/api/orders/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cek.data),
+        });
+        const isi = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          nomor?: string;
+          pesan?: string;
+          kolom?: Record<string, string>;
+        };
+        if (res.ok && isi.ok && isi.nomor) {
+          pindah = true;
+          label.textContent = "Membuka pesanan…";
+          window.location.assign(`/pesanan/${encodeURIComponent(isi.nomor)}`);
+          return;
+        }
+        const kolom = isi.kolom ?? {};
+        for (const n of urutan) tampilkanGalat(n, kolom[n]);
+        if (!urutan.some((n) => kolom[n])) {
+          tampilkanGalatUmum(
+            isi.pesan ?? "Pesanan belum bisa dicari. Coba lagi, ya.",
+          );
+        }
+      } catch {
+        tampilkanGalatUmum(
+          "Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.",
+        );
+      } finally {
+        if (!pindah) {
+          sedangKirim = false;
+          tombol.disabled = false;
+          tombol.removeAttribute("aria-busy");
+          label.textContent = "Cek Pesanan";
+          // Token Turnstile hanya berlaku sekali.
+          tokenBaru();
+        }
+      }
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        sedangKirim = false;
+        tombol.disabled = false;
+        label.textContent = "Cek Pesanan";
+        tokenBaru();
+      }
+    });
+
+    w.semestarTurnstileSiap = () => {
+      idWidget = w.turnstile?.render(kotakTurnstile, {
+        sitekey: kotakTurnstile.dataset.kunci,
+        language: "id",
+        theme: "light",
+        callback: (t: string) => {
+          token = t;
+          tampilkanGalat("turnstileToken");
+        },
+        "expired-callback": () => {
+          token = "";
+        },
+        "error-callback": () => {
+          token = "";
+          tampilkanGalat(
+            "turnstileToken",
+            "Pemeriksaan keamanan gagal dimuat. Periksa internet, lalu muat ulang halaman ini.",
+          );
+        },
+      });
+    };
+    const skrip = document.createElement("script");
+    skrip.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=semestarTurnstileSiap";
+    skrip.async = true;
+    skrip.onerror = () =>
+      tampilkanGalat(
+        "turnstileToken",
+        "Pemeriksaan keamanan gagal dimuat. Periksa internet, lalu muat ulang halaman ini.",
+      );
+    document.head.append(skrip);
+  }
+</script>

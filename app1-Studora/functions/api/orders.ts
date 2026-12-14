@@ -25,6 +25,7 @@
 
 import { skemaCheckout } from "../../src/components/cart/skema-checkout";
 import { pilihPenyedia, type EnvPembayaran } from "../lib/payments/pilih";
+import { periksaTurnstile } from "../lib/turnstile";
 
 interface Env extends EnvPembayaran {
   DB: D1Database;
@@ -62,27 +63,6 @@ function buatNomorPesanan(): string {
   const acak = crypto.getRandomValues(new Uint8Array(20));
   // 256 habis dibagi 32, jadi setiap huruf punya peluang yang sama.
   return "SMT-" + Array.from(acak, (b) => HURUF[b & 31]).join("");
-}
-
-async function periksaTurnstile(
-  token: string,
-  rahasia: string,
-  ip: string | null,
-): Promise<boolean> {
-  const data = new FormData();
-  data.append("secret", rahasia);
-  data.append("response", token);
-  if (ip) data.append("remoteip", ip);
-  try {
-    const res = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      { method: "POST", body: data },
-    );
-    const hasil = (await res.json()) as { success?: boolean };
-    return hasil.success === true;
-  } catch {
-    return false;
-  }
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

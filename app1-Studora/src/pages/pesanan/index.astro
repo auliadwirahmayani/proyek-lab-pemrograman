@@ -2,15 +2,26 @@
 import Base from "../../layouts/Base.astro";
 import Container from "../../components/Container.astro";
 import Button from "../../components/Button.astro";
+import Badge from "../../components/Badge.astro";
 
-// Halaman /pesanan/[nomor], versi SEDERHANA (Milestone 10).
+// Halaman /pesanan/[nomor] (Milestone 12; desain 6a–6d di
+// docs/design/peta-tombol.md bagian 6).
 //
 // Sumopod mengembalikan pembeli ke sini setelah membayar (success_return_url)
-// atau membatalkan (cancel_return_url = ...?batal=1). Halaman ini statis dan
-// TIDAK bertanya ke server: kembali ke alamat ini tidak membuktikan pembayaran
-// (roadmap M11: halaman redirect hanya menampilkan status, tidak memberi
-// akses). Status asli (desain 6a–6d di docs/design/peta-tombol.md bagian 6)
-// dibuat di Milestone 12 setelah webhook M11 ada.
+// atau membatalkan (cancel_return_url = ...?batal=1). Form /cek-pesanan juga
+// membuka halaman ini. Status selalu diambil dari server lewat
+// GET /api/orders/status?nomor=..., yang membaca database. Parameter
+// ?order_id=&status= dari Sumopod TIDAK dipakai, karena siapa pun bisa
+// mengetiknya sendiri.
+//
+// Empat tampilan: menunggu bayar (6a), lunas (6b), gagal (6c), kedaluwarsa
+// (6d). Selama masih menunggu bayar, halaman bertanya lagi ke server setiap
+// 5 detik (paling lama 2 menit), karena kabar lunas dari Sumopod bisa datang
+// beberapa detik setelah pembeli kembali ke sini.
+//
+// Keputusan pemilik M12: link unduhan HANYA dikirim lewat email. Tampilan
+// lunas menulis ke email mana file dikirim (disamarkan) dan menyediakan
+// tombol "Kirim Ulang Email" (POST /api/orders/resend-email).
 //
 // public/_redirects mengarahkan semua /pesanan/<nomor> ke halaman ini tanpa
 // mengubah alamat. ?tiruan=1 = datang dari penyedia tiruan di laptop.
@@ -23,8 +34,23 @@ import Button from "../../components/Button.astro";
 >
   <Container class="py-10 md:py-16">
     <div class="mx-auto max-w-3xl" data-pesanan>
-      <h1 data-judul class="text-4xl md:text-5xl">
-        Pesanan kamu
+      <div data-badge-wadah hidden class="mb-4">
+        <span data-badge="pending" hidden>
+          <Badge variant="menunggu" />
+        </span>
+        <span data-badge="paid" hidden>
+          <Badge variant="lunas" />
+        </span>
+        <span data-badge="failed" hidden>
+          <Badge variant="gagal" />
+        </span>
+        <span data-badge="expired" hidden>
+          <Badge variant="kedaluwarsa" />
+        </span>
+      </div>
+
+      <h1 data-judul class="text-4xl md:text-5xl" tabindex="-1">
+        Memeriksa pesanan…
       </h1>
 
       <p
@@ -33,6 +59,10 @@ import Button from "../../components/Button.astro";
         class="mt-4 rounded-md border-2 border-ink bg-kobalt-50 px-4 py-3 text-sm font-bold"
       >
         Mode uji di laptop: tidak ada pembayaran sungguhan.
+      </p>
+
+      <p data-keterangan class="mt-4 text-lg text-ink-muted" aria-live="polite">
+        Sebentar, ya.
       </p>
 
       <div
@@ -54,27 +84,72 @@ import Button from "../../components/Button.astro";
         </Button>
       </div>
 
-      <p data-keterangan class="mt-6 text-lg text-ink-muted">
-        Membaca nomor pesanan…
-      </p>
+      <!-- Ringkasan isi pesanan -->
+      <section
+        data-ringkasan
+        hidden
+        class="mt-6 rounded-lg border-2 border-ink bg-putih p-4 md:p-5"
+        aria-label="Isi pesanan"
+      >
+        <ul data-daftar-item class="divide-y divide-ink/15"></ul>
+        <div class="mt-3 flex justify-between border-t-2 border-ink pt-3 text-lg font-bold">
+          <span>Total</span>
+          <span data-total></span>
+        </div>
+        <p data-waktu class="mt-3 text-sm text-ink-muted"></p>
+      </section>
 
-      <div
-        data-kotak-info
+      <!-- Lunas: info email + kirim ulang -->
+      <section
+        data-bagian-email
         hidden
         class="mt-6 rounded-lg border-2 border-ink bg-kuning-100 p-5 md:p-6"
       >
-        <h2 class="text-xl">Status otomatis sedang dibuat</h2>
-        <p class="mt-2 text-ink-muted">
-          Toko Semestar masih dibangun. Konfirmasi pembayaran otomatis dan
-          pengiriman file ke email sedang kami siapkan. Simpan nomor pesanan di
-          atas, ya.
-        </p>
-      </div>
+        <h2 data-email-judul class="text-xl">
+          File dikirim ke email kamu
+        </h2>
+        <p data-email-isi class="mt-2 text-ink-muted"></p>
+        <div class="mt-4">
+          <Button
+            type="button"
+            variant="kedua"
+            icon="surat"
+            data-tombol-kirim-ulang
+          >
+            <span data-label-kirim-ulang>Kirim Ulang Email</span>
+          </Button>
+        </div>
+        <p
+          data-pesan-kirim-ulang
+          class="mt-3 text-sm font-bold"
+          aria-live="polite"
+        ></p>
+      </section>
 
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <span data-aksi-batal hidden class="contents">
+      <div class="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
+        <span data-aksi="bayar" hidden class="contents">
+          <Button href="#" icon="qr" data-link-bayar>
+            Bayar dengan QRIS
+          </Button>
+        </span>
+        <span data-aksi="perbarui" hidden class="contents">
+          <Button type="button" variant="kedua" data-tombol-perbarui>
+            Perbarui Status
+          </Button>
+        </span>
+        <span data-aksi="checkout" hidden class="contents">
           <Button href="/checkout" icon="qr">
-            Kembali ke Checkout
+            <span data-label-checkout>Coba Bayar Lagi</span>
+          </Button>
+        </span>
+        <span data-aksi="cek" hidden class="contents">
+          <Button href="/cek-pesanan" icon="cari">
+            Cek Pesanan
+          </Button>
+        </span>
+        <span data-aksi="ulang" hidden class="contents">
+          <Button type="button" data-tombol-ulang>
+            Coba Lagi
           </Button>
         </span>
         <Button href="/template" variant="kedua">
@@ -89,6 +164,25 @@ import Button from "../../components/Button.astro";
 </Base>
 
 <script>
+  import { formatRupiah } from "../../data/produk";
+  import { POLA_NOMOR } from "../../components/pesanan/skema-cek";
+
+  type Status = "pending" | "paid" | "failed" | "expired";
+  interface Info {
+    ok: true;
+    nomor: string;
+    status: Status;
+    total: number;
+    item: { nama: string; harga: number }[];
+    dibuat: string;
+    batasBayar: string;
+    dibayar: string | null;
+    emailSamaran: string;
+    linkBayar: string | null;
+    email: { terkirim: boolean; gagal: boolean };
+    unduhanAktif: number;
+  }
+
   const akar = document.querySelector<HTMLElement>("[data-pesanan]");
   if (akar) {
     const $ = <T extends HTMLElement>(s: string) =>
@@ -97,38 +191,200 @@ import Button from "../../components/Button.astro";
     const keterangan = $("keterangan");
     const kotakNomor = $("kotak-nomor");
     const nomorEl = $("nomor");
-    const kotakInfo = $("kotak-info");
-    const aksiBatal = $("aksi-batal");
+    const ringkasan = $("ringkasan");
+    const daftarItem = $<HTMLUListElement>("daftar-item");
+    const totalEl = $("total");
+    const waktuEl = $("waktu");
+    const bagianEmail = $("bagian-email");
+    const emailJudul = $("email-judul");
+    const emailIsi = $("email-isi");
+    const tombolKirimUlang = $<HTMLButtonElement>("tombol-kirim-ulang");
+    const labelKirimUlang = $("label-kirim-ulang");
+    const pesanKirimUlang = $("pesan-kirim-ulang");
+    const linkBayar = $<HTMLAnchorElement>("link-bayar");
+    const labelCheckout = $("label-checkout");
     const tombolSalin = $<HTMLButtonElement>("tombol-salin");
     const labelSalin = $("label-salin");
+
+    const aksi = (nama: string, tampil: boolean) => {
+      akar.querySelector<HTMLElement>(`[data-aksi="${nama}"]`)!.hidden =
+        !tampil;
+    };
+    const semuaAksi = ["bayar", "perbarui", "checkout", "cek", "ulang"];
+
+    const waktu = (iso: string) =>
+      new Intl.DateTimeFormat("id-ID", {
+        dateStyle: "long",
+        timeStyle: "short",
+        timeZone: "Asia/Jakarta",
+      }).format(new Date(iso)) + " WIB";
 
     // Nomor dari alamat: /pesanan/SMT-XXXXXXXXXXXXXXXXXXXX
     const potongan = decodeURIComponent(
       window.location.pathname.replace(/^\/pesanan\/?/, "").replace(/\/$/, ""),
-    );
-    const nomor = /^SMT-[0-9A-HJKMNP-TV-Z]{20}$/.test(potongan) ? potongan : "";
+    ).toUpperCase();
+    const nomor = POLA_NOMOR.test(potongan) ? potongan : "";
     const cari = new URLSearchParams(window.location.search);
     $("tiruan").hidden = cari.get("tiruan") !== "1";
+    const dariBatal = cari.get("batal") === "1";
+
+    function setJudul(teks: string) {
+      judul.textContent = teks;
+      document.title = `${teks} · Semestar`;
+    }
+
+    function tampilkanGalat(
+      teksJudul: string,
+      teksKet: string,
+      bisaUlang: boolean,
+    ) {
+      setJudul(teksJudul);
+      keterangan.textContent = teksKet;
+      for (const a of semuaAksi) aksi(a, false);
+      aksi("cek", true);
+      aksi("ulang", bisaUlang);
+    }
+
+    let percobaanPantau = 0;
+    let pantau: number | undefined;
+
+    function tampilkan(info: Info) {
+      for (const el of akar!.querySelectorAll<HTMLElement>("[data-badge]")) {
+        el.hidden = el.dataset.badge !== info.status;
+      }
+      $("badge-wadah").hidden = false;
+      nomorEl.textContent = info.nomor;
+      kotakNomor.hidden = false;
+
+      daftarItem.replaceChildren(
+        ...info.item.map((i) => {
+          const li = document.createElement("li");
+          li.className = "flex justify-between gap-4 py-2";
+          const n = document.createElement("span");
+          n.textContent = i.nama;
+          const h = document.createElement("span");
+          h.className = "shrink-0 font-bold";
+          h.textContent = formatRupiah(i.harga);
+          li.append(n, h);
+          return li;
+        }),
+      );
+      totalEl.textContent = formatRupiah(info.total);
+      ringkasan.hidden = false;
+
+      for (const a of semuaAksi) aksi(a, false);
+      bagianEmail.hidden = true;
+
+      if (info.status === "pending") {
+        setJudul(
+          dariBatal ? "Pembayaran belum selesai" : "Menunggu pembayaran",
+        );
+        keterangan.textContent = dariBatal
+          ? "Kamu kembali dari halaman bayar sebelum pembayaran selesai. Kamu masih bisa membayar pesanan ini sebelum batas waktunya."
+          : "Kalau kamu baru saja membayar, tunggu sebentar: status di halaman ini diperbarui otomatis begitu pembayaran dikonfirmasi.";
+        waktuEl.textContent = `Bayar sebelum ${waktu(info.batasBayar)} (24 jam setelah pesanan dibuat).`;
+        if (info.linkBayar) {
+          linkBayar.href = info.linkBayar;
+          aksi("bayar", true);
+        }
+        aksi("perbarui", true);
+        // Kabar lunas bisa datang beberapa detik setelah pembeli kembali.
+        if (!dariBatal && percobaanPantau < 24) {
+          percobaanPantau++;
+          pantau = window.setTimeout(() => void muat(true), 5000);
+        }
+      } else if (info.status === "paid") {
+        setJudul("Pembayaran berhasil");
+        keterangan.textContent =
+          "Terima kasih! Link unduhan dikirim ke email kamu, bukan ditampilkan di halaman ini, supaya hanya kamu yang bisa mengunduh.";
+        waktuEl.textContent = info.dibayar
+          ? `Dibayar ${waktu(info.dibayar)}.`
+          : "";
+        bagianEmail.hidden = false;
+        if (info.email.gagal) {
+          emailJudul.textContent = "Email belum berhasil terkirim";
+          emailIsi.textContent = `Kami belum berhasil mengirim email ke ${info.emailSamaran}. Tekan Kirim Ulang Email untuk mencoba lagi.`;
+        } else if (info.email.terkirim) {
+          emailJudul.textContent = "File dikirim ke email kamu";
+          emailIsi.textContent = `Email berisi link unduhan sudah dikirim ke ${info.emailSamaran}. Belum ada? Periksa folder Spam atau Promosi, lalu tekan Kirim Ulang Email kalau tetap tidak ada. Link lama otomatis tidak berlaku setelah dikirim ulang.`;
+        } else {
+          emailJudul.textContent = "Email sedang dikirim";
+          emailIsi.textContent = `Email berisi link unduhan sedang dikirim ke ${info.emailSamaran}. Biasanya sampai dalam beberapa menit; periksa juga folder Spam atau Promosi.`;
+        }
+        const bisaKirim = info.unduhanAktif > 0;
+        tombolKirimUlang.classList.toggle("hidden", !bisaKirim);
+        if (!bisaKirim) {
+          emailIsi.textContent +=
+            " Masa berlaku atau jatah unduhan pesanan ini sudah habis, jadi link tidak bisa dikirim ulang.";
+        }
+      } else if (info.status === "failed") {
+        setJudul("Pembayaran gagal");
+        keterangan.textContent =
+          "Pembayaran untuk pesanan ini tidak berhasil, dan tidak ada uang yang kami terima. Isi keranjangmu masih tersimpan, jadi kamu bisa mencoba lagi.";
+        waktuEl.textContent = "";
+        labelCheckout.textContent = "Coba Bayar Lagi";
+        aksi("checkout", true);
+      } else {
+        setJudul("Waktu bayar habis");
+        keterangan.textContent =
+          "Waktu untuk membayar pesanan ini sudah habis, dan tidak ada uang yang kami terima. Kamu bisa membuat pesanan baru dari keranjang.";
+        waktuEl.textContent = `Batas bayar: ${waktu(info.batasBayar)}.`;
+        labelCheckout.textContent = "Pesan Lagi";
+        aksi("checkout", true);
+      }
+    }
+
+    async function muat(diamDiam = false) {
+      window.clearTimeout(pantau);
+      if (!diamDiam) keterangan.textContent = "Memeriksa status terbaru…";
+      try {
+        const res = await fetch(
+          `/api/orders/status?nomor=${encodeURIComponent(nomor)}`,
+          { cache: "no-store" },
+        );
+        const isi = (await res.json().catch(() => ({}))) as
+          | Info
+          | {
+              ok: false;
+            };
+        if (res.ok && isi.ok) {
+          tampilkan(isi);
+        } else if (res.status === 404) {
+          tampilkanGalat(
+            "Pesanan tidak ditemukan",
+            "Nomor pesanan ini tidak ada di catatan kami. Periksa lagi alamatnya, atau cari pesananmu dengan email dan nomor pesanan.",
+            false,
+          );
+        } else {
+          throw new Error(String(res.status));
+        }
+      } catch {
+        if (diamDiam) return; // pemantauan otomatis: coba lagi nanti saja
+        tampilkanGalat(
+          "Status belum bisa dimuat",
+          "Ada gangguan saat menghubungi server. Periksa internet, lalu coba lagi.",
+          true,
+        );
+      }
+    }
 
     if (!nomor) {
-      judul.textContent = "Nomor pesanan tidak dikenali";
-      keterangan.textContent =
-        "Alamat halaman ini tidak berisi nomor pesanan yang benar. Periksa lagi alamatnya, atau mulai dari daftar template.";
+      tampilkanGalat(
+        "Nomor pesanan tidak dikenali",
+        "Alamat halaman ini tidak berisi nomor pesanan yang benar. Periksa lagi alamatnya, atau cari pesananmu dengan email dan nomor pesanan.",
+        false,
+      );
     } else {
-      nomorEl.textContent = nomor;
-      kotakNomor.hidden = false;
-      kotakInfo.hidden = false;
-      if (cari.get("batal") === "1") {
-        judul.textContent = "Pembayaran belum selesai";
-        keterangan.textContent =
-          "Kamu kembali dari halaman bayar sebelum pembayaran selesai. Isi keranjangmu masih tersimpan, jadi kamu bisa mencoba lagi dari checkout.";
-        aksiBatal.hidden = false;
-      } else {
-        judul.textContent = "Pesanan kamu tercatat";
-        keterangan.textContent =
-          "Kalau kamu sudah membayar, pembayaranmu sedang dikonfirmasi. Halaman ini belum bisa menampilkan status lunas.";
-      }
-      document.title = `${judul.textContent} · Semestar`;
+      void muat();
+
+      $<HTMLButtonElement>("tombol-perbarui").addEventListener("click", () => {
+        percobaanPantau = 0;
+        void muat();
+      });
+      $<HTMLButtonElement>("tombol-ulang").addEventListener(
+        "click",
+        () => void muat(),
+      );
 
       tombolSalin.addEventListener("click", async () => {
         try {
@@ -138,6 +394,42 @@ import Button from "../../components/Button.astro";
           labelSalin.textContent = "Gagal menyalin";
         }
         setTimeout(() => (labelSalin.textContent = "Salin Nomor"), 2000);
+      });
+
+      tombolKirimUlang.addEventListener("click", async () => {
+        tombolKirimUlang.disabled = true;
+        tombolKirimUlang.setAttribute("aria-busy", "true");
+        labelKirimUlang.textContent = "Mengirim…";
+        pesanKirimUlang.textContent = "";
+        pesanKirimUlang.className = "mt-3 text-sm font-bold";
+        try {
+          const res = await fetch("/api/orders/resend-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nomor }),
+          });
+          const isi = (await res.json().catch(() => ({}))) as {
+            ok?: boolean;
+            pesan?: string;
+            emailSamaran?: string;
+          };
+          if (res.ok && isi.ok) {
+            pesanKirimUlang.textContent = `Terkirim ke ${isi.emailSamaran}. Pakai link di email terbaru; link lama sudah tidak berlaku.`;
+            pesanKirimUlang.classList.add("text-status-lunas");
+          } else {
+            pesanKirimUlang.textContent =
+              isi.pesan ?? "Email belum berhasil dikirim. Coba lagi nanti.";
+            pesanKirimUlang.classList.add("text-error");
+          }
+        } catch {
+          pesanKirimUlang.textContent =
+            "Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.";
+          pesanKirimUlang.classList.add("text-error");
+        } finally {
+          tombolKirimUlang.disabled = false;
+          tombolKirimUlang.removeAttribute("aria-busy");
+          labelKirimUlang.textContent = "Kirim Ulang Email";
+        }
       });
     }
   }
