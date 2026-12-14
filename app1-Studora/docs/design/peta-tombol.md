@@ -106,9 +106,13 @@ Bisa berisi lebih dari satu template (contoh di desain: TaskFlow + GradeFlow). P
 
 Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email, centang refund, atau pemeriksaan Turnstile belum lengkap.
 
-*(Milestone 8)* Kalau isian sudah benar, tombol "Bayar dengan QRIS" (tulisannya berubah jadi "Memproses…" selama menunggu) mengirim isian ke `POST /api/orders`. Server mencatat pesanan `pending`, lalu halaman menampilkan kotak "Pesanan tercatat" berisi nomor pesanan dan total dari server, dengan penjelasan bahwa pembayaran QRIS belum dibuka dan tidak ada yang ditagih. Isi keranjang tidak dihapus. Galat dari server tampil di bawah kolom yang salah, atau di bawah tombol untuk galat umum (misalnya template tidak dijual atau internet putus). Membuka halaman bayar dipasang di Milestone 10. Kalau keranjang kosong, halaman checkout menampilkan "Keranjang masih kosong" dengan tombol Lihat Template (`/template`).
+*(Milestone 8)* Kalau isian sudah benar, tombol "Bayar dengan QRIS" (tulisannya berubah jadi "Memproses…" selama menunggu) mengirim isian ke `POST /api/orders`. Server mencatat pesanan `pending`, lalu halaman menampilkan kotak "Pesanan tercatat" berisi nomor pesanan dan total dari server, dengan penjelasan bahwa pembayaran QRIS belum dibuka dan tidak ada yang ditagih. Isi keranjang tidak dihapus. Galat dari server tampil di bawah kolom yang salah, atau di bawah tombol untuk galat umum (misalnya template tidak dijual atau internet putus). Kalau keranjang kosong, halaman checkout menampilkan "Keranjang masih kosong" dengan tombol Lihat Template (`/template`).
+
+*(Milestone 10)* Server sekaligus membuat transaksi QRIS di Sumopod (sandbox) dan membalas alamat halaman bayar (`payment_link_url`). Halaman langsung pindah ke halaman bayar Sumopod; tombol tetap terkunci ("Membuka halaman bayar…") supaya tidak ada pesanan kedua. Kotak "Pesanan tercatat" berisi nomor, total, dan tombol **Buka Halaman Bayar** sebagai cadangan bila perpindahan tertahan. Kalau transaksi gagal dibuat, muncul "Halaman bayar QRIS gagal dibuka. Belum ada yang ditagih…" di bawah tombol. Isi keranjang tidak dihapus.
 
 ## 6. Status pesanan `/pesanan/[nomor]`
+
+*(Milestone 10, versi sederhana)* Sumopod mengembalikan pembeli ke sini setelah bayar (`success_return_url`) atau batal (`cancel_return_url` = `/pesanan/[nomor]?batal=1`). Halaman masih statis dan tidak bertanya ke server, karena kembali ke alamat ini tidak membuktikan pembayaran. Isinya: `<h1>` "Pesanan kamu tercatat" (atau "Pembayaran belum selesai" bila `?batal=1`, atau "Nomor pesanan tidak dikenali" bila nomornya salah), nomor pesanan dengan tombol **Salin Nomor**, kotak "Status otomatis sedang dibuat", lalu **Kembali ke Checkout** (`/checkout`, hanya saat batal), **Lihat Template** (`/template`), dan **Kembali ke Beranda** (`/`). Empat tampilan di bawah ini (6a–6d) dibuat di Milestone 12 setelah webhook Milestone 11 ada.
 
 Satu alamat, empat tampilan. Status selalu ditulis dengan kata, bukan hanya warna (lihat `design-system.md` bagian 2).
 
@@ -184,7 +188,7 @@ Isi refund masih **usulan** (`fitur.md`) dan diberi tanda "Draf" di desain sampa
 
 ## Hal yang belum pasti
 
-- **Halaman bayar QRIS:** desain ini memakai halaman bayar milik Sumopod (`payment_link_url`). Jika respons Sumopod ternyata hanya memberi `payment_code`, kode QR digambar sendiri di halaman 6a. Dipastikan saat uji sandbox (Milestone 10).
+- ~~**Halaman bayar QRIS:**~~ Sudah dipastikan di Milestone 10: jawaban Sumopod memuat `payment_link_url`, jadi dipakai halaman bayar milik Sumopod dan QR tidak perlu digambar sendiri.
 - **Email toko** untuk "Hubungi Kami" belum ada.
 - **Isi template** (nama lembar, tangkapan layar TaskFlow, GradeFlow, MoneyFlow) menunggu file produk asli (Milestone 13). Di desain ditandai sebagai tempat gambar.
 - **Harga GradeFlow dan MoneyFlow** belum ditetapkan pemilik. Desain sementara memakai Rp 15.000, sama dengan TaskFlow.

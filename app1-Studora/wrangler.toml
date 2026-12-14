@@ -22,3 +22,16 @@ migrations_dir = "db/migrations"
 [[kv_namespaces]]
 binding = "FILES"
 id = "d47f18d5dca2409abc8e36bc41b2fde8"
+
+# Pembayaran (Milestone 10). Nilai di sini BUKAN rahasia dan berlaku juga online.
+# API key dan token webhook ada di .dev.vars (lokal) dan secret Cloudflare (online).
+# - Penyedia pembayaran bawaan: Sumopod (functions/lib/payments/pilih.ts).
+#   PAYMENT_PROVIDER sengaja TIDAK ditulis di sini: nilai [vars] di sini
+#   ternyata menimpa .dev.vars dan --binding saat wrangler pages dev. Untuk uji
+#   lokal dengan penyedia tiruan, tulis PAYMENT_PROVIDER=tiruan di .dev.vars.
+# - SUMOPOD_API_BASE: alamat SANDBOX. Diganti ke alamat Live di Milestone 15.
+# - ALAMAT_SITUS: Sumopod hanya menerima alamat kembali https, jadi saat diuji
+#   dari laptop (http://127.0.0.1) pembeli dikembalikan ke situs online.
+[vars]
+SUMOPOD_API_BASE = "https://api-pay-sandbox.sumopod.com"
+ALAMAT_SITUS = "https://semestar.pages.dev"

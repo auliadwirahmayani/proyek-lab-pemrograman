@@ -11,11 +11,22 @@
 // 4. Nomor pesanan acak (sekitar 100 bit) dibuat, lalu pesanan dan isinya
 //    disimpan sekaligus dalam satu batch (semua tersimpan atau tidak sama sekali).
 //
-// Pembayaran QRIS (Milestone 10) belum ada; pesanan hanya tercatat.
+// 5. (Milestone 10) Transaksi QRIS dibuat lewat penyedia pembayaran
+//    (functions/lib/payments/), dengan order_id = nomor pesanan dan amount =
+//    total dari database. payment_id dan alamat halaman bayar disimpan di
+//    orders, lalu alamat halaman bayar dikirim ke browser sebagai linkBayar.
+//    Kode di sini tidak tahu penyedianya Sumopod atau tiruan.
+//
+// Bila transaksi gagal dibuat, pesanan tetap "pending" tanpa payment_id dan
+// pembeli diminta mencoba lagi (pesanan baru). Pesanan itu kedaluwarsa sendiri.
+// Catatan M11: bila Sumopod sempat membuat transaksi tetapi jawabannya tidak
+// sampai (misalnya batas waktu habis), webhook bisa datang untuk pesanan yang
+// payment_id-nya kosong; cocokkan lewat order_id dan amount.
 
 import { skemaCheckout } from "../../src/components/cart/skema-checkout";
+import { pilihPenyedia, type EnvPembayaran } from "../lib/payments/pilih";
 
-interface Env {
+interface Env extends EnvPembayaran {
   DB: D1Database;
   TURNSTILE_SECRET_KEY?: string;
 }
@@ -26,8 +37,9 @@ interface BarisProduk {
   price: number;
 }
 
-/** Batas bayar QRIS Sumopod: 24 jam (docs/sumopod-notes.md). */
-const MASA_BAYAR_MS = 24 * 60 * 60 * 1000;
+/** Batas bayar QRIS Sumopod: 24 jam, maksimum (docs/sumopod-notes.md). */
+const MASA_BAYAR_JAM = 24;
+const MASA_BAYAR_MS = MASA_BAYAR_JAM * 60 * 60 * 1000;
 /** Isian checkout kecil; kiriman yang jauh lebih besar pasti bukan dari form. */
 const UKURAN_MAKS = 10_000;
 
@@ -102,6 +114,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return galat(400, "Ada isian yang belum benar.", kolom);
   }
   const isian = cek.data;
+
+  // Penyedia pembayaran disiapkan sebelum apa pun disimpan: bila pengaturannya
+  // salah (misalnya API key belum dipasang), tidak ada pesanan yatim.
+  const alamatSitus = new URL(request.url);
+  let penyedia;
+  try {
+    penyedia = pilihPenyedia(env, alamatSitus);
+  } catch (e) {
+    console.error("Penyedia pembayaran tidak siap:", String(e));
+    return galat(
+      503,
+      "Pembayaran sedang tidak bisa dipakai. Coba lagi nanti, ya.",
+    );
+  }
 
   // 2. Turnstile. Tanpa kunci rahasia, server menolak (tidak lolos diam-diam).
   if (!env.TURNSTILE_SECRET_KEY) {
@@ -181,9 +207,44 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     }
   }
 
+  // 5. Buat transaksi QRIS di penyedia pembayaran.
+  const halamanPesanan = `${alamatSitus.origin}/pesanan/${nomor}`;
+  let bayar;
+  try {
+    bayar = await penyedia.createPayment({
+      orderId: nomor,
+      amount: total,
+      expiresInHours: MASA_BAYAR_JAM,
+      successUrl: halamanPesanan,
+      cancelUrl: `${halamanPesanan}?batal=1`,
+    });
+  } catch (e) {
+    console.error(
+      `Transaksi ${penyedia.nama} gagal untuk ${nomor}:`,
+      String(e),
+    );
+    return galat(
+      502,
+      "Halaman bayar QRIS gagal dibuka. Belum ada yang ditagih. Coba tekan Bayar lagi sebentar lagi, ya.",
+    );
+  }
+  try {
+    await env.DB.prepare(
+      `UPDATE orders SET payment_id = ?, payment_url = ?, updated_at = ?
+        WHERE id = ? AND payment_id IS NULL`,
+    )
+      .bind(bayar.paymentId, bayar.paymentUrl, new Date().toISOString(), nomor)
+      .run();
+  } catch (e) {
+    // Transaksi sudah ada di penyedia; pembeli tetap boleh membayar. M11
+    // mencocokkan webhook lewat order_id dan amount, bukan hanya payment_id.
+    console.error(`Gagal menyimpan payment_id untuk ${nomor}:`, String(e));
+  }
+
   return balas(201, {
     ok: true,
     nomorPesanan: nomor,
+    linkBayar: bayar.paymentUrl,
     status: "pending",
     total,
     batasBayar,

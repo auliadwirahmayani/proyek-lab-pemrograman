@@ -15,9 +15,12 @@ import { produk, formatRupiah } from "../../data/produk";
 //   memeriksa ulang isian dan Turnstile, menghitung harga dari database, lalu
 //   mencatat pesanan "pending". Total yang ditampilkan sesudahnya adalah
 //   total dari server.
-// - Pembayaran QRIS belum ada (Milestone 10). Setelah pesanan tercatat,
-//   halaman menampilkan nomor pesanan dan menjelaskan bahwa pembayaran belum
-//   dibuka; tidak ada yang ditagih. Isi keranjang tidak dihapus.
+// - (Milestone 10) Server sekaligus membuat transaksi QRIS (Sumopod sandbox)
+//   dan membalas linkBayar = halaman bayar milik Sumopod. Browser langsung
+//   pindah ke sana. Kotak "Pesanan tercatat" muncul dengan tombol "Buka
+//   Halaman Bayar" untuk berjaga bila pindah halaman tertahan. Setelah bayar
+//   atau batal, Sumopod mengembalikan pembeli ke /pesanan/[nomor].
+//   Isi keranjang tidak dihapus (pembeli bisa batal dan kembali).
 
 // Kunci situs Turnstile bersifat publik (memang terlihat di HTML), jadi boleh
 // di sini. Selama belum ada kunci asli, dipakai kunci uji resmi Cloudflare
@@ -194,9 +197,14 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
             </div>
           </dl>
           <p class="mt-3 text-ink-muted">
-            Pembayaran QRIS belum dibuka, karena toko Semestar masih dibangun,
-            jadi belum ada yang ditagih. Isi keranjangmu tetap tersimpan.
+            Membuka halaman bayar QRIS… Kalau tidak terbuka otomatis, tekan
+            tombol di bawah.
           </p>
+          <div class="mt-4">
+            <Button href="#" icon="qr" full data-hasil-link>
+              Buka Halaman Bayar
+            </Button>
+          </div>
         </div>
       </form>
 
@@ -285,6 +293,8 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
     const hasil = form.querySelector<HTMLElement>("[data-hasil]")!;
     const hasilNomor = hasil.querySelector<HTMLElement>("[data-hasil-nomor]")!;
     const hasilTotal = hasil.querySelector<HTMLElement>("[data-hasil-total]")!;
+    const hasilLink =
+      hasil.querySelector<HTMLAnchorElement>("[data-hasil-link]")!;
     const labelBayar = tombol.querySelector<HTMLElement>("[data-label-bayar]")!;
     const galatUmum = form.querySelector<HTMLElement>("[data-galat-umum]")!;
     const kotakTurnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
@@ -301,6 +311,7 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
     let token = "";
     let idWidget: string | undefined;
     let sedangKirim = false;
+    let pindahHalaman = false;
 
     const kolomUntuk: Partial<Record<NamaIsian, HTMLInputElement>> = {
       nama,
@@ -404,6 +415,23 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
       aturTombol();
     }
 
+    /**
+     * Halaman bayar harus https (Sumopod). Alamat di situs ini sendiri juga
+     * boleh (penyedia tiruan di laptop). Selain itu ditolak.
+     */
+    function alamatBayarAman(teks?: string): string | undefined {
+      if (!teks) return undefined;
+      try {
+        const u = new URL(teks, window.location.href);
+        if (u.protocol === "https:" || u.origin === window.location.origin) {
+          return u.href;
+        }
+      } catch {
+        // alamat rusak
+      }
+      return undefined;
+    }
+
     /** Kirim ke server; server memeriksa ulang dan menghitung harga sendiri. */
     async function buatPesanan(data: unknown) {
       sedangKirim = true;
@@ -424,12 +452,18 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
           kolom?: Record<string, string>;
           nomorPesanan?: string;
           total?: number;
+          linkBayar?: string;
         };
-        if (res.ok && isiRes.ok && isiRes.nomorPesanan) {
+        const link = alamatBayarAman(isiRes.linkBayar);
+        if (res.ok && isiRes.ok && isiRes.nomorPesanan && link) {
           hasilNomor.textContent = isiRes.nomorPesanan;
           hasilTotal.textContent = formatRupiah(isiRes.total ?? 0);
+          hasilLink.href = link;
           hasil.hidden = false;
           hasil.focus();
+          labelBayar.textContent = "Membuka halaman bayar…";
+          pindahHalaman = true;
+          window.location.assign(link);
           return;
         }
         // Galat per kolom dari server (aturan yang sama dengan browser).
@@ -457,12 +491,27 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
           "Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.",
         );
       } finally {
-        sedangKirim = false;
-        labelBayar.textContent = "Bayar dengan QRIS";
-        tombol.removeAttribute("aria-busy");
-        tokenBaru();
+        // Saat pindah ke halaman bayar, tombol tetap terkunci supaya tidak
+        // ada pesanan kedua yang terbuat karena klik ulang.
+        if (!pindahHalaman) selesaiKirim();
       }
     }
+
+    function selesaiKirim() {
+      sedangKirim = false;
+      labelBayar.textContent = "Bayar dengan QRIS";
+      tombol.removeAttribute("aria-busy");
+      tokenBaru();
+    }
+
+    // Pembeli menekan "kembali" dari halaman bayar dan browser memakai salinan
+    // halaman lama: buka lagi kuncinya supaya bisa mencoba lagi.
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted && pindahHalaman) {
+        pindahHalaman = false;
+        selesaiKirim();
+      }
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -488,7 +537,6 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
         if (pertama) kolomUntuk[pertama]?.focus();
         return;
       }
-      // Milestone 10 nanti: setelah pesanan dibuat, buka halaman bayar QRIS.
       void buatPesanan(cek.data);
     });
 

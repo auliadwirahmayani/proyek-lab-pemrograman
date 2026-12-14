@@ -1,3 +1,7 @@
 # Cloudflare Pages: semua /unduh/<token> memakai halaman /unduh/ yang sama
 # (status 200 = alamat di browser tidak berubah). Lihat src/pages/unduh/index.astro.
 /unduh/* /unduh/ 200
+
+# Semua /pesanan/<nomor> memakai halaman /pesanan/ yang sama (Milestone 10;
+# tujuan kembali dari halaman bayar Sumopod). Lihat src/pages/pesanan/index.astro.
+/pesanan/* /pesanan/ 200

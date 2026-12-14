@@ -19,7 +19,8 @@
     "file:contoh": "node penyimpanan/buat-file-contoh.mjs",
     "file:upload:local": "node penyimpanan/unggah-file.mjs --local",
     "file:upload:remote": "node penyimpanan/unggah-file.mjs --remote",
-    "dev:tandai-lunas": "node db/tandai-lunas-dev.mjs"
+    "dev:tandai-lunas": "node db/tandai-lunas-dev.mjs",
+    "bayar:coba-sandbox": "node pembayaran/coba-sandbox.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

@@ -1,0 +1,144 @@
+---
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Button from "../../components/Button.astro";
+
+// Halaman /pesanan/[nomor], versi SEDERHANA (Milestone 10).
+//
+// Sumopod mengembalikan pembeli ke sini setelah membayar (success_return_url)
+// atau membatalkan (cancel_return_url = ...?batal=1). Halaman ini statis dan
+// TIDAK bertanya ke server: kembali ke alamat ini tidak membuktikan pembayaran
+// (roadmap M11: halaman redirect hanya menampilkan status, tidak memberi
+// akses). Status asli (desain 6a–6d di docs/design/peta-tombol.md bagian 6)
+// dibuat di Milestone 12 setelah webhook M11 ada.
+//
+// public/_redirects mengarahkan semua /pesanan/<nomor> ke halaman ini tanpa
+// mengubah alamat. ?tiruan=1 = datang dari penyedia tiruan di laptop.
+---
+
+<Base
+  title="Status Pesanan · Semestar"
+  description="Status pesanan Semestar kamu."
+  noindex
+>
+  <Container class="py-10 md:py-16">
+    <div class="mx-auto max-w-3xl" data-pesanan>
+      <h1 data-judul class="text-4xl md:text-5xl">
+        Pesanan kamu
+      </h1>
+
+      <p
+        data-tiruan
+        hidden
+        class="mt-4 rounded-md border-2 border-ink bg-kobalt-50 px-4 py-3 text-sm font-bold"
+      >
+        Mode uji di laptop: tidak ada pembayaran sungguhan.
+      </p>
+
+      <div
+        data-kotak-nomor
+        hidden
+        class="mt-6 flex flex-col gap-3 rounded-lg border-2 border-ink bg-putih p-4 sm:flex-row sm:items-center sm:justify-between md:p-5"
+      >
+        <div class="min-w-0">
+          <p class="text-sm text-ink-muted">Nomor pesanan</p>
+          <p data-nomor class="font-bold break-all"></p>
+        </div>
+        <Button
+          type="button"
+          variant="kedua"
+          class="shrink-0"
+          data-tombol-salin
+        >
+          <span data-label-salin>Salin Nomor</span>
+        </Button>
+      </div>
+
+      <p data-keterangan class="mt-6 text-lg text-ink-muted">
+        Membaca nomor pesanan…
+      </p>
+
+      <div
+        data-kotak-info
+        hidden
+        class="mt-6 rounded-lg border-2 border-ink bg-kuning-100 p-5 md:p-6"
+      >
+        <h2 class="text-xl">Status otomatis sedang dibuat</h2>
+        <p class="mt-2 text-ink-muted">
+          Toko Semestar masih dibangun. Konfirmasi pembayaran otomatis dan
+          pengiriman file ke email sedang kami siapkan. Simpan nomor pesanan di
+          atas, ya.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <span data-aksi-batal hidden class="contents">
+          <Button href="/checkout" icon="qr">
+            Kembali ke Checkout
+          </Button>
+        </span>
+        <Button href="/template" variant="kedua">
+          Lihat Template
+        </Button>
+        <Button href="/" variant="kedua">
+          Kembali ke Beranda
+        </Button>
+      </div>
+    </div>
+  </Container>
+</Base>
+
+<script>
+  const akar = document.querySelector<HTMLElement>("[data-pesanan]");
+  if (akar) {
+    const $ = <T extends HTMLElement>(s: string) =>
+      akar.querySelector<T>(`[data-${s}]`)!;
+    const judul = $("judul");
+    const keterangan = $("keterangan");
+    const kotakNomor = $("kotak-nomor");
+    const nomorEl = $("nomor");
+    const kotakInfo = $("kotak-info");
+    const aksiBatal = $("aksi-batal");
+    const tombolSalin = $<HTMLButtonElement>("tombol-salin");
+    const labelSalin = $("label-salin");
+
+    // Nomor dari alamat: /pesanan/SMT-XXXXXXXXXXXXXXXXXXXX
+    const potongan = decodeURIComponent(
+      window.location.pathname.replace(/^\/pesanan\/?/, "").replace(/\/$/, ""),
+    );
+    const nomor = /^SMT-[0-9A-HJKMNP-TV-Z]{20}$/.test(potongan) ? potongan : "";
+    const cari = new URLSearchParams(window.location.search);
+    $("tiruan").hidden = cari.get("tiruan") !== "1";
+
+    if (!nomor) {
+      judul.textContent = "Nomor pesanan tidak dikenali";
+      keterangan.textContent =
+        "Alamat halaman ini tidak berisi nomor pesanan yang benar. Periksa lagi alamatnya, atau mulai dari daftar template.";
+    } else {
+      nomorEl.textContent = nomor;
+      kotakNomor.hidden = false;
+      kotakInfo.hidden = false;
+      if (cari.get("batal") === "1") {
+        judul.textContent = "Pembayaran belum selesai";
+        keterangan.textContent =
+          "Kamu kembali dari halaman bayar sebelum pembayaran selesai. Isi keranjangmu masih tersimpan, jadi kamu bisa mencoba lagi dari checkout.";
+        aksiBatal.hidden = false;
+      } else {
+        judul.textContent = "Pesanan kamu tercatat";
+        keterangan.textContent =
+          "Kalau kamu sudah membayar, pembayaranmu sedang dikonfirmasi. Halaman ini belum bisa menampilkan status lunas.";
+      }
+      document.title = `${judul.textContent} · Semestar`;
+
+      tombolSalin.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(nomor);
+          labelSalin.textContent = "Tersalin";
+        } catch {
+          labelSalin.textContent = "Gagal menyalin";
+        }
+        setTimeout(() => (labelSalin.textContent = "Salin Nomor"), 2000);
+      });
+    }
+  }
+</script>

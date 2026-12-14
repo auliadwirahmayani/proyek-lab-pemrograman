@@ -20,12 +20,12 @@ Semua perintah aman diulang: Wrangler mencatat migrasi yang sudah jalan di tabel
 | Tabel | Isi |
 |---|---|
 | `products` | Daftar harga resmi (slug, nama, harga, boleh dibeli atau tidak). |
-| `orders` | Satu pesanan: nomor acak, nama, email, total hitungan server, status (`pending`, `paid`, `failed`, `expired`), batas bayar 24 jam. |
+| `orders` | Satu pesanan: nomor acak, nama, email, total hitungan server, status (`pending`, `paid`, `failed`, `expired`), batas bayar 24 jam. Sejak Milestone 10 juga `payment_id` (nomor transaksi Sumopod) dan `payment_url` (halaman bayar Sumopod, migrasi `0002_payment_url.sql`), diisi `POST /api/orders` setelah transaksi QRIS dibuat. |
 | `order_items` | Template di setiap pesanan, dengan salinan nama dan harga saat dibeli. |
 | `downloads` | Akses unduhan (Milestone 9): satu baris per template dalam pesanan. Hanya hash SHA-256 token yang disimpan; batas 5 unduhan dan berlaku 7 hari. Dibaca `functions/api/download.ts`. |
 | `payment_events` | Catatan setiap webhook pembayaran (Milestone 11), termasuk yang ditolak. |
 
-Alasan setiap kolom ditulis sebagai komentar di `migrations/0001_skema_awal.sql`.
+Alasan setiap kolom ditulis sebagai komentar di `migrations/0001_skema_awal.sql` dan `migrations/0002_payment_url.sql`.
 
 ## Uji unduhan di laptop (Milestone 9)
 
