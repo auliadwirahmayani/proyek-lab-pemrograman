@@ -162,6 +162,8 @@ Batas waktu bayar ditulis jelas: 24 jam setelah pesanan dibuat (sesuai `sumopod-
 
 **Keadaan tautan tidak berlaku** (token salah atau pesanan belum lunas): `<h1>` "Tautan unduhan tidak berlaku", tombol "Cek Pesanan" → `/cek-pesanan`.
 
+*(Milestone 9)* Satu tautan = satu template (setiap template di pesanan punya token sendiri), jadi halaman menampilkan satu kartu file, beda dari desain yang memuat beberapa kartu. Kartu juga menulis sisa jatah dan masa berlaku ("sisa 4 dari 5 unduhan · berlaku sampai …"). Tombol "Unduh [nama template]" memeriksa tautan dulu, lalu mengunduh dari `/api/download?token=...`. Keadaan tambahan, semuanya dengan tombol "Cek Pesanan" → `/cek-pesanan`: "Masa berlaku tautan sudah habis" (lewat 7 hari), "Batas unduhan sudah tercapai" (sudah 5 kali), dan "File belum bisa diambil" (gangguan server atau internet; ada tombol tambahan "Coba Lagi" yang memeriksa ulang).
+
 ## 8. Cek pesanan `/cek-pesanan`
 
 | Tombol / tautan | Tujuan / aksi |

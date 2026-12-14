@@ -15,6 +15,9 @@ interface Props {
   image?: string;
   /** true untuk halaman yang tidak perlu muncul di Google (misalnya 404). */
   noindex?: boolean;
+  /** true untuk halaman yang alamatnya berisi rahasia (misalnya token unduhan):
+   *  browser tidak mengirim alamat halaman ke situs lain (Referer). */
+  noreferrer?: boolean;
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   header = "putih",
   image,
   noindex = false,
+  noreferrer = false,
 } = Astro.props;
 
 // Meta SEO dasar (Milestone 6): judul, deskripsi, alamat kanonik,
@@ -39,6 +43,7 @@ const gambarOg = image ? new URL(image, Astro.site) : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={kanonik} />
     {noindex && <meta name="robots" content="noindex" />}
+    {noreferrer && <meta name="referrer" content="no-referrer" />}
     <meta name="theme-color" content="#1e3fc7" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Semestar" />

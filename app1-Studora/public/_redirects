@@ -1,0 +1,3 @@
+# Cloudflare Pages: semua /unduh/<token> memakai halaman /unduh/ yang sama
+# (status 200 = alamat di browser tidak berubah). Lihat src/pages/unduh/index.astro.
+/unduh/* /unduh/ 200

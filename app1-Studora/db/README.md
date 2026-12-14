@@ -22,7 +22,18 @@ Semua perintah aman diulang: Wrangler mencatat migrasi yang sudah jalan di tabel
 | `products` | Daftar harga resmi (slug, nama, harga, boleh dibeli atau tidak). |
 | `orders` | Satu pesanan: nomor acak, nama, email, total hitungan server, status (`pending`, `paid`, `failed`, `expired`), batas bayar 24 jam. |
 | `order_items` | Template di setiap pesanan, dengan salinan nama dan harga saat dibeli. |
-| `downloads` | Akses unduhan (Milestone 9). Hanya hash token yang disimpan. |
+| `downloads` | Akses unduhan (Milestone 9): satu baris per template dalam pesanan. Hanya hash SHA-256 token yang disimpan; batas 5 unduhan dan berlaku 7 hari. Dibaca `functions/api/download.ts`. |
 | `payment_events` | Catatan setiap webhook pembayaran (Milestone 11), termasuk yang ditolak. |
 
 Alasan setiap kolom ditulis sebagai komentar di `migrations/0001_skema_awal.sql`.
+
+## Uji unduhan di laptop (Milestone 9)
+
+Di situs online, status `paid` hanya boleh datang dari webhook pembayaran (Milestone 11). Untuk menguji unduhan sebelum itu, pakai skrip khusus laptop:
+
+1. `npm run build`, lalu `npx wrangler pages dev --port 8790`.
+2. Buat pesanan lewat `/checkout` di http://localhost:8790.
+3. `npm run file:contoh` dan `npm run file:upload:local` (sekali saja).
+4. `npm run dev:tandai-lunas -- terbaru`: pesanan `pending` terbaru jadi `paid`, lalu tautan `/unduh/<token>` dicetak di layar. Token hanya tampil sekali; menjalankan ulang untuk pesanan yang sama membuat token baru dan mengulang hitungan unduhan.
+
+Skrip ini selalu memakai `--local` dan menolak bila diberi `--remote`.

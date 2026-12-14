@@ -13,3 +13,12 @@ binding = "DB"
 database_name = "semestar-db"
 database_id = "f2e53753-6219-4ac6-b4d2-8fad69227819"
 migrations_dir = "db/migrations"
+
+# Penyimpanan file template (Milestone 9): Workers KV, tanpa alamat publik.
+# File hanya bisa diambil lewat functions/api/download.ts dengan token.
+# Di kode server dipanggil lewat env.FILES. Dipakai KV, bukan R2, karena R2
+# wajib kartu pembayaran untuk diaktifkan (docs/keputusan-teknis.md poin 7).
+# id bukan rahasia: hanya penanda namespace mana yang dipakai.
+[[kv_namespaces]]
+binding = "FILES"
+id = "d47f18d5dca2409abc8e36bc41b2fde8"

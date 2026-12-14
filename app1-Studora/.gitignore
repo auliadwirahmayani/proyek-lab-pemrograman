@@ -5,3 +5,8 @@ node_modules
 dist
 .wrangler
 .astro
+# File produk (template berbayar) tidak boleh masuk repo; simpan di Workers KV (lihat penyimpanan/).
+*.xlsx
+*.xls
+*.ods
+file-produk/

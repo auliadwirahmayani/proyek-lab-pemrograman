@@ -16,7 +16,7 @@ Semestar (sebelumnya bernama Studora) adalah toko digital yang menjual template 
 
 ## Teknologi
 
-Astro 7 (output statis) + Tailwind CSS 4, Cloudflare Pages + Pages Functions (folder `functions/`), D1, R2, Resend, dan Sumopod Managed Payment. Alasan setiap pilihan ada di `docs/keputusan-teknis.md`.
+Astro 7 (output statis) + Tailwind CSS 4, Cloudflare Pages + Pages Functions (folder `functions/`), D1, Workers KV (penyimpanan file; R2 butuh kartu, lihat `docs/keputusan-teknis.md` poin 7), Resend, dan Sumopod Managed Payment. Alasan setiap pilihan ada di `docs/keputusan-teknis.md`.
 
 Website contoh: https://semestar.pages.dev
 
@@ -24,7 +24,9 @@ Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, k
 
 ## Status
 
-Milestone 8 selesai: database Cloudflare D1 (`semestar-db`) dan pembuatan pesanan di server. Tombol "Bayar dengan QRIS" di `/checkout` mengirim isian ke `POST /api/orders`; server memeriksa ulang isian dengan skema Zod yang sama, memeriksa token Turnstile, menghitung harga dari tabel `products` (bukan dari browser), lalu mencatat pesanan berstatus `pending` dengan nomor acak seperti `SMT-7K3Q9XWD2MPAR8TB4FHN`. Halaman menampilkan nomor pesanan dan total dari server; pembayaran QRIS belum dibuka (Milestone 10). Sebelumnya (Milestone 7): keranjang dan form checkout tanpa akun. Template bisa dimasukkan ke keranjang dari halaman detail ("Beli Sekarang" atau "Masukkan Keranjang"); isi keranjang disimpan di browser (localStorage) sehingga tetap ada setelah refresh, dan jumlahnya tampil di tombol Keranjang di header. Halaman `/checkout` berisi form nama dan email yang diperiksa dengan Zod, centang Kebijakan Refund, dan Cloudflare Turnstile (masih kunci uji). Sebelumnya (Milestone 6): beranda dengan hero bergerak, katalog `/template`, dan halaman detail setiap template dengan galeri pratinjau (gambar contoh; tangkapan layar asli di Milestone 13). Halaman yang fiturnya belum dibuat (cek pesanan, isi kebijakan) menampilkan penjelasan "sedang dibuat", jadi tidak ada tautan ke halaman kosong. Website online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
+Milestone 9 selesai: penyimpanan file privat dan unduhan bertoken. File template disimpan di Workers KV `semestar-files` (tanpa alamat publik; dipakai KV karena R2 wajib kartu pembayaran) dan hanya bisa diambil lewat `GET /api/download?token=...`. Server memeriksa token (hanya hash SHA-256 yang disimpan di tabel `downloads`), status pesanan harus `paid`, masa berlaku 7 hari, dan batas 5 unduhan per template. Halaman `/unduh/[token]` menampilkan file beserta sisa jatah, atau pesan jelas bila tautan salah, kedaluwarsa, atau sudah dipakai 5 kali. Isi KV sekarang masih file CONTOH (template asli di Milestone 13). Di situs online belum ada pesanan yang bisa berstatus `paid` sampai webhook pembayaran dibuat (Milestone 11); untuk uji di laptop ada `npm run dev:tandai-lunas` yang hanya bisa memakai database lokal.
+
+Sebelumnya, Milestone 8: database Cloudflare D1 (`semestar-db`) dan pembuatan pesanan di server. Tombol "Bayar dengan QRIS" di `/checkout` mengirim isian ke `POST /api/orders`; server memeriksa ulang isian dengan skema Zod yang sama, memeriksa token Turnstile, menghitung harga dari tabel `products` (bukan dari browser), lalu mencatat pesanan berstatus `pending` dengan nomor acak seperti `SMT-7K3Q9XWD2MPAR8TB4FHN`. Halaman menampilkan nomor pesanan dan total dari server; pembayaran QRIS belum dibuka (Milestone 10). Sebelumnya (Milestone 7): keranjang dan form checkout tanpa akun. Template bisa dimasukkan ke keranjang dari halaman detail ("Beli Sekarang" atau "Masukkan Keranjang"); isi keranjang disimpan di browser (localStorage) sehingga tetap ada setelah refresh, dan jumlahnya tampil di tombol Keranjang di header. Halaman `/checkout` berisi form nama dan email yang diperiksa dengan Zod, centang Kebijakan Refund, dan Cloudflare Turnstile (masih kunci uji). Sebelumnya (Milestone 6): beranda dengan hero bergerak, katalog `/template`, dan halaman detail setiap template dengan galeri pratinjau (gambar contoh; tangkapan layar asli di Milestone 13). Halaman yang fiturnya belum dibuat (cek pesanan, isi kebijakan) menampilkan penjelasan "sedang dibuat", jadi tidak ada tautan ke halaman kosong. Website online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
 
 ### Urutan aman setiap ada perubahan
 
@@ -50,6 +52,9 @@ Butuh Node.js 22.23 atau lebih baru (versi yang dipakai tercatat di `.node-versi
 | `npm run deploy` | Build lalu upload ke Cloudflare Pages (perlu `npx wrangler login` sekali) |
 | `npm run db:migrate:local` / `db:seed:local` | Menyiapkan database D1 di laptop dan mengisi harga dari `products.json` (lihat `db/README.md`) |
 | `npm run db:migrate:remote` / `db:seed:remote` | Sama, untuk database online |
+| `npm run file:contoh` | Membuat file .xlsx CONTOH di `.wrangler/file-produk/` (tidak masuk git) |
+| `npm run file:upload:local` / `file:upload:remote` | Mengunggah file dari `.wrangler/file-produk/` ke Workers KV di laptop / online |
+| `npm run dev:tandai-lunas -- <SMT-...\|terbaru>` | KHUSUS LAPTOP: menandai pesanan uji `paid` dan mencetak tautan unduhannya. Menolak database online |
 
 ## Struktur folder
 
@@ -61,10 +66,12 @@ Butuh Node.js 22.23 atau lebih baru (versi yang dipakai tercatat di `.node-versi
 - `src/data/produk.ts`: membaca dan memeriksa `products.json` saat build, plus fungsi bantu (format Rupiah, gambar pratinjau).
 - `src/pages/pratinjau/`: membuat gambar pratinjau contoh saat build (diganti tangkapan layar asli di Milestone 13).
 - `src/styles/global.css`: token warna, huruf, radius, dan bayangan (Tailwind `@theme`).
-- `functions/`: kode server (Cloudflare Pages Functions). `functions/api/health.ts` untuk `/api/health`; `functions/api/orders.ts` untuk `POST /api/orders` (membuat pesanan).
-- `db/`: migrasi database D1 (`db/migrations/`) dan skrip pengisi harga (`db/seed-produk.mjs`). Penjelasan tabel di `db/README.md`.
+- `functions/`: kode server (Cloudflare Pages Functions). `functions/api/health.ts` untuk `/api/health`; `functions/api/orders.ts` untuk `POST /api/orders` (membuat pesanan); `functions/api/download.ts` untuk `GET /api/download` (mengirim file dengan token).
+- `penyimpanan/`: skrip pembuat file contoh dan pengunggah file template ke Workers KV.
+- `public/_redirects`: semua alamat `/unduh/<token>` memakai halaman `src/pages/unduh/index.astro`.
+- `db/`: migrasi database D1 (`db/migrations/`) skrip pengisi harga (`db/seed-produk.mjs`), dan skrip uji khusus laptop `db/tandai-lunas-dev.mjs`. Penjelasan tabel di `db/README.md`.
 - `public/`: file yang disajikan apa adanya (logo, favicon).
 - `docs/`: catatan keputusan, design system, dan desain halaman.
 - Kunci situs Turnstile: diisi lewat variabel `PUBLIC_TURNSTILE_SITE_KEY` saat build. Kalau kosong, dipakai kunci uji resmi Cloudflare (`1x00000000000000000000AA`, selalu lolos, bertuliskan "Hanya untuk pengujian"). Kunci situs memang publik; kunci rahasianya tidak boleh masuk repo.
-- `wrangler.toml`: pengaturan Cloudflare Pages dan sambungan database D1 (`env.DB`). Rahasia tidak boleh ditulis di sini; simpan di `.dev.vars` (lokal) dan secret Cloudflare.
+- `wrangler.toml`: pengaturan Cloudflare Pages dan sambungan database D1 (`env.DB`), dan penyimpanan file Workers KV (`env.FILES`). Rahasia tidak boleh ditulis di sini; simpan di `.dev.vars` (lokal) dan secret Cloudflare.
 - Kunci rahasia Turnstile: `TURNSTILE_SECRET_KEY`. Di laptop ditulis di `.dev.vars` (tidak masuk git); selama memakai kunci situs uji, isinya kunci rahasia uji resmi Cloudflare `1x0000000000000000000000000000000AA`. Online dipasang dengan `npx wrangler pages secret put TURNSTILE_SECRET_KEY`. Tanpa kunci ini server menolak semua pesanan.
