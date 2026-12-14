@@ -76,7 +76,7 @@ Satu rancangan dipakai untuk ketiga template. Contoh di desain: TaskFlow.
 | Tombol / tautan | Tujuan / aksi |
 |---|---|
 | Gambar kecil pratinjau | Aksi: mengganti gambar besar |
-| *(Milestone 6)* Produk dengan `siapDijual: false` di `products.json` | Tidak ada tombol beli. Tampil badge dan kotak "Segera hadir" dengan tombol Lihat Template Lain (`/template`). Tombol di bawah ini dipasang mulai Milestone 7. |
+| *(Milestone 6)* Produk dengan `siapDijual: false` di `products.json` | Tidak ada tombol beli. Tampil badge dan kotak "Segera hadir" dengan tombol Lihat Template Lain (`/template`). Sejak Milestone 7 ketiga template `siapDijual: true`, jadi tombol di bawah ini yang tampil. |
 | Beli Sekarang (tombol utama) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/checkout` |
 | Masukkan Keranjang (tombol kedua) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/keranjang` |
 | Kebijakan Refund | `/kebijakan#refund` |
@@ -104,7 +104,9 @@ Bisa berisi lebih dari satu template (contoh di desain: TaskFlow + GradeFlow). P
 | Bayar dengan QRIS (tombol utama) | Aksi: membuat pesanan, lalu membuka halaman bayar QRIS milik Sumopod (`payment_link_url`). Setelah bayar, Sumopod mengembalikan pembeli ke `/pesanan/[nomor]`. |
 | Ubah Keranjang | `/keranjang` |
 
-Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email, atau centang refund belum lengkap.
+Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email, centang refund, atau pemeriksaan Turnstile belum lengkap.
+
+*(Milestone 7)* Pembayaran belum dibuat. Kalau isian sudah benar, tombol "Bayar dengan QRIS" menampilkan kotak "Data kamu sudah benar" yang menjelaskan bahwa pembayaran QRIS belum dibuka, belum ada pesanan yang dibuat, dan tidak ada yang ditagih. Membuat pesanan dan membuka halaman bayar dipasang di Milestone 8 dan 10. Kalau keranjang kosong, halaman checkout menampilkan "Keranjang masih kosong" dengan tombol Lihat Template (`/template`).
 
 ## 6. Status pesanan `/pesanan/[nomor]`
 

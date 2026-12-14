@@ -1,0 +1,229 @@
+---
+import Container from "../Container.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { produk, formatRupiah } from "../../data/produk";
+
+// Isi halaman /keranjang (desain: docs/design/desktop/04-keranjang.png,
+// 04b-keranjang-kosong.png, dan versi hp/).
+//
+// Halaman ini statis, sedangkan isi keranjang ada di localStorage browser.
+// Jadi semua template yang siap dijual sudah dirender sebagai baris
+// tersembunyi; script di bawah memunculkan baris yang ada di keranjang,
+// menghitung total, dan memilih keadaan "berisi" atau "kosong".
+// Hanya ada satu <h1> yang dipakai kedua keadaan.
+// Total di sini hanya tampilan. Harga resmi dihitung server (Milestone 8).
+
+const dijual = produk.filter((p) => p.siapDijual);
+---
+
+<Container class="py-10 md:py-16">
+  <div data-keranjang class="invisible">
+    <div
+      data-kepala
+      class="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-x-24"
+    >
+      <div
+        data-hanya-kosong
+        hidden
+        class="mx-auto mb-6 flex size-18 items-center justify-center rounded-full bg-kobalt-50 text-kobalt-600"
+      >
+        <Icon name="tas" size={32} />
+      </div>
+      <h1 tabindex="-1" class="text-4xl focus:outline-none md:text-5xl">
+        Keranjang
+      </h1>
+      <p data-hanya-isi hidden data-jumlah class="text-lg text-ink-muted">
+        0 template
+      </p>
+      <div data-hanya-kosong hidden class="mt-2 flex flex-col items-center">
+        <p class="max-w-md text-lg text-ink-muted">
+          Keranjang masih kosong. Pilih template dulu, nanti muncul di sini.
+        </p>
+        <div class="mt-6">
+          <Button href="/template" icon="panah-kanan">
+            Lihat Template
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      data-hanya-isi
+      hidden
+      class="mt-6 grid items-start gap-8 lg:mt-8 lg:grid-cols-[1fr_25rem] lg:gap-12"
+    >
+      <ul
+        data-daftar
+        aria-label="Template di keranjang"
+        class="divide-y-2 divide-ink border-y-2 border-ink"
+      >
+        {dijual.map((p) => (
+          <li
+            data-baris={p.slug}
+            data-harga={p.harga}
+            hidden
+            class="flex items-start gap-4 py-6 sm:items-center sm:gap-5"
+          >
+            <div class="flex h-16 w-20 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-kobalt-50 text-kobalt-600 sm:h-20 sm:w-28">
+              <Icon name={p.ikon} size={24} />
+            </div>
+            <div class="min-w-0 flex-1 sm:flex sm:items-center sm:gap-6">
+              <div class="sm:flex-1">
+                <h2 class="text-xl md:text-2xl">
+                  <a
+                    href={`/template/${p.slug}`}
+                    class="rounded-sm hover:underline"
+                  >
+                    {p.nama}
+                  </a>
+                </h2>
+                <p class="mt-1 text-sm text-ink-muted">
+                  Excel (.xlsx) · 1 file
+                </p>
+              </div>
+              <div class="mt-2 flex items-center justify-between gap-4 sm:mt-0 sm:gap-6">
+                <p class="font-heading text-lg font-extrabold md:text-xl">
+                  {formatRupiah(p.harga)}
+                </p>
+                <button
+                  type="button"
+                  data-hapus={p.slug}
+                  data-nama={p.nama}
+                  aria-label={`Hapus ${p.nama} dari keranjang`}
+                  class="-mr-2 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-bold text-error hover:underline"
+                >
+                  <Icon name="sampah" size={18} />
+                  Hapus
+                </button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <aside
+        aria-labelledby="judul-ringkasan"
+        class="rounded-lg border-2 border-ink bg-kobalt-50 p-6 md:p-7"
+      >
+        <h2 id="judul-ringkasan" class="font-body text-lg font-bold">
+          Ringkasan
+        </h2>
+        <p class="mt-4 flex items-baseline justify-between gap-4">
+          <span>Total</span>
+          <span data-total class="font-heading text-3xl font-extrabold">
+            Rp 0
+          </span>
+        </p>
+        <p class="mt-4 text-sm text-ink-muted">
+          Produk digital: setiap template dibeli satu kali.
+        </p>
+        <div class="mt-5">
+          <Button href="/checkout" icon="panah-kanan" full>
+            Lanjut ke Checkout
+          </Button>
+        </div>
+        <a
+          href="/template"
+          class="mt-5 inline-block rounded-sm text-sm font-bold text-kobalt-600 underline"
+        >
+          Lihat template lain
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Pengumuman untuk pembaca layar, misalnya "TaskFlow dihapus dari keranjang." -->
+  <p data-pengumuman aria-live="polite" class="sr-only"></p>
+
+  <noscript>
+    <p class="mt-6 max-w-xl rounded-lg border-2 border-ink bg-kuning-100 p-5">
+      Keranjang butuh JavaScript. Nyalakan JavaScript di browser, lalu muat
+      ulang halaman ini.
+    </p>
+  </noscript>
+</Container>
+
+<style>
+  /* Tanpa JavaScript, kerangka keranjang disembunyikan (lihat <noscript>). */
+  @media (scripting: none) {
+    [data-keranjang] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { formatRupiah } from "../../data/produk";
+  import { hapusDariKeranjang, pantauKeranjang } from "./keranjang";
+
+  const akar = document.querySelector<HTMLElement>("[data-keranjang]");
+  const daftar = document.querySelector<HTMLUListElement>("[data-daftar]");
+  const pengumuman = document.querySelector<HTMLElement>("[data-pengumuman]");
+
+  if (akar && daftar) {
+    const kepala = akar.querySelector<HTMLElement>("[data-kepala]");
+    const judul = akar.querySelector<HTMLElement>("h1");
+    const jumlah = akar.querySelector<HTMLElement>("[data-jumlah]");
+    const total = akar.querySelector<HTMLElement>("[data-total]");
+    const baris = new Map(
+      [...daftar.querySelectorAll<HTMLLIElement>("li[data-baris]")].map(
+        (li) => [li.dataset.baris ?? "", li],
+      ),
+    );
+
+    pantauKeranjang((isi) => {
+      const ada = isi.filter((slug) => baris.has(slug));
+      const kosong = ada.length === 0;
+
+      for (const el of akar.querySelectorAll<HTMLElement>("[data-hanya-isi]")) {
+        el.hidden = kosong;
+      }
+      for (const el of akar.querySelectorAll<HTMLElement>(
+        "[data-hanya-kosong]",
+      )) {
+        el.hidden = !kosong;
+      }
+      // Keadaan kosong: judul dan isi di tengah (desain 04b).
+      kepala?.classList.toggle("text-center", kosong);
+      kepala?.classList.toggle("items-center", kosong);
+      kepala?.classList.toggle("md:flex-row", !kosong);
+      kepala?.classList.toggle("md:items-baseline", !kosong);
+
+      // Urutkan baris sesuai urutan masuk keranjang.
+      for (const li of baris.values()) li.hidden = true;
+      let jumlahHarga = 0;
+      for (const slug of ada) {
+        const li = baris.get(slug);
+        if (!li) continue;
+        li.hidden = false;
+        daftar.append(li);
+        jumlahHarga += Number(li.dataset.harga);
+      }
+      if (jumlah) jumlah.textContent = `${ada.length} template`;
+      if (total) total.textContent = formatRupiah(jumlahHarga);
+
+      akar.classList.remove("invisible");
+    });
+
+    daftar.addEventListener("click", (e) => {
+      const tombol = (e.target as Element).closest<HTMLButtonElement>(
+        "button[data-hapus]",
+      );
+      if (!tombol) return;
+      // Fokus pindah ke tombol Hapus baris berikutnya (atau sebelumnya),
+      // supaya pengguna keyboard tidak "jatuh" ke awal halaman.
+      const li = tombol.closest("li");
+      const tetangga = [li?.nextElementSibling, li?.previousElementSibling]
+        .filter((el): el is HTMLLIElement => el instanceof HTMLLIElement)
+        .find((el) => !el.hidden);
+      hapusDariKeranjang(tombol.dataset.hapus ?? "");
+      if (pengumuman) {
+        pengumuman.textContent = `${tombol.dataset.nama} dihapus dari keranjang.`;
+      }
+      const berikut =
+        tetangga?.querySelector<HTMLButtonElement>("button[data-hapus]");
+      (berikut ?? judul)?.focus();
+    });
+  }
+</script>

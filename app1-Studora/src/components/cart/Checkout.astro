@@ -1,0 +1,422 @@
+---
+import Container from "../Container.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import { produk, formatRupiah } from "../../data/produk";
+
+// Isi halaman /checkout (desain: docs/design/desktop/05-checkout.png dan hp/05).
+// - Tanpa akun: cukup nama dan email.
+// - Isian diperiksa dengan Zod (skema-checkout.ts). Pesan galat muncul di
+//   bawah kolom setelah kolom ditinggalkan, dan semuanya saat tombol ditekan.
+// - Tombol "Bayar dengan QRIS" nonaktif sampai nama, email, centang refund,
+//   dan pemeriksaan Turnstile lengkap (docs/design/peta-tombol.md bagian 5).
+// - Ringkasan dan total hanya tampilan. Harga resmi dihitung server (M8).
+// - Pembayaran QRIS belum ada (Milestone 10). Kalau isian sudah benar,
+//   halaman menjelaskan bahwa pembayaran belum dibuka; tidak ada pesanan
+//   yang dibuat dan tidak ada yang ditagih.
+
+// Kunci situs Turnstile bersifat publik (memang terlihat di HTML), jadi boleh
+// di sini. Selama belum ada kunci asli, dipakai kunci uji resmi Cloudflare
+// "1x00000000000000000000AA" yang selalu lolos. Kunci rahasia (secret)
+// untuk memeriksa token di server TIDAK disimpan di repo (Milestone 8).
+const kunciTurnstile =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+
+const dijual = produk.filter((p) => p.siapDijual);
+
+const kolom =
+  "mt-2 block min-h-13 w-full rounded-md border-2 border-ink bg-putih px-4 text-base aria-invalid:border-error";
+const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
+---
+
+<Container class="py-10 md:py-16">
+  <h1 class="text-4xl md:text-5xl">Checkout</h1>
+
+  <div data-checkout-kosong hidden class="mt-6 max-w-xl">
+    <p class="text-lg text-ink-muted">
+      Keranjang masih kosong. Pilih template dulu, lalu kembali ke sini.
+    </p>
+    <div class="mt-6">
+      <Button href="/template" icon="panah-kanan">
+        Lihat Template
+      </Button>
+    </div>
+  </div>
+
+  <div data-checkout-isi class="invisible">
+    <p class="mt-3 text-lg text-ink-muted">
+      Tidak perlu membuat akun. Cukup nama dan email.
+    </p>
+
+    <div class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,42.5rem)_minmax(0,29rem)] lg:justify-between lg:gap-12">
+      <form data-form-checkout novalidate class="min-w-0">
+        <div>
+          <label for="nama" class="font-bold">
+            Nama
+          </label>
+          <input
+            id="nama"
+            name="nama"
+            type="text"
+            autocomplete="name"
+            maxlength="120"
+            aria-describedby="nama-galat"
+            class={kolom}
+          />
+          <p id="nama-galat" data-galat="nama" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <label for="email" class="font-bold">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="300"
+            aria-describedby="email-info email-galat"
+            class={kolom}
+          />
+          <p id="email-info" class="mt-2 text-sm text-ink-muted">
+            File dikirim ke email ini. Pastikan sudah benar.
+          </p>
+          <p id="email-galat" data-galat="email" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <div class="mt-6 flex gap-4 rounded-lg border-2 border-ink p-5">
+          <Icon name="qr" size={28} class="shrink-0 text-kobalt-600" />
+          <div>
+            <p class="font-bold">Bayar dengan QRIS</p>
+            <p class="mt-1 text-sm text-ink-muted">
+              Scan dari aplikasi bank atau e-wallet yang mendukung QRIS. Batas
+              bayar 24 jam.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-start gap-3">
+            <input
+              id="setuju-refund"
+              name="setujuRefund"
+              type="checkbox"
+              aria-describedby="refund-galat"
+              class="mt-0.5 size-6 shrink-0 accent-kobalt-600"
+            />
+            <label for="setuju-refund">
+              Saya sudah membaca{" "}
+              <a
+                href="/kebijakan#refund"
+                target="_blank"
+                rel="noopener"
+                class="font-bold text-kobalt-600 underline"
+              >
+                Kebijakan Refund<span class="sr-only"> (tab baru)</span>
+              </a>
+            </label>
+          </div>
+          <p id="refund-galat" data-galat="setujuRefund" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <!-- Cloudflare Turnstile: memastikan yang mengisi manusia, bukan bot. -->
+        <div class="mt-6">
+          <div
+            data-turnstile
+            data-kunci={kunciTurnstile}
+            class="min-h-[65px]"
+          ></div>
+          <p
+            id="turnstile-galat"
+            data-galat="turnstileToken"
+            hidden
+            class={galat}
+          >
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <Button type="submit" icon="qr" full disabled data-tombol-bayar>
+            Bayar dengan QRIS
+          </Button>
+        </div>
+        <p class="mt-4 text-sm text-ink-muted">
+          Tombol bisa ditekan setelah nama, email, dan centang lengkap. Kamu
+          akan dibawa ke halaman bayar QRIS, lalu kembali ke halaman pesanan.
+        </p>
+
+        <div
+          data-hasil
+          tabindex="-1"
+          hidden
+          class="mt-6 rounded-lg border-2 border-ink bg-kuning-100 p-5 focus:outline-none"
+        >
+          <h2 class="text-xl">Data kamu sudah benar</h2>
+          <p class="mt-2 text-ink-muted">
+            Tapi pembayaran QRIS belum dibuka, karena toko Semestar masih
+            dibangun. Belum ada pesanan yang dibuat dan tidak ada yang ditagih.
+            Isi keranjangmu tetap tersimpan.
+          </p>
+        </div>
+      </form>
+
+      <aside
+        aria-labelledby="judul-ringkasan"
+        class="rounded-lg border-2 border-ink bg-kobalt-50 p-6 md:p-7"
+      >
+        <h2 id="judul-ringkasan" class="font-body text-lg font-bold">
+          Ringkasan pesanan
+        </h2>
+        <ul data-ringkasan class="mt-4 space-y-3">
+          {dijual.map((p) => (
+            <li
+              data-baris={p.slug}
+              data-harga={p.harga}
+              hidden
+              class="flex justify-between gap-4"
+            >
+              <span>{p.nama}</span>
+              <span>{formatRupiah(p.harga)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 flex items-baseline justify-between gap-4 border-t-2 border-ink pt-5">
+          <span class="font-bold">Total</span>
+          <span data-total class="font-heading text-3xl font-extrabold">
+            Rp 0
+          </span>
+        </p>
+        <a
+          href="/keranjang"
+          class="mt-5 inline-block rounded-sm font-bold text-kobalt-600 underline"
+        >
+          Ubah keranjang
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="mt-6 max-w-xl rounded-lg border-2 border-ink bg-kuning-100 p-5">
+      Checkout butuh JavaScript. Nyalakan JavaScript di browser, lalu muat ulang
+      halaman ini.
+    </p>
+  </noscript>
+</Container>
+
+<style>
+  @media (scripting: none) {
+    [data-checkout-isi] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { formatRupiah } from "../../data/produk";
+  import { pantauKeranjang } from "./keranjang";
+  import { skemaCheckout } from "./skema-checkout";
+
+  type NamaIsian = "nama" | "email" | "setujuRefund" | "turnstileToken";
+
+  interface Turnstile {
+    render: (
+      el: HTMLElement,
+      opsi: Record<string, unknown>,
+    ) => string | undefined;
+    reset: (id?: string) => void;
+  }
+  const w = window as typeof window & {
+    turnstile?: Turnstile;
+    semestarTurnstileSiap?: () => void;
+  };
+
+  const isi = document.querySelector<HTMLElement>("[data-checkout-isi]");
+  const kosong = document.querySelector<HTMLElement>("[data-checkout-kosong]");
+  const form = document.querySelector<HTMLFormElement>("[data-form-checkout]");
+
+  if (isi && kosong && form) {
+    const nama = form.querySelector<HTMLInputElement>("#nama")!;
+    const email = form.querySelector<HTMLInputElement>("#email")!;
+    const centang = form.querySelector<HTMLInputElement>("#setuju-refund")!;
+    const tombol = form.querySelector<HTMLButtonElement>(
+      "[data-tombol-bayar]",
+    )!;
+    const hasil = form.querySelector<HTMLElement>("[data-hasil]")!;
+    const kotakTurnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
+    const ringkasan =
+      document.querySelector<HTMLUListElement>("[data-ringkasan]")!;
+    const total = document.querySelector<HTMLElement>("[data-total]")!;
+    const baris = new Map(
+      [...ringkasan.querySelectorAll<HTMLLIElement>("li[data-baris]")].map(
+        (li) => [li.dataset.baris ?? "", li],
+      ),
+    );
+
+    let produkDipilih: string[] = [];
+    let token = "";
+
+    const kolomUntuk: Partial<Record<NamaIsian, HTMLInputElement>> = {
+      nama,
+      email,
+      setujuRefund: centang,
+    };
+
+    const ambilIsian = () => ({
+      nama: nama.value,
+      email: email.value,
+      setujuRefund: centang.checked,
+      produk: produkDipilih,
+      turnstileToken: token,
+    });
+
+    function tampilkanGalat(n: NamaIsian, pesan?: string) {
+      const p = form!.querySelector<HTMLElement>(`[data-galat="${n}"]`);
+      if (!p) return;
+      p.hidden = !pesan;
+      p.querySelector("span")!.textContent = pesan ?? "";
+      const kolom = kolomUntuk[n];
+      if (kolom) {
+        if (pesan) kolom.setAttribute("aria-invalid", "true");
+        else kolom.removeAttribute("aria-invalid");
+      }
+    }
+
+    /** Periksa satu isian dengan bagian skema Zod yang sama. */
+    function periksaSatu(n: Exclude<NamaIsian, "turnstileToken">) {
+      const hasilCek = skemaCheckout.shape[n].safeParse(ambilIsian()[n]);
+      tampilkanGalat(
+        n,
+        hasilCek.success ? undefined : hasilCek.error.issues[0]?.message,
+      );
+    }
+
+    function aturTombol() {
+      tombol.disabled = !(
+        nama.value.trim() &&
+        email.value.trim() &&
+        centang.checked &&
+        token &&
+        produkDipilih.length > 0
+      );
+      hasil.hidden = true;
+    }
+
+    // Galat muncul setelah kolom ditinggalkan (bukan saat baru mengetik),
+    // lalu ikut hilang begitu isiannya dibetulkan.
+    for (const [n, kolom] of [
+      ["nama", nama],
+      ["email", email],
+    ] as const) {
+      kolom.addEventListener("blur", () => {
+        if (kolom.value.trim()) periksaSatu(n);
+      });
+      kolom.addEventListener("input", () => {
+        if (kolom.hasAttribute("aria-invalid")) periksaSatu(n);
+        aturTombol();
+      });
+    }
+    centang.addEventListener("change", () => {
+      if (centang.checked) tampilkanGalat("setujuRefund");
+      aturTombol();
+    });
+
+    pantauKeranjang((daftar) => {
+      produkDipilih = daftar.filter((slug) => baris.has(slug));
+      const adaIsi = produkDipilih.length > 0;
+      kosong.hidden = adaIsi;
+      isi.hidden = !adaIsi;
+      let jumlah = 0;
+      for (const li of baris.values()) li.hidden = true;
+      for (const slug of produkDipilih) {
+        const li = baris.get(slug)!;
+        li.hidden = false;
+        ringkasan.append(li);
+        jumlah += Number(li.dataset.harga);
+      }
+      total.textContent = formatRupiah(jumlah);
+      isi.classList.remove("invisible");
+      aturTombol();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cek = skemaCheckout.safeParse(ambilIsian());
+      const urutan: NamaIsian[] = [
+        "nama",
+        "email",
+        "setujuRefund",
+        "turnstileToken",
+      ];
+      const pesan = new Map<string, string>();
+      if (!cek.success) {
+        for (const masalah of cek.error.issues) {
+          const n = String(masalah.path[0]);
+          if (!pesan.has(n)) pesan.set(n, masalah.message);
+        }
+      }
+      for (const n of urutan) tampilkanGalat(n, pesan.get(n));
+      if (!cek.success) {
+        // Fokus ke kolom salah yang pertama, supaya langsung bisa dibetulkan.
+        const pertama = urutan.find((n) => pesan.has(n));
+        if (pertama) kolomUntuk[pertama]?.focus();
+        return;
+      }
+      // Milestone 8 dan 10: kirim cek.data ke server, buat pesanan, lalu
+      // buka halaman bayar QRIS. Untuk sekarang hanya pemberitahuan.
+      hasil.hidden = false;
+      hasil.focus();
+    });
+
+    // Turnstile dimuat setelah fungsi siapnya ada (render=explicit).
+    w.semestarTurnstileSiap = () => {
+      w.turnstile?.render(kotakTurnstile, {
+        sitekey: kotakTurnstile.dataset.kunci,
+        language: "id",
+        theme: "light",
+        callback: (t: string) => {
+          token = t;
+          tampilkanGalat("turnstileToken");
+          aturTombol();
+        },
+        "expired-callback": () => {
+          token = "";
+          aturTombol();
+        },
+        "error-callback": () => {
+          token = "";
+          tampilkanGalat(
+            "turnstileToken",
+            "Pemeriksaan keamanan gagal dimuat. Periksa internet, lalu muat ulang halaman ini.",
+          );
+          aturTombol();
+        },
+      });
+    };
+    const skrip = document.createElement("script");
+    skrip.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=semestarTurnstileSiap";
+    skrip.async = true;
+    skrip.onerror = () =>
+      tampilkanGalat(
+        "turnstileToken",
+        "Pemeriksaan keamanan gagal dimuat. Periksa internet, lalu muat ulang halaman ini.",
+      );
+    document.head.append(skrip);
+  }
+</script>

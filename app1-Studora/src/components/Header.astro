@@ -8,7 +8,9 @@ import type { NamaIkon } from "./ikon";
 // Di bawah 1024 px menu berubah menjadi tombol ☰ yang membuka panel
 // (<dialog>, desain hp/00-panel-menu.png). <dialog> sudah mengurus tombol
 // Esc dan menjaga fokus keyboard tetap di dalam panel.
-// Jumlah barang di keranjang belum ditampilkan; keranjang dibuat di milestone berikutnya.
+// Jumlah template di keranjang (Milestone 7) diisi script dari localStorage
+// (src/components/cart/keranjang.ts). Desktop: angka di dalam tombol Keranjang.
+// HP: angka kecil di pojok ikon tas, hanya kalau keranjang tidak kosong.
 
 interface Props {
   variant?: "kobalt" | "putih";
@@ -91,7 +93,15 @@ const tombolKotak =
         ]}
       >
         <Icon name="tas" size={18} />
-        Keranjang
+        <span data-keranjang-teks>Keranjang</span>
+        <!-- "invisible" menyimpan tempat angka supaya menu tidak bergeser saat angka muncul. -->
+        <span
+          data-jumlah-keranjang
+          aria-hidden="true"
+          class="invisible inline-flex min-w-6 items-center justify-center rounded-full bg-ink px-1.5 py-0.5 text-xs leading-4 text-kuning-400"
+        >
+          0
+        </span>
       </a>
     </nav>
 
@@ -99,9 +109,22 @@ const tombolKotak =
       <a
         href="/keranjang"
         aria-label="Keranjang"
-        class:list={[tombolKotak, kobalt && "focus-visible:outline-kuning-400"]}
+        data-keranjang-hp
+        class:list={[
+          tombolKotak,
+          "relative",
+          kobalt && "focus-visible:outline-kuning-400",
+        ]}
       >
         <Icon name="tas" size={22} />
+        <span
+          data-jumlah-keranjang
+          aria-hidden="true"
+          hidden
+          class="absolute -top-2 -right-2 inline-flex min-w-5 items-center justify-center rounded-full border-2 border-putih bg-ink px-1 text-xs leading-4 font-bold text-kuning-400"
+        >
+          0
+        </span>
       </a>
       <button
         type="button"
@@ -163,6 +186,27 @@ const tombolKotak =
 </header>
 
 <script>
+  import { pantauKeranjang } from "./cart/keranjang";
+
+  // Angka keranjang di header. Pembaca layar mendengar "Keranjang, 2 template".
+  pantauKeranjang((isi) => {
+    const jumlah = String(isi.length);
+    for (const el of document.querySelectorAll<HTMLElement>(
+      "[data-jumlah-keranjang]",
+    )) {
+      el.textContent = jumlah;
+      el.classList.remove("invisible");
+      // Ikon HP: angka hanya muncul kalau keranjang berisi.
+      if (el.closest("[data-keranjang-hp]")) el.hidden = isi.length === 0;
+    }
+    const label = `Keranjang, ${jumlah} template`;
+    document
+      .querySelector("[data-keranjang-hp]")
+      ?.setAttribute("aria-label", label);
+    const teks = document.querySelector("[data-keranjang-teks]");
+    teks?.parentElement?.setAttribute("aria-label", label);
+  });
+
   const panel = document.querySelector<HTMLDialogElement>("#panel-menu");
   const buka = document.querySelector<HTMLButtonElement>("[data-menu-buka]");
 

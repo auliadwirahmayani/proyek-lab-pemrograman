@@ -25,6 +25,21 @@ export const paths = {
   cari: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z", "M16 16l4.5 4.5"],
   "panah-bawah": ["M12 5v14", "M6 13l6 6 6-6"],
   "panah-kiri": ["M19 12H5", "M11 6l-6 6 6 6"],
+  "panah-kanan": ["M5 12h14", "M13 6l6 6-6 6"],
+  // Tempat sampah (keranjang: Hapus)
+  sampah: [
+    "M4 7h16",
+    "M9 7V4h6v3",
+    "M6 7l1 13h10l1-13",
+    "M10 11v6",
+    "M14 11v6",
+  ],
+  // Lingkaran tanda seru (pesan galat di form)
+  galat: [
+    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+    "M12 7.5v5.5",
+    "M12 16.5v.01",
+  ],
   jeda: ["M8 5v14", "M16 5v14"],
   putar: ["M7 4.5v15l12-7.5z"],
   kisi: ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h6v6h-6z"],

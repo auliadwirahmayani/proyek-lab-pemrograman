@@ -17,9 +17,9 @@ import {
 // Satu file untuk semua template: /template/taskflow, /gradeflow, /moneyflow.
 // - Galeri: gambar besar + tombol "Lembar 1–4" untuk mengganti gambar besar.
 //   Gambarnya masih gambar contoh; tangkapan layar asli di Milestone 13.
+// - siapDijual true → tombol "Beli Sekarang" (masuk keranjang, lalu /checkout)
+//   dan "Masukkan Keranjang" (masuk keranjang, lalu /keranjang). Milestone 7.
 // - siapDijual false → badge dan kotak "Segera hadir", TANPA tombol beli.
-//   Tombol "Beli Sekarang" dan "Masukkan Keranjang" dipasang di Milestone 7
-//   (keranjang), hanya untuk produk yang siapDijual true.
 
 export const getStaticPaths = (() =>
   produk.map((p) => ({
@@ -96,6 +96,22 @@ const keterangan: { ikon: NamaIkon; teks: string }[] = [
           {formatRupiah(p.harga)}
         </p>
 
+        {p.siapDijual && (
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button data-tambah={p.slug} data-tujuan="/checkout">
+              Beli Sekarang
+            </Button>
+            <Button
+              variant="kedua"
+              icon="tas"
+              data-tambah={p.slug}
+              data-tujuan="/keranjang"
+            >
+              Masukkan Keranjang
+            </Button>
+          </div>
+        )}
+
         {!p.siapDijual && (
           <div class="mt-6 rounded-lg border-2 border-ink bg-kobalt-50 p-5">
             <h2 class="text-xl">Segera hadir</h2>
@@ -145,6 +161,19 @@ const keterangan: { ikon: NamaIkon; teks: string }[] = [
 </Base>
 
 <script>
+  import { tambahKeKeranjang } from "../../components/cart/keranjang";
+
+  // Tombol beli: masukkan template ke keranjang, lalu buka halaman tujuan.
+  // Template yang sudah ada di keranjang tidak dobel (produk digital).
+  for (const t of document.querySelectorAll<HTMLButtonElement>(
+    "button[data-tambah]",
+  )) {
+    t.addEventListener("click", () => {
+      tambahKeKeranjang(t.dataset.tambah ?? "");
+      window.location.href = t.dataset.tujuan ?? "/keranjang";
+    });
+  }
+
   // Galeri: tombol "Lembar n" mengganti gambar besar.
   // Tanpa JavaScript, gambar lembar 1 tetap tampil.
   for (const galeri of document.querySelectorAll<HTMLElement>(
