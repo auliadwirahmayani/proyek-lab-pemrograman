@@ -24,7 +24,16 @@ Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, k
 
 ## Status
 
-Milestone 4: project Astro sudah berjalan dan halaman contoh sudah online. Deploy masih manual dari laptop; deploy otomatis setiap push menunggu izin aplikasi Cloudflare di repo kelompok.
+Milestone 4 selesai: project Astro berjalan dan halaman contoh online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
+
+### Urutan aman setiap ada perubahan
+
+1. `git pull`, lalu kerjakan perubahan.
+2. `npm run build` dan `npm run lint` harus lolos.
+3. Commit dan push (hanya isi `app1-Studora`).
+4. `npm run deploy` dari folder `app1-Studora`.
+
+Deploy selalu setelah push, karena yang di-upload adalah isi laptop: perubahan yang belum selesai ikut tayang kalau deploy dilakukan lebih dulu.
 
 ## Cara menjalankan
 
