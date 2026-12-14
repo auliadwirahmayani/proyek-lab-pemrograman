@@ -106,7 +106,7 @@ Bisa berisi lebih dari satu template (contoh di desain: TaskFlow + GradeFlow). P
 
 Tombol "Bayar dengan QRIS" nonaktif (abu-abu, tanpa bayangan) selama nama, email, centang refund, atau pemeriksaan Turnstile belum lengkap.
 
-*(Milestone 7)* Pembayaran belum dibuat. Kalau isian sudah benar, tombol "Bayar dengan QRIS" menampilkan kotak "Data kamu sudah benar" yang menjelaskan bahwa pembayaran QRIS belum dibuka, belum ada pesanan yang dibuat, dan tidak ada yang ditagih. Membuat pesanan dan membuka halaman bayar dipasang di Milestone 8 dan 10. Kalau keranjang kosong, halaman checkout menampilkan "Keranjang masih kosong" dengan tombol Lihat Template (`/template`).
+*(Milestone 8)* Kalau isian sudah benar, tombol "Bayar dengan QRIS" (tulisannya berubah jadi "Memproses…" selama menunggu) mengirim isian ke `POST /api/orders`. Server mencatat pesanan `pending`, lalu halaman menampilkan kotak "Pesanan tercatat" berisi nomor pesanan dan total dari server, dengan penjelasan bahwa pembayaran QRIS belum dibuka dan tidak ada yang ditagih. Isi keranjang tidak dihapus. Galat dari server tampil di bawah kolom yang salah, atau di bawah tombol untuk galat umum (misalnya template tidak dijual atau internet putus). Membuka halaman bayar dipasang di Milestone 10. Kalau keranjang kosong, halaman checkout menampilkan "Keranjang masih kosong" dengan tombol Lihat Template (`/template`).
 
 ## 6. Status pesanan `/pesanan/[nomor]`
 

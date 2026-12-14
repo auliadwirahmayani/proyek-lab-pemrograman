@@ -36,15 +36,21 @@ export const skemaCheckout = z.object({
     error: "Centang dulu ya, tanda kamu sudah membaca Kebijakan Refund.",
   }),
   produk: z
-    .array(z.enum(slugDijual), {
-      error: "Isi keranjang tidak dikenali. Muat ulang halaman ini.",
-    })
+    .array(
+      z.enum(slugDijual, {
+        error:
+          "Ada template di keranjang yang tidak dikenali. Buka keranjang, lalu coba lagi.",
+      }),
+      {
+        error: "Isi keranjang tidak dikenali. Muat ulang halaman ini.",
+      },
+    )
     .min(1, "Keranjang masih kosong. Pilih template dulu.")
     .refine((daftar) => new Set(daftar).size === daftar.length, {
       error: "Setiap template hanya bisa dibeli satu kali.",
     }),
   turnstileToken: z
-    .string()
+    .string({ error: "Tunggu sebentar sampai pemeriksaan keamanan selesai." })
     .min(1, "Tunggu sebentar sampai pemeriksaan keamanan selesai."),
 });
 

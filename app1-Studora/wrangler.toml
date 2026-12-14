@@ -4,3 +4,12 @@
 name = "semestar"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+# Database Cloudflare D1 (Milestone 8). database_id bukan rahasia: hanya
+# penanda database mana yang dipakai; aksesnya tetap butuh login Cloudflare.
+# Di kode server database ini dipanggil lewat env.DB.
+[[d1_databases]]
+binding = "DB"
+database_name = "semestar-db"
+database_id = "f2e53753-6219-4ac6-b4d2-8fad69227819"
+migrations_dir = "db/migrations"

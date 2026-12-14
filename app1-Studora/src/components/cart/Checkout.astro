@@ -10,15 +10,20 @@ import { produk, formatRupiah } from "../../data/produk";
 //   bawah kolom setelah kolom ditinggalkan, dan semuanya saat tombol ditekan.
 // - Tombol "Bayar dengan QRIS" nonaktif sampai nama, email, centang refund,
 //   dan pemeriksaan Turnstile lengkap (docs/design/peta-tombol.md bagian 5).
-// - Ringkasan dan total hanya tampilan. Harga resmi dihitung server (M8).
-// - Pembayaran QRIS belum ada (Milestone 10). Kalau isian sudah benar,
-//   halaman menjelaskan bahwa pembayaran belum dibuka; tidak ada pesanan
-//   yang dibuat dan tidak ada yang ditagih.
+// - Ringkasan dan total di sini hanya tampilan. Saat tombol ditekan, isian
+//   dikirim ke POST /api/orders (functions/api/orders.ts, Milestone 8) yang
+//   memeriksa ulang isian dan Turnstile, menghitung harga dari database, lalu
+//   mencatat pesanan "pending". Total yang ditampilkan sesudahnya adalah
+//   total dari server.
+// - Pembayaran QRIS belum ada (Milestone 10). Setelah pesanan tercatat,
+//   halaman menampilkan nomor pesanan dan menjelaskan bahwa pembayaran belum
+//   dibuka; tidak ada yang ditagih. Isi keranjang tidak dihapus.
 
 // Kunci situs Turnstile bersifat publik (memang terlihat di HTML), jadi boleh
 // di sini. Selama belum ada kunci asli, dipakai kunci uji resmi Cloudflare
 // "1x00000000000000000000AA" yang selalu lolos. Kunci rahasia (secret)
-// untuk memeriksa token di server TIDAK disimpan di repo (Milestone 8).
+// untuk memeriksa token di server TIDAK disimpan di repo: lokal di .dev.vars,
+// online sebagai secret Cloudflare TURNSTILE_SECRET_KEY.
 const kunciTurnstile =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
@@ -151,9 +156,20 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
         </div>
 
         <div class="mt-6">
-          <Button type="submit" icon="qr" full disabled data-tombol-bayar>
-            Bayar dengan QRIS
+          <Button
+            type="submit"
+            icon="qr"
+            full
+            disabled
+            data-tombol-bayar
+            aria-describedby="galat-umum"
+          >
+            <span data-label-bayar>Bayar dengan QRIS</span>
           </Button>
+          <p id="galat-umum" data-galat-umum role="alert" hidden class={galat}>
+            <Icon name="galat" size={18} class="mt-px shrink-0" />
+            <span></span>
+          </p>
         </div>
         <p class="mt-4 text-sm text-ink-muted">
           Tombol bisa ditekan setelah nama, email, dan centang lengkap. Kamu
@@ -166,11 +182,20 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
           hidden
           class="mt-6 rounded-lg border-2 border-ink bg-kuning-100 p-5 focus:outline-none"
         >
-          <h2 class="text-xl">Data kamu sudah benar</h2>
-          <p class="mt-2 text-ink-muted">
-            Tapi pembayaran QRIS belum dibuka, karena toko Semestar masih
-            dibangun. Belum ada pesanan yang dibuat dan tidak ada yang ditagih.
-            Isi keranjangmu tetap tersimpan.
+          <h2 class="text-xl">Pesanan tercatat</h2>
+          <dl class="mt-3 space-y-1">
+            <div class="flex flex-wrap justify-between gap-x-4">
+              <dt class="text-ink-muted">Nomor pesanan</dt>
+              <dd data-hasil-nomor class="font-bold whitespace-nowrap"></dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-x-4">
+              <dt class="text-ink-muted">Total</dt>
+              <dd data-hasil-total class="font-bold"></dd>
+            </div>
+          </dl>
+          <p class="mt-3 text-ink-muted">
+            Pembayaran QRIS belum dibuka, karena toko Semestar masih dibangun,
+            jadi belum ada yang ditagih. Isi keranjangmu tetap tersimpan.
           </p>
         </div>
       </form>
@@ -258,6 +283,10 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
       "[data-tombol-bayar]",
     )!;
     const hasil = form.querySelector<HTMLElement>("[data-hasil]")!;
+    const hasilNomor = hasil.querySelector<HTMLElement>("[data-hasil-nomor]")!;
+    const hasilTotal = hasil.querySelector<HTMLElement>("[data-hasil-total]")!;
+    const labelBayar = tombol.querySelector<HTMLElement>("[data-label-bayar]")!;
+    const galatUmum = form.querySelector<HTMLElement>("[data-galat-umum]")!;
     const kotakTurnstile = form.querySelector<HTMLElement>("[data-turnstile]")!;
     const ringkasan =
       document.querySelector<HTMLUListElement>("[data-ringkasan]")!;
@@ -270,6 +299,8 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
 
     let produkDipilih: string[] = [];
     let token = "";
+    let idWidget: string | undefined;
+    let sedangKirim = false;
 
     const kolomUntuk: Partial<Record<NamaIsian, HTMLInputElement>> = {
       nama,
@@ -306,15 +337,27 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
       );
     }
 
+    function tampilkanGalatUmum(pesan?: string) {
+      galatUmum.hidden = !pesan;
+      galatUmum.querySelector("span")!.textContent = pesan ?? "";
+    }
+
+    /** Isian berubah: kotak hasil dan galat umum lama disembunyikan. */
+    function isianBerubah() {
+      hasil.hidden = true;
+      tampilkanGalatUmum();
+      aturTombol();
+    }
+
     function aturTombol() {
       tombol.disabled = !(
+        !sedangKirim &&
         nama.value.trim() &&
         email.value.trim() &&
         centang.checked &&
         token &&
         produkDipilih.length > 0
       );
-      hasil.hidden = true;
     }
 
     // Galat muncul setelah kolom ditinggalkan (bukan saat baru mengetik),
@@ -328,12 +371,12 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
       });
       kolom.addEventListener("input", () => {
         if (kolom.hasAttribute("aria-invalid")) periksaSatu(n);
-        aturTombol();
+        isianBerubah();
       });
     }
     centang.addEventListener("change", () => {
       if (centang.checked) tampilkanGalat("setujuRefund");
-      aturTombol();
+      isianBerubah();
     });
 
     pantauKeranjang((daftar) => {
@@ -354,8 +397,76 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
       aturTombol();
     });
 
+    /** Token Turnstile hanya berlaku sekali: minta yang baru setelah dikirim. */
+    function tokenBaru() {
+      token = "";
+      w.turnstile?.reset(idWidget);
+      aturTombol();
+    }
+
+    /** Kirim ke server; server memeriksa ulang dan menghitung harga sendiri. */
+    async function buatPesanan(data: unknown) {
+      sedangKirim = true;
+      labelBayar.textContent = "Memproses…";
+      tombol.setAttribute("aria-busy", "true");
+      aturTombol();
+      tampilkanGalatUmum();
+      hasil.hidden = true;
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const isiRes = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          pesan?: string;
+          kolom?: Record<string, string>;
+          nomorPesanan?: string;
+          total?: number;
+        };
+        if (res.ok && isiRes.ok && isiRes.nomorPesanan) {
+          hasilNomor.textContent = isiRes.nomorPesanan;
+          hasilTotal.textContent = formatRupiah(isiRes.total ?? 0);
+          hasil.hidden = false;
+          hasil.focus();
+          return;
+        }
+        // Galat per kolom dari server (aturan yang sama dengan browser).
+        const kolom = isiRes.kolom ?? {};
+        const urutan: NamaIsian[] = [
+          "nama",
+          "email",
+          "setujuRefund",
+          "turnstileToken",
+        ];
+        for (const n of urutan) tampilkanGalat(n, kolom[n]);
+        const lain = Object.entries(kolom).find(
+          ([n]) => !urutan.includes(n as NamaIsian),
+        );
+        tampilkanGalatUmum(
+          lain?.[1] ??
+            (urutan.some((n) => kolom[n])
+              ? undefined
+              : (isiRes.pesan ?? "Pesanan gagal dibuat. Coba lagi, ya.")),
+        );
+        const pertama = urutan.find((n) => kolom[n]);
+        if (pertama && kolomUntuk[pertama]) kolomUntuk[pertama]!.focus();
+      } catch {
+        tampilkanGalatUmum(
+          "Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.",
+        );
+      } finally {
+        sedangKirim = false;
+        labelBayar.textContent = "Bayar dengan QRIS";
+        tombol.removeAttribute("aria-busy");
+        tokenBaru();
+      }
+    }
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (sedangKirim) return;
       const cek = skemaCheckout.safeParse(ambilIsian());
       const urutan: NamaIsian[] = [
         "nama",
@@ -377,15 +488,13 @@ const galat = "mt-2 flex items-start gap-2 text-sm font-bold text-error";
         if (pertama) kolomUntuk[pertama]?.focus();
         return;
       }
-      // Milestone 8 dan 10: kirim cek.data ke server, buat pesanan, lalu
-      // buka halaman bayar QRIS. Untuk sekarang hanya pemberitahuan.
-      hasil.hidden = false;
-      hasil.focus();
+      // Milestone 10 nanti: setelah pesanan dibuat, buka halaman bayar QRIS.
+      void buatPesanan(cek.data);
     });
 
     // Turnstile dimuat setelah fungsi siapnya ada (render=explicit).
     w.semestarTurnstileSiap = () => {
-      w.turnstile?.render(kotakTurnstile, {
+      idWidget = w.turnstile?.render(kotakTurnstile, {
         sitekey: kotakTurnstile.dataset.kunci,
         language: "id",
         theme: "light",
