@@ -3,8 +3,7 @@ import Icon from "./Icon.astro";
 import type { NamaIkon } from "./ikon";
 
 // Header situs (docs/design/peta-tombol.md bagian 0).
-// - variant "kobalt": header biru. Sejak Milestone 6 tidak dipakai lagi
-//   (hero beranda jadi kotak biru di bawah header putih), disimpan untuk cadangan.
+// - variant "kobalt": dipakai di beranda, menyatu dengan hero biru.
 // - variant "putih": dipakai di halaman lain, dengan garis bawah hitam.
 // Di bawah 1024 px menu berubah menjadi tombol ☰ yang membuka panel
 // (<dialog>, desain hp/00-panel-menu.png). <dialog> sudah mengurus tombol
@@ -40,6 +39,7 @@ const tombolKotak =
   <div
     class:list={[
       "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-10 md:py-4",
+      // Beranda: kanvas halftone hero menutupi latar header, isi header tetap di depan.
       kobalt && "relative z-10",
     ]}
   >
