@@ -75,15 +75,43 @@ Bentuk galat yang terlihat: `message` dan `request_id`. Galat lain (nominal sala
 
 **Halaman bayar sandbox** (`payment_link_url`, dibuka di browser): pita merah "You are in Test Mode and any transactions made are simulated and not real" dengan tautan "Click here to simulate your payment"; nama merchant **"Studora"** (nama project di dashboard Sumopod, belum diganti ke Semestar); nominal "IDR 30.000"; kode QR "One-Time Use"; Reference = `order_id` kita; tombol "I have already paid"; hitung mundur 24 jam. Tidak terlihat tombol batal, jadi kapan `cancel_return_url` dipakai belum diketahui. Simulasi bayar belum diklik (dipakai di Milestone 11, setelah webhook ada).
 
+## Hasil uji webhook (Milestone 11, 14 Desember 2026)
+
+Webhook disetel di project **Semestar** (Managed Payment → Settings → Webhook). Saat uji dari laptop, alamatnya sementara diisi alamat terowongan `cloudflared` (`https://<acak>.trycloudflare.com/api/webhooks/sumopod`), karena Sumopod tidak bisa mengirim ke localhost. Setelah deploy, alamatnya `https://semestar.pages.dev/api/webhooks/sumopod`.
+
+**Bentuk surat (amplop):** `{"event_type": "<jenis>", "data": {...}}`. Nama kolom jenisnya `event_type` (tidak tertulis di dokumentasi). Header yang terlihat dan dipakai: `X-Webhook-Token` (cocok dengan token `whtok_...` di dashboard) dan `svix-id` (bentuk `msg_...`).
+
+**Surat tes** (tombol Save & Test): `{"event_type": "payment.test", "data": {"message": "This is a test webhook from SumoPod", "project_id": "<uuid project>", "timestamp": "2026-12-14T14:38:43Z"}}`. Tanpa `order_id`. Endpoint kita membalasnya 200 dan hanya mencatatnya. (Versi pertama endpoint membalas 400 karena memeriksa `order_id` lebih dulu; tampil "Test webhook failed, Response 400" di dashboard. Sudah diperbaiki.)
+
+**Surat lunas** (setelah "Click here to simulate your payment" di halaman bayar sandbox), contoh pesanan `SMT-58S788XJTSE7GG6X0963`:
+
+```json
+{"event_type": "payment.completed",
+ "data": {"amount": 15000, "completed_at": "2026-12-16T15:00:00Z", "fee": 405,
+          "net_amount": 14595, "order_id": "SMT-58S788XJTSE7GG6X0963",
+          "paid_at": "2026-12-14T14:45:30Z", "payment_id": "c56bd6eb-c7e7-4cc1-92d6-932281beffa4",
+          "payment_method": "qris", "settled_at": "2026-12-16T15:00:00Z", "status": "completed"}}
+```
+
+- `amount` berupa angka (bukan teks), sama dengan nominal saat transaksi dibuat. `order_id` dan `payment_id` sama dengan yang tersimpan di `orders`.
+- Ada kolom yang tidak tertulis di dokumentasi: `completed_at` dan `payment_method`. `settled_at` dan `completed_at` di sandbox berisi waktu sekitar 2 hari kemudian (sesuai "dana masuk 2 hari").
+- Surat sampai ke laptop sekitar 1 detik setelah simulasi diklik. Pembeli lalu dikembalikan ke `success_return_url`.
+- Surat `payment.failed` dan `payment.expired` yang asli **belum pernah terlihat** (halaman sandbox tidak punya tombol simulasi gagal; kedaluwarsa butuh 24 jam). Endpoint membacanya dengan cara yang sama (jenis dari `event_type`, kolom dari `data`) dan diuji dengan surat buatan sendiri.
+
+**Tab Webhooks** mencatat waktu, jenis, Reference (= `payment_id`; kosong untuk surat tes), status (Success, Failed, atau `webhook_url_not_set`), jumlah percobaan, dan kode balasan. Transaksi yang lunas sebelum alamat webhook diisi berstatus `webhook_url_not_set` dengan 0 percobaan.
+
+**Kirim ulang (Resend):** kiriman ulang membawa `svix-id` **baru** (bukan id surat pertama), jadi idempotensi tidak bisa mengandalkan `svix-id`; endpoint kita mengandalkan status pesanan dan `ON CONFLICT` di `downloads`. Hasil: pesanan `SMT-A4F2WZTW3V0HMXPKW09J` dikirim ulang dari dashboard → Success 200, tetap 1 token. Pada pesanan lain, satu kiriman ulang gagal (530) karena terowongan uji sudah mati, dan sesudahnya dashboard menolak kirim ulang lagi ("This webhook log cannot be resent", setelah 2 percobaan). Aturan pastinya (batas jumlah kiriman ulang, atau hanya surat tertentu) tidak tertulis di dokumentasi.
+
 ## Belum jelas (jangan diasumsikan)
 
 1. ~~Skema respons lengkap~~ (sudah terlihat, lihat "Hasil percobaan sandbox"). Masih belum jelas: daftar kode error lengkap, nilai `status` selain `pending`, dan apa yang terjadi bila `order_id` yang sama dikirim dua kali.
 2. Endpoint untuk menanyakan status pembayaran. Selama belum ada, webhook adalah satu-satunya sumber status.
 3. Batas nominal minimum/maksimum QRIS.
-4. Apakah webhook dikirim ulang otomatis bila gagal, dan berapa kali.
+4. Apakah webhook dikirim ulang otomatis bila gagal, dan berapa kali. Kiriman ulang manual dari tab Webhooks berfungsi, tetapi ditolak setelah 2 percobaan pada satu surat (lihat "Hasil uji webhook"). Karena itu alamat webhook harus selalu hidup; pesanan yang tertahan ditangani manual (roadmap risiko 4).
 5. Apakah verifikasi Live akan disetujui untuk kasus kita (individu, produk digital). Baru diketahui setelah kirim.
 6. Isi halaman "Cloud Payment" di sidebar Sumopod (belum dibaca).
 7. Opsi "Charge fee to customer": cara kerjanya di sandbox belum dicoba.
+8. Bentuk asli surat `payment.failed` dan `payment.expired` (belum pernah terlihat).
 
 ## Tindak lanjut
 

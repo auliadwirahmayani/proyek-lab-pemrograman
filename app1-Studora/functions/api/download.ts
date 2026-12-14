@@ -19,6 +19,11 @@
 //
 // GET /api/download?token=...&cek=1 hanya membalas info (nama template, sisa
 // unduhan, batas waktu) tanpa menghitung unduhan; dipakai halaman /unduh/[token].
+//
+// Token dibuat oleh webhook pembayaran saat pesanan lunas (Milestone 11,
+// functions/api/webhooks/sumopod.ts); aturan token di functions/lib/token-unduhan.ts.
+
+import { hashToken } from "../lib/token-unduhan";
 
 interface Env {
   DB: D1Database;
@@ -64,16 +69,6 @@ const TIDAK_BERLAKU = () =>
     "tidak-berlaku",
     "Tautan unduhan tidak berlaku. Periksa lagi tautan di email kamu.",
   );
-
-async function hashToken(token: string): Promise<string> {
-  const hasil = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(token),
-  );
-  return Array.from(new Uint8Array(hasil), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
-}
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url);
