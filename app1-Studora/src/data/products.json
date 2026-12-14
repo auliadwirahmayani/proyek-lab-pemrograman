@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "taskflow",
+    "nama": "TaskFlow",
+    "ringkas": "Catat tugas setiap mata kuliah, tenggat, dan statusnya.",
+    "deskripsi": "Template spreadsheet untuk mencatat tugas setiap mata kuliah, tenggatnya, dan statusnya, di satu tempat.",
+    "harga": 15000,
+    "ikon": "daftar-centang",
+    "siapDijual": false,
+    "pratinjau": 4
+  },
+  {
+    "slug": "gradeflow",
+    "nama": "GradeFlow",
+    "ringkas": "Hitung IPK dan pantau nilai setiap semester.",
+    "deskripsi": "Template spreadsheet untuk mencatat nilai setiap mata kuliah dan menghitung IPK dari semester ke semester.",
+    "harga": 15000,
+    "ikon": "toga",
+    "siapDijual": false,
+    "pratinjau": 4
+  },
+  {
+    "slug": "moneyflow",
+    "nama": "MoneyFlow",
+    "ringkas": "Catat uang saku dan pengeluaran bulanan.",
+    "deskripsi": "Template spreadsheet untuk mencatat uang saku yang masuk dan pengeluaran setiap bulan.",
+    "harga": 15000,
+    "ikon": "dompet",
+    "siapDijual": false,
+    "pratinjau": 4
+  }
+]

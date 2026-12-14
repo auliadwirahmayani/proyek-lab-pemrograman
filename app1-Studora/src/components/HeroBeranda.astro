@@ -1,0 +1,368 @@
+---
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+// Hero beranda yang bergerak (docs/design-system.md bagian 7 dan 7a).
+// Lapisan dari belakang ke depan:
+// 1. Kanvas halftone (WebGL, shader docs/shaders/halftone.glsl). Kanvas ini
+//    ditarik ke atas sampai menutupi header kobalt, jadi titik bisa muncul di
+//    belakang tombol menu (HP). Isi header tetap di depan (Header.astro: z-10).
+// 2. Panggung Tara: Tara menggelinding dari kanan lalu memudar sebelum tulisan.
+// 3. Tulisan dan tombol (z-10).
+// Aturan:
+// - Desktop/tablet: titik bergelombang di kanan tulisan, membesar dekat kursor.
+//   Tombol "Jeda animasi" (aria-pressed) menghentikan Tara dan titik.
+// - HP (≤ 480 px): tanpa Tara, tanpa animasi, tanpa tombol jeda; titik diam
+//   hanya di pojok kanan atas.
+// - prefers-reduced-motion: mulai dalam keadaan dijeda (Tara diam di kanan,
+//   titik digambar sekali). Pengunjung tetap bisa menekan tombol untuk memutar.
+// - Tanpa JavaScript atau tanpa WebGL: hero tetap biru polos dan bisa dipakai.
+// Hemat untuk HP: titik HP yang diam digambar dengan kanvas 2D biasa (rumus
+// sama dengan shader), jadi WebGL tidak dinyalakan sama sekali di HP.
+// WebGL dan Tara baru dinyalakan setelah halaman dan font selesai dimuat.
+---
+
+<section data-hero class="relative bg-kobalt-600 text-putih">
+  <div
+    data-hero-latar
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 -top-16 bottom-0 md:-top-[76px]"
+  >
+    <canvas
+      data-hero-kanvas
+      class="block size-full max-[480px]:hidden"
+    ></canvas>
+    <canvas
+      data-hero-kanvas-hp
+      class="block size-full min-[481px]:hidden"
+    ></canvas>
+  </div>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 overflow-hidden max-[480px]:hidden"
+  >
+    <img
+      data-hero-tara
+      src="/brand/logo-mark.svg"
+      alt=""
+      width="130"
+      height="128"
+      class="absolute top-[20%] left-0 hidden h-auto w-[150px] will-change-transform"
+    />
+  </div>
+
+  <Container class="relative z-10 pt-8 pb-12 md:pt-16 md:pb-20 lg:flex lg:min-h-[520px] lg:flex-col lg:justify-center lg:py-16">
+    <h1
+      data-hero-ukur
+      class="max-w-2xl text-[32px] leading-[38px] text-kuning-400 md:text-5xl md:leading-[60px]"
+    >
+      Kuliah lebih teratur, mulai dari satu template.
+    </h1>
+    <p data-hero-ukur class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
+      Template spreadsheet siap pakai untuk mahasiswa. Bayar pakai QRIS, file
+      dikirim ke email setelah pembayaran berhasil.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+      <Button href="#template" icon="panah-bawah" onKobalt data-hero-ukur>
+        Lihat Template
+      </Button>
+      <Button href="#cara-beli" variant="kedua" onKobalt data-hero-ukur>
+        Cara Beli
+      </Button>
+    </div>
+
+    <Button
+      variant="kedua"
+      onKobalt
+      data-hero-jeda
+      aria-pressed="false"
+      hidden
+      class="group mt-6 self-end aria-pressed:translate-y-[3px] aria-pressed:bg-kobalt-50 aria-pressed:shadow-none lg:absolute lg:right-10 lg:bottom-10 lg:mt-0"
+    >
+      <Icon name="jeda" size={18} class="group-aria-pressed:hidden" />
+      <Icon name="putar" size={18} class="hidden group-aria-pressed:block" />
+      Jeda animasi
+    </Button>
+  </Container>
+</section>
+
+<script>
+  import SHADER from "../../docs/shaders/halftone.glsl?raw";
+
+  const DURASI = 7; // detik per lintasan Tara (design-system.md bagian 7)
+  const PUDAR = 90; // px terakhir sebelum batas tempat Tara memudar
+  const JARI_JARI = 75; // setengah lebar Tara, untuk menghitung putaran
+  const RUANG_MIN = 260; // ruang minimal di kanan tulisan agar Tara tampil
+  const UKURAN = 24; // jarak antar titik (px), sama dengan u_size
+  const DASAR = "#1e3fc7"; // kobalt, sama dengan u_base
+  const TITIK = [85, 119, 240]; // #5577F0, sama dengan u_dot
+
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (hero) mulai(hero);
+
+  function siapkanWebGL(kanvas: HTMLCanvasElement) {
+    const gl = kanvas.getContext("webgl", { antialias: false, alpha: false });
+    if (!gl) return null;
+    const buat = (jenis: number, kode: string) => {
+      const s = gl.createShader(jenis);
+      if (!s) return null;
+      gl.shaderSource(s, kode);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    };
+    const vs = buat(
+      gl.VERTEX_SHADER,
+      "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",
+    );
+    const fs = buat(gl.FRAGMENT_SHADER, SHADER);
+    const program = gl.createProgram();
+    if (!vs || !fs || !program) return null;
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+
+    // Satu segitiga besar yang menutupi seluruh kanvas.
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW,
+    );
+    const loc = gl.getAttribLocation(program, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const u = (nama: string) => gl.getUniformLocation(program, nama);
+    gl.uniform3fv(u("u_base"), [30 / 255, 63 / 255, 199 / 255]);
+    gl.uniform3fv(
+      u("u_dot"),
+      TITIK.map((n) => n / 255),
+    );
+    gl.uniform1f(u("u_size"), UKURAN);
+    return { gl, u };
+  }
+
+  // Titik HP: rumus mask "mNarrow" dan gelombang dari halftone.glsl pada
+  // waktu 0, tetapi digambar dengan kanvas 2D (cukup beberapa ratus lingkaran).
+  function gambarTitikHp(kanvas: HTMLCanvasElement) {
+    const ctx = kanvas.getContext("2d");
+    if (!ctx) return;
+    const w = kanvas.clientWidth;
+    const h = kanvas.clientHeight;
+    const rasio = Math.min(window.devicePixelRatio || 1, 2);
+    kanvas.width = Math.round(w * rasio);
+    kanvas.height = Math.round(h * rasio);
+    ctx.setTransform(rasio, 0, 0, rasio, 0, 0);
+    ctx.fillStyle = DASAR;
+    ctx.fillRect(0, 0, w, h);
+    const ss = (a: number, b: number, x: number) => {
+      const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
+      return t * t * t * (t * (t * 6 - 15) + 10);
+    };
+    for (let gx = UKURAN / 2; gx < w; gx += UKURAN) {
+      for (let gy = UKURAN / 2; gy < h; gy += UKURAN) {
+        // gy dihitung dari bawah, seperti gl_FragCoord di shader.
+        const mask = ss(w * 0.38, w * 0.8, gx) * ss(h - 88, h - 24, gy);
+        if (mask <= 0) continue;
+        const gelombang = 0.5 + 0.5 * Math.sin(-(gx / w) * 6 + (gy / h) * 2.5);
+        const r = UKURAN * 0.5 * mask * (0.2 + gelombang * 0.8);
+        if (r < 0.5) continue;
+        const alfa = 0.15 + (1 - 0.15) * mask;
+        ctx.fillStyle = `rgba(${TITIK.join(",")},${alfa})`;
+        ctx.beginPath();
+        ctx.arc(gx, h - gy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function mulai(hero: HTMLElement) {
+    const latar = hero.querySelector<HTMLElement>("[data-hero-latar]");
+    const kanvas = hero.querySelector<HTMLCanvasElement>("[data-hero-kanvas]");
+    const kanvasHp = hero.querySelector<HTMLCanvasElement>(
+      "[data-hero-kanvas-hp]",
+    );
+    const tara = hero.querySelector<HTMLImageElement>("[data-hero-tara]");
+    const tombol = hero.querySelector<HTMLButtonElement>("[data-hero-jeda]");
+    const header = document.querySelector("header");
+    if (!latar || !kanvas || !kanvasHp || !tara || !tombol) return;
+
+    const mqHp = matchMedia("(max-width: 480px)");
+    const mqKurangi = matchMedia("(prefers-reduced-motion: reduce)");
+    // undefined = belum dicoba; null = WebGL tidak tersedia.
+    let webgl: ReturnType<typeof siapkanWebGL> | undefined;
+    let siap = false; // true setelah halaman selesai dimuat
+
+    let dijeda = mqKurangi.matches;
+    let terlihat = true;
+    let waktu = 0;
+    let terakhir = 0;
+    let raf = 0;
+    let tepi = 720;
+    let mouseX = -9999;
+    let mouseY = -9999;
+    let lebarHp = 0;
+
+    // Ujung kanan tulisan (judul, subjudul, tombol) diukur dari kiri kanvas.
+    // Dipakai shader (u_edge) supaya titik mulai di kanan tulisan,
+    // dan dipakai Tara supaya memudar sebelum tulisan.
+    function ukurTepi(): number {
+      const kiri = latar!.getBoundingClientRect().left;
+      const r = document.createRange();
+      let kanan = 0;
+      for (const el of hero.querySelectorAll<HTMLElement>("[data-hero-ukur]")) {
+        r.selectNodeContents(el);
+        kanan = Math.max(kanan, r.getBoundingClientRect().right);
+        if (el.matches("a, button")) {
+          kanan = Math.max(kanan, el.getBoundingClientRect().right + 6);
+        }
+      }
+      return Math.round(kanan - kiri + 16);
+    }
+
+    function ukurUlang() {
+      // Kanvas naik setinggi header, supaya titik bisa berada di belakang header.
+      latar!.style.top = `-${header?.offsetHeight ?? 0}px`;
+      tombol!.hidden = mqHp.matches;
+      if (mqHp.matches) {
+        // Digambar ulang hanya kalau lebarnya berubah.
+        if (kanvasHp!.clientWidth !== lebarHp) {
+          lebarHp = kanvasHp!.clientWidth;
+          gambarTitikHp(kanvasHp!);
+        }
+        return;
+      }
+      const w = kanvas!.clientWidth;
+      const h = kanvas!.clientHeight;
+      if (kanvas!.width !== w || kanvas!.height !== h) {
+        kanvas!.width = w;
+        kanvas!.height = h;
+        webgl?.gl.viewport(0, 0, w, h);
+      }
+      tepi = ukurTepi();
+    }
+
+    const bergerak = () => siap && !dijeda && !mqHp.matches && terlihat;
+
+    function gambar() {
+      if (mqHp.matches) return; // HP: titik diam sudah digambar, tanpa Tara
+      if (siap && webgl === undefined) {
+        webgl = siapkanWebGL(kanvas!);
+        if (!webgl) kanvas!.hidden = true;
+        else webgl.gl.viewport(0, 0, kanvas!.width, kanvas!.height);
+      }
+      const w = kanvas!.width;
+      const h = kanvas!.height;
+      if (webgl) {
+        const { gl, u } = webgl;
+        gl.uniform2f(u("u_res"), w, h);
+        gl.uniform1f(u("u_time"), waktu);
+        gl.uniform1f(u("u_edge"), tepi);
+        gl.uniform1f(u("u_mobile"), 0);
+        gl.uniform2f(
+          u("u_mouse"),
+          dijeda ? -9999 : mouseX,
+          dijeda ? -9999 : mouseY,
+        );
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      aturTara(w);
+    }
+
+    function aturTara(w: number) {
+      const dari = w + 8; // mulai di luar tepi kanan
+      const ke = tepi + 40; // berhenti (sudah pudar) sebelum tulisan
+      if (!siap || dari - ke < RUANG_MIN) {
+        tara!.style.display = "none";
+        return;
+      }
+      tara!.style.display = "block";
+      const istirahat = Math.min(w - 170, Math.max(ke + PUDAR, w * 0.79));
+      const x = dijeda
+        ? istirahat
+        : dari + (ke - dari) * ((waktu % DURASI) / DURASI);
+      const sudut = (x - istirahat) / JARI_JARI;
+      tara!.style.transform = `translateX(${x}px) rotate(${sudut}rad)`;
+      tara!.style.opacity = dijeda
+        ? "1"
+        : String(Math.min(1, Math.max(0, (x - ke) / PUDAR)));
+    }
+
+    function bingkai(t: number) {
+      const dt = terakhir ? (t - terakhir) / 1000 : 0;
+      terakhir = t;
+      waktu += Math.min(dt, 0.1);
+      gambar();
+      if (bergerak()) {
+        raf = requestAnimationFrame(bingkai);
+      } else {
+        raf = 0;
+        terakhir = 0;
+      }
+    }
+
+    // Mulai atau hentikan putaran animasi sesuai keadaan sekarang.
+    function jalankan() {
+      if (bergerak()) {
+        if (!raf) raf = requestAnimationFrame(bingkai);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        terakhir = 0;
+        if (siap) gambar(); // gambar sekali dalam keadaan diam
+      }
+    }
+
+    function aturJeda(nilai: boolean) {
+      dijeda = nilai;
+      tombol!.setAttribute("aria-pressed", String(nilai));
+      jalankan();
+    }
+
+    tombol.addEventListener("click", () => aturJeda(!dijeda));
+    mqKurangi.addEventListener("change", (e) => aturJeda(e.matches));
+    mqHp.addEventListener("change", () => {
+      ukurUlang();
+      jalankan();
+    });
+
+    // Titik membesar di dekat kursor (koordinat WebGL: y dihitung dari bawah).
+    hero.addEventListener("pointermove", (e) => {
+      const r = kanvas.getBoundingClientRect();
+      mouseX = e.clientX - r.left;
+      mouseY = r.bottom - e.clientY;
+    });
+    hero.addEventListener("pointerleave", () => {
+      mouseX = mouseY = -9999;
+    });
+
+    // Hemat baterai: berhenti saat hero tidak terlihat di layar.
+    new IntersectionObserver(([entri]) => {
+      terlihat = entri.isIntersecting;
+      jalankan();
+    }).observe(hero);
+
+    new ResizeObserver(() => {
+      ukurUlang();
+      jalankan();
+    }).observe(hero);
+
+    tombol.setAttribute("aria-pressed", String(dijeda));
+    ukurUlang();
+
+    // WebGL dan Tara dinyalakan setelah halaman dan font selesai dimuat,
+    // supaya tidak memperlambat tampilnya tulisan.
+    const nyalakan = () =>
+      document.fonts.ready.then(() => {
+        siap = true;
+        ukurUlang();
+        jalankan();
+      });
+    if (document.readyState === "complete") nyalakan();
+    else addEventListener("load", nyalakan, { once: true });
+  }
+</script>

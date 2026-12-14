@@ -3,7 +3,8 @@
 // Tanpa bayangan, karena badge tidak bisa diklik.
 // Status pesanan selalu ditulis dengan kata, tidak hanya dibedakan warna.
 
-type Variant = "baru" | "menunggu" | "lunas" | "gagal" | "kedaluwarsa";
+type Variant =
+  "baru" | "segera" | "menunggu" | "lunas" | "gagal" | "kedaluwarsa";
 
 interface Props {
   variant: Variant;
@@ -14,6 +15,8 @@ const { variant, class: className } = Astro.props;
 
 const gaya: Record<Variant, { kelas: string; teks: string }> = {
   baru: { kelas: "bg-ink text-kuning-400", teks: "Baru" },
+  // Produk yang belum bisa dibeli (siapDijual: false di products.json).
+  segera: { kelas: "bg-kobalt-600 text-putih", teks: "Segera hadir" },
   menunggu: {
     kelas: "bg-status-menunggu-bg text-status-menunggu",
     teks: "Menunggu bayar",

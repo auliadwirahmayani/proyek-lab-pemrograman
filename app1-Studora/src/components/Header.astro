@@ -36,7 +36,13 @@ const tombolKotak =
     kobalt ? "bg-kobalt-600 text-putih" : "border-b-2 border-ink bg-putih",
   ]}
 >
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-10 md:py-4">
+  <div
+    class:list={[
+      "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-10 md:py-4",
+      // Beranda: kanvas halftone hero menutupi latar header, isi header tetap di depan.
+      kobalt && "relative z-10",
+    ]}
+  >
     <a
       href="/"
       class:list={[

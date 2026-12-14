@@ -35,6 +35,24 @@ export const paths = {
     "M4 4.5 5 4v5",
     "M3.5 15h3L3.5 19h3",
   ],
+  // Berkas spreadsheet (halaman detail: format file)
+  berkas: [
+    "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z",
+    "M14 3v5h5",
+    "M9 13h6",
+    "M9 17h6",
+    "M12 11v8",
+  ],
+  // Kode QR (halaman detail: bayar QRIS)
+  qr: [
+    "M4 4h6v6H4z",
+    "M14 4h6v6h-6z",
+    "M4 14h6v6H4z",
+    "M14 14h2v2h-2z",
+    "M18 18h2v2h-2z",
+    "M14 20h2",
+    "M20 14v2",
+  ],
   surat: ["M3 6h18v12H3z", "m3 7 9 6 9-6"],
 } as const;
 

@@ -2,13 +2,14 @@
 import Base from "../layouts/Base.astro";
 import Container from "../components/Container.astro";
 import Button from "../components/Button.astro";
+import HeroBeranda from "../components/HeroBeranda.astro";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { produk } from "../data/produk";
 
-// Beranda versi Milestone 5: memakai layout dan komponen dasar.
-// Hero bergerak (titik halftone + Tara menggelinding + tombol Jeda animasi)
-// ditambahkan di Milestone 6.
+// Beranda (desain: docs/design/desktop/01-beranda.png dan hp/01).
+// Hero bergerak (titik halftone + Tara + tombol Jeda animasi) ada di
+// components/HeroBeranda.astro.
 
 const langkah = [
   {
@@ -26,26 +27,12 @@ const langkah = [
 ];
 ---
 
-<Base title="Semestar · Organize Your College Life" header="kobalt">
-  <section class="bg-kobalt-600 text-putih">
-    <Container class="pt-8 pb-12 md:pt-16 md:pb-20">
-      <h1 class="max-w-2xl text-[32px] leading-[38px] text-kuning-400 md:text-5xl md:leading-[60px]">
-        Kuliah lebih teratur, mulai dari satu template.
-      </h1>
-      <p class="mt-5 max-w-xl text-lg text-on-kobalt-muted">
-        Template spreadsheet siap pakai untuk mahasiswa. Bayar pakai QRIS, file
-        dikirim ke email setelah pembayaran berhasil.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-        <Button href="#template" icon="panah-bawah" onKobalt>
-          Lihat Template
-        </Button>
-        <Button href="#cara-beli" variant="kedua" onKobalt>
-          Cara Beli
-        </Button>
-      </div>
-    </Container>
-  </section>
+<Base
+  title="Semestar · Template Spreadsheet untuk Mahasiswa"
+  description="Template spreadsheet siap pakai untuk mahasiswa: tugas, nilai, dan uang saku. Tanpa akun, bayar QRIS, file dikirim ke email."
+  header="kobalt"
+>
+  <HeroBeranda />
 
   <section id="template" class="scroll-mt-4 py-14 md:py-20">
     <Container>

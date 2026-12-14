@@ -24,7 +24,7 @@ Nama proyek diganti dari Studora ke Semestar (semester + star) di Milestone 4, k
 
 ## Status
 
-Milestone 5 selesai: layout (header, panel menu HP, footer) dan komponen dasar (tombol, kartu produk, badge, ikon) dipakai di semua halaman. Halaman yang fiturnya belum dibuat (keranjang, cek pesanan, isi kebijakan) menampilkan penjelasan "sedang dibuat", jadi tidak ada tautan ke halaman kosong. Website online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
+Milestone 6 selesai: beranda dengan hero bergerak (titik halftone, Tara menggelinding, tombol "Jeda animasi"), katalog `/template`, dan halaman detail setiap template (`/template/taskflow`, `/gradeflow`, `/moneyflow`) dengan galeri pratinjau. Ketiga template masih berlabel "Segera hadir" tanpa tombol beli sampai pembayaran selesai dibuat. Gambar pratinjau masih gambar contoh; tangkapan layar asli menyusul di Milestone 13. Halaman yang fiturnya belum dibuat (keranjang, cek pesanan, isi kebijakan) menampilkan penjelasan "sedang dibuat", jadi tidak ada tautan ke halaman kosong. Website online di https://semestar.pages.dev. Deploy dilakukan manual dari laptop (lihat alasannya di `docs/keputusan-teknis.md`).
 
 ### Urutan aman setiap ada perubahan
 
@@ -53,8 +53,10 @@ Butuh Node.js 22.23 atau lebih baru (versi yang dipakai tercatat di `.node-versi
 
 - `src/pages/`: halaman. Satu file = satu alamat, misalnya `template/index.astro` untuk `/template`.
 - `src/layouts/Base.astro`: kerangka semua halaman (header, isi, footer).
-- `src/components/`: komponen yang dipakai ulang: `Header`, `Footer`, `Button`, `ProductCard`, `Badge`, `Icon`, `Container`, `SedangDibuat`.
-- `src/data/produk.ts`: daftar template beserta harga (cukup ubah di sini).
+- `src/components/`: komponen yang dipakai ulang: `Header`, `Footer`, `Button`, `ProductCard`, `Badge`, `Icon`, `Container`, `SedangDibuat`, dan `HeroBeranda` (hero bergerak di beranda).
+- `src/data/products.json`: daftar template, harga, dan tanda `siapDijual` (cukup ubah di sini). `false` = tampil dengan label "Segera hadir" tanpa tombol beli.
+- `src/data/produk.ts`: membaca dan memeriksa `products.json` saat build, plus fungsi bantu (format Rupiah, gambar pratinjau).
+- `src/pages/pratinjau/`: membuat gambar pratinjau contoh saat build (diganti tangkapan layar asli di Milestone 13).
 - `src/styles/global.css`: token warna, huruf, radius, dan bayangan (Tailwind `@theme`).
 - `functions/`: kode server (Cloudflare Pages Functions). Contoh: `functions/api/health.ts` untuk `/api/health`.
 - `db/`: skema dan migrasi D1 (diisi nanti).

@@ -56,7 +56,7 @@ Urutan bagian: Hero → **Pilih template** (jejeran 3 template, langsung terliha
 |---|---|
 | Lihat Template (tombol utama, kuning) | `#template` (gulir ke Pilih template) |
 | Cara Beli (tombol kedua) | `#cara-beli` (gulir ke bagian Cara Beli) |
-| Jeda animasi (desktop saja) | Aksi: menghentikan atau melanjutkan Tara dan titik halftone (`aria-pressed`) |
+| Jeda animasi (layar di atas 480 px; di HP hero diam sehingga tombol ini tidak ada) | Aksi: menghentikan atau melanjutkan Tara dan titik halftone (`aria-pressed`) |
 | Kartu TaskFlow / GradeFlow / MoneyFlow (seluruh kartu) | `/template/taskflow`, `/template/gradeflow`, `/template/moneyflow` |
 | Lihat Detail (di tiap kartu) | Halaman detail template itu |
 | Cek Pesanan (bagian "Sudah pernah beli?") | `/cek-pesanan` |
@@ -77,6 +77,7 @@ Satu rancangan dipakai untuk ketiga template. Contoh di desain: TaskFlow.
 | Tombol / tautan | Tujuan / aksi |
 |---|---|
 | Gambar kecil pratinjau | Aksi: mengganti gambar besar |
+| *(Milestone 6)* Produk dengan `siapDijual: false` di `products.json` | Tidak ada tombol beli. Tampil badge dan kotak "Segera hadir" dengan tombol Lihat Template Lain (`/template`). Tombol di bawah ini dipasang mulai Milestone 7. |
 | Beli Sekarang (tombol utama) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/checkout` |
 | Masukkan Keranjang (tombol kedua) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/keranjang` |
 | Kebijakan Refund | `/kebijakan#refund` |

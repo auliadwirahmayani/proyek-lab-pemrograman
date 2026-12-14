@@ -11,13 +11,24 @@ interface Props {
   description?: string;
   /** "kobalt" untuk beranda (header menyatu dengan hero biru). */
   header?: "kobalt" | "putih";
+  /** Gambar pratinjau saat tautan dibagikan (path dari folder public). */
+  image?: string;
+  /** true untuk halaman yang tidak perlu muncul di Google (misalnya 404). */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Template spreadsheet untuk mahasiswa: tugas, nilai, dan keuangan.",
   header = "putih",
+  image,
+  noindex = false,
 } = Astro.props;
+
+// Meta SEO dasar (Milestone 6): judul, deskripsi, alamat kanonik,
+// Open Graph (tampilan saat dibagikan ke WhatsApp/media sosial).
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const gambarOg = image ? new URL(image, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -26,6 +37,17 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={kanonik} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1e3fc7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Semestar" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonik} />
+    {gambarOg && <meta property="og:image" content={gambarOg} />}
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <title>{title}</title>
   </head>
