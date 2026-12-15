@@ -43,6 +43,8 @@ const keterangan: { ikon: NamaIkon; teks: string }[] = [
 <Base
   title={`${p.nama} · Template Spreadsheet · Semestar`}
   description={`${p.deskripsi} ${formatRupiah(p.harga)}.`}
+  image={`/og/${p.slug}.png`}
+  imageAlt={`${p.nama}: ${p.ringkas}`}
 >
   <Container class="py-8 md:py-10">
     <nav aria-label="Jejak halaman" class="text-sm text-ink-muted">

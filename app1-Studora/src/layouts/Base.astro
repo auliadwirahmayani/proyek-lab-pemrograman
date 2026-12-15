@@ -11,8 +11,11 @@ interface Props {
   description?: string;
   /** "kobalt" untuk beranda (header menyatu dengan hero biru). */
   header?: "kobalt" | "putih";
-  /** Gambar pratinjau saat tautan dibagikan (path dari folder public). */
+  /** Gambar pratinjau saat tautan dibagikan (path dari folder public,
+   *  1200 × 630 px). Bawaan: gambar umum /og/semestar.png (Milestone 15). */
   image?: string;
+  /** Teks pengganti gambar pratinjau (untuk pembaca layar). */
+  imageAlt?: string;
   /** true untuk halaman yang tidak perlu muncul di Google (misalnya 404). */
   noindex?: boolean;
   /** true untuk halaman yang alamatnya berisi rahasia (misalnya token unduhan):
@@ -24,15 +27,18 @@ const {
   title,
   description = "Template spreadsheet untuk mahasiswa: tugas, nilai, dan keuangan.",
   header = "putih",
-  image,
+  image = "/og/semestar.png",
+  imageAlt = "Semestar: template spreadsheet untuk mahasiswa",
   noindex = false,
   noreferrer = false,
 } = Astro.props;
 
 // Meta SEO dasar (Milestone 6): judul, deskripsi, alamat kanonik,
 // Open Graph (tampilan saat dibagikan ke WhatsApp/media sosial).
+// Milestone 15: setiap halaman punya gambar pratinjau (public/og/, dibuat
+// dengan npm run og:gambar). Alamat gambar harus lengkap (https://...).
 const kanonik = new URL(Astro.url.pathname, Astro.site);
-const gambarOg = image ? new URL(image, Astro.site) : undefined;
+const gambarOg = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -51,8 +57,12 @@ const gambarOg = image ? new URL(image, Astro.site) : undefined;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={kanonik} />
-    {gambarOg && <meta property="og:image" content={gambarOg} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={gambarOg} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <title>{title}</title>
   </head>

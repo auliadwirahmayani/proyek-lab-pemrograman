@@ -102,13 +102,32 @@ Webhook disetel di project **Semestar** (Managed Payment → Settings → Webhoo
 
 **Kirim ulang (Resend):** kiriman ulang membawa `svix-id` **baru** (bukan id surat pertama), jadi idempotensi tidak bisa mengandalkan `svix-id`; endpoint kita mengandalkan status pesanan dan `ON CONFLICT` di `downloads`. Hasil: pesanan `SMT-A4F2WZTW3V0HMXPKW09J` dikirim ulang dari dashboard → Success 200, tetap 1 token. Pada pesanan lain, satu kiriman ulang gagal (530) karena terowongan uji sudah mati, dan sesudahnya dashboard menolak kirim ulang lagi ("This webhook log cannot be resent", setelah 2 percobaan). Aturan pastinya (batas jumlah kiriman ulang, atau hanya surat tertentu) tidak tertulis di dokumentasi.
 
+## Pindah ke Live (Milestone 15)
+
+**Status 15 Desember 2026: Live Access BELUM diajukan.** Situs online masih memakai Sumopod sandbox (halaman bayar bertuliskan "Test Mode", tidak ada uang sungguhan). Pengajuan KYC dilakukan pemilik sendiri (lihat "Verifikasi Live (KYC)"); link website yang diisi: `https://semestar.pages.dev`.
+
+Ibarat pindah dari kasir latihan ke kasir sungguhan: mesinnya sama, tetapi kunci laci, alamat bank, dan nomor rekeningnya baru. Sandbox dan Live dikonfigurasi terpisah, jadi SEMUA nilai di bawah harus diganti, tidak ada yang terbawa dari sandbox. Kodenya tidak perlu diubah.
+
+Langkah setelah Live Access disetujui (pemilik yang mengisi dan memasang rahasia, di tab Terminal folder `app1-Studora`):
+
+1. Dashboard Sumopod, mode **Live**: salin alamat API Live dari Quick Start (alamat Live tidak bisa dibaca dari dokumentasi saat M15; jangan menebak dari alamat sandbox). Ganti `SUMOPOD_API_BASE` di `wrangler.toml` (bukan rahasia).
+2. Kunci API **Live**: `npx wrangler pages secret put SUMOPOD_API_KEY --project-name semestar` (menimpa kunci sandbox online). `.dev.vars` di laptop TETAP kunci sandbox, supaya uji laptop tidak membuat transaksi sungguhan.
+3. Webhook **Live**: isi alamat `https://semestar.pages.dev/api/webhooks/sumopod` di Settings → Webhook mode Live, lalu salin token `whtok_...` Live dan pasang `npx wrangler pages secret put SUMOPOD_WEBHOOK_TOKEN --project-name semestar`.
+4. Alamat kembali (redirect) default mode Live: `https://semestar.pages.dev/pesanan/` (kode juga mengirim alamat kembali per pesanan).
+5. Putuskan opsi "Charge fee to customer" mode Live (biaya QRIS 0,7% + Rp 300; tanpa opsi ini Rp 15.000 menjadi sekitar Rp 14.595 bersih).
+6. `npm run deploy` (secret baru baru dipakai setelah deploy), lalu cek halaman bayar TIDAK lagi bertuliskan "Test Mode".
+7. Satu transaksi nyata Rp 15.000 oleh pemilik sendiri sampai file terunduh; catat nomor pesanan, status `paid`, email, dan unduhan di AI-Log dan `docs/testing.md`.
+
+Kunci sandbox tidak boleh tersisa di produksi: setelah langkah 1–3, ketiga nilai online (alamat, kunci, token) adalah nilai Live. Pesanan sandbox lama di D1 online tetap ada sebagai riwayat uji.
+
 ## Belum jelas (jangan diasumsikan)
 
 1. ~~Skema respons lengkap~~ (sudah terlihat, lihat "Hasil percobaan sandbox"). Masih belum jelas: daftar kode error lengkap, nilai `status` selain `pending`, dan apa yang terjadi bila `order_id` yang sama dikirim dua kali.
 2. Endpoint untuk menanyakan status pembayaran. Selama belum ada, webhook adalah satu-satunya sumber status.
 3. Batas nominal minimum/maksimum QRIS.
 4. Apakah webhook dikirim ulang otomatis bila gagal, dan berapa kali. Kiriman ulang manual dari tab Webhooks berfungsi, tetapi ditolak setelah 2 percobaan pada satu surat (lihat "Hasil uji webhook"). Karena itu alamat webhook harus selalu hidup; pesanan yang tertahan ditangani manual (roadmap risiko 4).
-5. Apakah verifikasi Live akan disetujui untuk kasus kita (individu, produk digital). Baru diketahui setelah kirim.
+5. Apakah verifikasi Live akan disetujui untuk kasus kita (individu, produk digital). Baru diketahui setelah kirim (belum diajukan per Milestone 15).
+9. Alamat API Live (lihat "Pindah ke Live"); diisi dari dashboard setelah disetujui.
 6. Isi halaman "Cloud Payment" di sidebar Sumopod (belum dibaca).
 7. Opsi "Charge fee to customer": cara kerjanya di sandbox belum dicoba.
 8. Bentuk asli surat `payment.failed` dan `payment.expired` (belum pernah terlihat).

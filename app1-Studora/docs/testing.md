@@ -167,3 +167,20 @@ semua skenario uji tercatat dengan hasilnya (bagian 2–5). Satu uji sempat
 GAGAL (Referrer-Policy tergabung) dan sudah diperbaiki. Sisa yang belum bisa
 diuji: surat gagal/kedaluwarsa ASLI dari Sumopod (catatan 1 di bagian 3) dan
 alur dengan kunci Live (Milestone 15).
+
+## 6. Milestone 15: SEO dan persiapan produksi (15 Desember 2026)
+
+Di laptop (`npm run build`, `wrangler pages dev --port 8790 --binding EMAIL_PROVIDER=tiruan`):
+
+| Uji | Hasil |
+|---|---|
+| `/robots.txt` | LULUS: 200 `text/plain`, melarang `/api/`, `/unduh/`, `/pesanan/`, `/checkout/`, `/keranjang/`, `/cek-pesanan`, menunjuk ke sitemap |
+| `/sitemap.xml` | LULUS: 200 `application/xml`, 6 alamat (beranda, katalog, 3 template, kebijakan), semuanya `https://semestar.pages.dev/...` |
+| `/og/semestar.png`, `/og/<slug>.png` | LULUS: 200 `image/png`, 1200 × 630, 76–135 KB, diperiksa dengan mata |
+| Meta Open Graph | LULUS: semua halaman punya `og:image` lengkap (https), ukuran, dan `og:image:alt`; halaman template memakai gambar produknya; `twitter:card` = `summary_large_image` |
+| Regresi `npm run uji:webhook` (penyedia tiruan) | LULUS: 26 lulus, 0 gagal |
+| `npm run cek:rahasia` | LULUS: tidak ada rahasia |
+
+Belum diuji (menunggu Live Access Sumopod, belum diajukan): kunci Live dan
+satu pembelian nyata sampai file terunduh. Langkahnya di
+`docs/sumopod-notes.md` bagian "Pindah ke Live".
