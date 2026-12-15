@@ -17,6 +17,11 @@
 //    orders, lalu alamat halaman bayar dikirim ke browser sebagai linkBayar.
 //    Kode di sini tidak tahu penyedianya Sumopod atau tiruan.
 //
+// 6. (Milestone 14) Pembatas percobaan: maksimal 10 pesanan per 15 menit per
+//    IP (IP disimpan sebagai hash; functions/lib/batas-percobaan.ts), dihitung
+//    sebelum Turnstile, database produk, dan Sumopod. Tanpa ini orang iseng
+//    bisa membuat ribuan pesanan "pending" dan transaksi sandbox/live palsu.
+//
 // Bila transaksi gagal dibuat, pesanan tetap "pending" tanpa payment_id dan
 // pembeli diminta mencoba lagi (pesanan baru). Pesanan itu kedaluwarsa sendiri.
 // Catatan M11: bila Sumopod sempat membuat transaksi tetapi jawabannya tidak
@@ -26,6 +31,7 @@
 import { skemaCheckout } from "../../src/components/cart/skema-checkout";
 import { pilihPenyedia, type EnvPembayaran } from "../lib/payments/pilih";
 import { periksaTurnstile } from "../lib/turnstile";
+import { bolehMencoba, ipPengunjung, sidikJari } from "../lib/batas-percobaan";
 
 interface Env extends EnvPembayaran {
   DB: D1Database;
@@ -43,6 +49,9 @@ const MASA_BAYAR_JAM = 24;
 const MASA_BAYAR_MS = MASA_BAYAR_JAM * 60 * 60 * 1000;
 /** Isian checkout kecil; kiriman yang jauh lebih besar pasti bukan dari form. */
 const UKURAN_MAKS = 10_000;
+/** Pembatas checkout (Milestone 14): pesanan per IP dalam satu jendela waktu. */
+const BATAS_PESANAN = 10;
+const JENDELA_PESANAN_MS = 15 * 60 * 1000;
 
 function balas(status: number, isi: unknown) {
   return Response.json(isi, {
@@ -106,6 +115,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return galat(
       503,
       "Pembayaran sedang tidak bisa dipakai. Coba lagi nanti, ya.",
+    );
+  }
+
+  // 6. Pembatas percobaan (dihitung sebelum Turnstile dan Sumopod).
+  const bolehPesan = await bolehMencoba(
+    env.DB,
+    `pesan:${await sidikJari(ipPengunjung(request))}`,
+    BATAS_PESANAN,
+    JENDELA_PESANAN_MS,
+  );
+  if (!bolehPesan) {
+    return galat(
+      429,
+      "Terlalu banyak pesanan dalam waktu singkat. Tunggu 15 menit, lalu coba lagi. Pesanan yang sudah dibuat bisa dicek di halaman Cek Pesanan.",
     );
   }
 

@@ -1,0 +1,36 @@
+# Header keamanan Cloudflare Pages (Milestone 14).
+# Ibarat aturan yang ditempel di pintu toko: browser pembeli wajib mematuhinya.
+# Berlaku untuk file statis (halaman, gambar, CSS, JS). Balasan API di
+# functions/api/ diberi header yang mirip oleh functions/api/_middleware.ts.
+#
+# - Content-Security-Policy: hanya skrip/gaya dari Semestar sendiri, plus
+#   Cloudflare Turnstile (skrip dan bingkainya). Tidak ada skrip tempelan
+#   (inline): astro.config.mjs membuat semua skrip jadi file di /_astro/.
+#   frame-ancestors 'none' = situs ini tidak boleh ditampilkan di dalam
+#   situs lain (mencegah tipuan klik / clickjacking).
+# - Referrer-Policy: alamat lengkap tidak dikirim ke situs lain.
+# - Permissions-Policy: kamera, mikrofon, lokasi, dan lain-lain dimatikan.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+# Alamat /unduh/<token> berisi token unduhan (= kunci barang yang sudah
+# dibeli) dan /pesanan/<nomor> berisi nomor pesanan: jangan dikirim ke situs
+# lain sama sekali, dan jangan dicatat mesin pencari.
+# "! Referrer-Policy" melepas nilai umum dari /* dulu; tanpa itu Cloudflare
+# menggabungkan keduanya menjadi "strict-origin-when-cross-origin, no-referrer".
+/unduh/*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+/pesanan/*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+/cek-pesanan
+  X-Robots-Tag: noindex

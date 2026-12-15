@@ -1,4 +1,5 @@
 ---
+import { KUNCI_SITUS_TURNSTILE } from "../data/turnstile";
 import Base from "../layouts/Base.astro";
 import Container from "../components/Container.astro";
 import Button from "../components/Button.astro";
@@ -13,9 +14,9 @@ import Icon from "../components/Icon.astro";
 // Email atau nomor yang salah selalu dibalas dengan pesan yang sama, dan
 // percobaan dibatasi 10 kali per 15 menit (lihat functions/api/orders/lookup.ts).
 
-// Kunci situs Turnstile publik; sama dengan checkout (Checkout.astro).
-const kunciTurnstile =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+// Kunci situs Turnstile publik: uji di laptop, asli di situs online
+// (Milestone 14, lihat src/data/turnstile.ts).
+const kunciTurnstile = KUNCI_SITUS_TURNSTILE;
 
 const kolom =
   "mt-2 block min-h-13 w-full rounded-md border-2 border-ink bg-putih px-4 text-base aria-invalid:border-error";

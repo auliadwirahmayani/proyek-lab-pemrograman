@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:online": "astro build --mode online",
     "preview": "astro preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "pages:dev": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy --branch main",
+    "deploy": "npm run build:online && wrangler pages deploy --branch main",
     "db:migrate:local": "wrangler d1 migrations apply semestar-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply semestar-db --remote",
     "db:seed:local": "node db/seed-produk.mjs --local",
@@ -20,6 +21,8 @@
     "file:upload:local": "node penyimpanan/unggah-file.mjs --local",
     "file:upload:remote": "node penyimpanan/unggah-file.mjs --remote",
     "dev:tandai-lunas": "node db/tandai-lunas-dev.mjs",
+    "cek:rahasia": "node keamanan/cek-rahasia.mjs",
+    "uji:webhook": "node keamanan/uji-webhook.mjs",
     "bayar:coba-sandbox": "node pembayaran/coba-sandbox.mjs"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 ---
+import { KUNCI_SITUS_TURNSTILE } from "../../data/turnstile";
 import Container from "../Container.astro";
 import Button from "../Button.astro";
 import Icon from "../Icon.astro";
@@ -22,13 +23,9 @@ import { produk, formatRupiah } from "../../data/produk";
 //   atau batal, Sumopod mengembalikan pembeli ke /pesanan/[nomor].
 //   Isi keranjang tidak dihapus (pembeli bisa batal dan kembali).
 
-// Kunci situs Turnstile bersifat publik (memang terlihat di HTML), jadi boleh
-// di sini. Selama belum ada kunci asli, dipakai kunci uji resmi Cloudflare
-// "1x00000000000000000000AA" yang selalu lolos. Kunci rahasia (secret)
-// untuk memeriksa token di server TIDAK disimpan di repo: lokal di .dev.vars,
-// online sebagai secret Cloudflare TURNSTILE_SECRET_KEY.
-const kunciTurnstile =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+// Kunci situs Turnstile publik: uji di laptop, asli di situs online
+// (Milestone 14, lihat src/data/turnstile.ts).
+const kunciTurnstile = KUNCI_SITUS_TURNSTILE;
 
 const dijual = produk.filter((p) => p.siapDijual);
 
