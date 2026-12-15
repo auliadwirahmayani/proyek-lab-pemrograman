@@ -121,8 +121,49 @@ Catatan:
 
 ## 4. Uji online (https://semestar.pages.dev)
 
-BELUM: diisi setelah deploy Milestone 14.
+Setelah commit 2b06bd2 dan deploy https://51fad1af.semestar.pages.dev
+(pemilik lebih dulu memasang secret `TURNSTILE_SECRET_KEY` asli).
+
+| Skenario | Hasil |
+|---|---|
+| Beranda, `/pesanan/<nomor>`, `/unduh/<token>`, gambar pratinjau 200; halaman lain 308 ke alamat bergaris miring lalu 200 | LULUS |
+| Header halaman: CSP, `X-Frame-Options: DENY`, `nosniff`, HSTS, `Permissions-Policy`, `Cross-Origin-Opener-Policy` | LULUS |
+| `/unduh/<token>`: `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex` | LULUS |
+| `/api/health`: `nosniff`, `Cache-Control: no-store`, `noindex`. Ternyata Cloudflare juga menempelkan CSP dari `_headers` ke balasan Functions, jadi CSP `default-src 'none'` dari `_middleware.ts` tidak dipakai (middleware tidak menimpa header yang sudah ada). Tidak berbahaya | LULUS |
+| Halaman `/checkout` dan `/cek-pesanan` memakai kunci situs ASLI (`0x4AAAAAAGwmFQjeqAoDmnLZ`), tidak ada kunci uji | LULUS |
+| Widget Turnstile asli tampil ("Verifikasi bahwa Anda adalah manusia") tanpa galat CSP di konsol | LULUS |
+| `POST /api/orders` dengan token Turnstile palsu (yang dulu lolos dengan kunci uji) | LULUS: 403 "Pemeriksaan keamanan gagal" |
+| `POST /api/orders/lookup` dengan token Turnstile palsu | LULUS: 403 |
+| Webhook online tanpa token | LULUS: 401 |
+| Webhook online dengan token tiruan `whtok_tiruan_semestar_lokal` | LULUS: 401 (tiruan hanya untuk laptop) |
+| Unduh dengan token tebakan | LULUS: 404 |
+| Checkout sungguhan sampai halaman bayar sandbox | Lihat bagian 5 (dilakukan pemilik, karena centang Turnstile harus dikerjakan manusia) |
 
 ## 5. Uji di HP sungguhan
 
-BELUM: dilakukan pemilik setelah deploy Milestone 14.
+Dilakukan pemilik setelah deploy, di HP Samsung dengan browser Samsung
+Internet, ke https://semestar.pages.dev (Sumopod masih sandbox; halaman bayar
+bertuliskan "Test Mode", pembayaran disimulasikan lewat tombol di halaman itu).
+
+| Langkah | Hasil |
+|---|---|
+| 1. Beranda tampil rapi, hero bergerak | LULUS |
+| 2. Detail template, galeri pratinjau digeser | LULUS |
+| 3. Beli Sekarang → isi nama dan email → centang refund → centang Turnstile ASLI | LULUS |
+| 4. Bayar dengan QRIS → halaman bayar Sumopod sandbox "Semestar, IDR 15.000" terbuka | LULUS (tangkapan layar pemilik) |
+| 5. Simulasi bayar → kembali ke Semestar → "Pembayaran berhasil" | LULUS |
+| 6. Email dari Semestar → link unduhan → file .xlsx terunduh | LULUS |
+| 7. Cek Pesanan dengan email + nomor | LULUS |
+
+Laporan pemilik: "semua lancar, Samsung Internet". Dicocokkan dengan database
+online: pesanan SMT-10F8GVCSA46SXXHHX23F (TaskFlow, Rp 15.000) dibuat
+09.28.25 UTC, berstatus `paid` 09.30.13 lewat webhook asli Sumopod (hasil
+`lunas-token-1`), email terkirim 09.30.14 tanpa galat, 1 unduhan tercatat.
+
+## Kesimpulan
+
+Kriteria Milestone 14 terpenuhi: tidak ada rahasia di repo (bagian 1), dan
+semua skenario uji tercatat dengan hasilnya (bagian 2–5). Satu uji sempat
+GAGAL (Referrer-Policy tergabung) dan sudah diperbaiki. Sisa yang belum bisa
+diuji: surat gagal/kedaluwarsa ASLI dari Sumopod (catatan 1 di bagian 3) dan
+alur dengan kunci Live (Milestone 15).
