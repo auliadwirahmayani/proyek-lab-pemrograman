@@ -3,30 +3,84 @@
     "slug": "taskflow",
     "nama": "TaskFlow",
     "ringkas": "Catat tugas setiap mata kuliah, tenggat, dan statusnya.",
-    "deskripsi": "Template spreadsheet untuk mencatat tugas setiap mata kuliah, tenggatnya, dan statusnya, di satu tempat.",
+    "deskripsi": "Catat semua tugas kuliah di satu tempat. Sisa hari menuju tenggat dihitung otomatis, tugas yang terlambat atau tinggal 3 hari diberi warna, dan lembar Ringkasan menunjukkan berapa persen tugas tiap mata kuliah yang sudah selesai.",
     "harga": 15000,
     "ikon": "daftar-centang",
     "siapDijual": true,
-    "pratinjau": 4
+    "sampul": 3,
+    "lembar": [
+      {
+        "nama": "Cara Pakai",
+        "isi": "Langkah singkat memakai template dan arti warna sel."
+      },
+      {
+        "nama": "Mata Kuliah",
+        "isi": "Daftar mata kuliah semester ini: dosen, hari, dan ruang atau link kelas."
+      },
+      {
+        "nama": "Tugas",
+        "isi": "Satu baris satu tugas, dengan pilihan status dan prioritas. Sisa hari dan keterangan (Terlambat, Hari ini, Segera, Aman) terisi otomatis."
+      },
+      {
+        "nama": "Ringkasan",
+        "isi": "Jumlah tugas selesai, sedang dikerjakan, belum mulai, dan terlambat, plus progres tiap mata kuliah."
+      }
+    ]
   },
   {
     "slug": "gradeflow",
     "nama": "GradeFlow",
     "ringkas": "Hitung IPK dan pantau nilai setiap semester.",
-    "deskripsi": "Template spreadsheet untuk mencatat nilai setiap mata kuliah dan menghitung IPK dari semester ke semester.",
+    "deskripsi": "Catat nilai huruf dan SKS setiap mata kuliah, lalu IPS tiap semester dan IPK terhitung otomatis. Skala nilai bisa disesuaikan dengan kampusmu, dan ada hitungan IPS minimal untuk mengejar target IPK.",
     "harga": 15000,
     "ikon": "toga",
     "siapDijual": true,
-    "pratinjau": 4
+    "sampul": 4,
+    "lembar": [
+      {
+        "nama": "Cara Pakai",
+        "isi": "Langkah singkat memakai template dan arti warna sel."
+      },
+      {
+        "nama": "Skala Nilai",
+        "isi": "Bobot setiap nilai huruf (A = 4, A- = 3,7, dan seterusnya). Bisa diubah sesuai aturan kampus."
+      },
+      {
+        "nama": "Nilai",
+        "isi": "Satu baris satu mata kuliah: semester, kode, SKS, dan nilai huruf. Bobot dan mutu terisi otomatis."
+      },
+      {
+        "nama": "Rekap",
+        "isi": "IPS setiap semester, IPK, total SKS, dan IPS minimal semester depan untuk mencapai target IPK."
+      }
+    ]
   },
   {
     "slug": "moneyflow",
     "nama": "MoneyFlow",
     "ringkas": "Catat uang saku dan pengeluaran bulanan.",
-    "deskripsi": "Template spreadsheet untuk mencatat uang saku yang masuk dan pengeluaran setiap bulan.",
+    "deskripsi": "Catat uang masuk dan keluar setiap hari. Ringkasan bulanan menunjukkan sisa uang dan pemakaian anggaran tiap kategori, lengkap dengan tanda kalau anggaran hampir habis atau terlewat.",
     "harga": 15000,
     "ikon": "dompet",
     "siapDijual": true,
-    "pratinjau": 4
+    "sampul": 4,
+    "lembar": [
+      {
+        "nama": "Cara Pakai",
+        "isi": "Langkah singkat memakai template dan arti warna sel."
+      },
+      {
+        "nama": "Kategori",
+        "isi": "Kategori pemasukan dan pengeluaran, serta anggaran per bulan. Bisa diubah dan ditambah."
+      },
+      {
+        "nama": "Transaksi",
+        "isi": "Satu baris satu transaksi: tanggal, jenis (Masuk atau Keluar), kategori, jumlah, dan catatan."
+      },
+      {
+        "nama": "Ringkasan",
+        "isi": "Pemasukan, pengeluaran, sisa uang, dan status anggaran per kategori untuk bulan yang dipilih, plus rekap 12 bulan."
+      }
+    ]
   }
 ]

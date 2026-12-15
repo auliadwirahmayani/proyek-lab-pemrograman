@@ -12,6 +12,7 @@
 // supaya tombol ini tidak bisa dipakai untuk membanjiri inbox pembeli.
 
 import { POLA_NOMOR } from "../../../src/components/pesanan/skema-cek";
+import { EMAIL_TOKO } from "../../../src/data/toko";
 import { samarkanEmail, type EnvEmail } from "../../lib/email";
 import {
   bolehMencoba,
@@ -91,8 +92,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (aktif.length === 0) {
     return balas(410, {
       ok: false,
-      pesan:
-        "Link unduhan pesanan ini sudah habis masa berlaku atau jatah unduhannya. Hubungi kami dengan menyebut nomor pesanan.",
+      pesan: `Link unduhan pesanan ini sudah habis masa berlaku atau jatah unduhannya. Hubungi kami di ${EMAIL_TOKO} dengan menyebut nomor pesanan.`,
     });
   }
 

@@ -15,8 +15,10 @@ import {
 
 // Detail produk (desain: docs/design/desktop/03-detail-produk.png dan hp/03).
 // Satu file untuk semua template: /template/taskflow, /gradeflow, /moneyflow.
-// - Galeri: gambar besar + tombol "Lembar 1–4" untuk mengganti gambar besar.
-//   Gambarnya masih gambar contoh; tangkapan layar asli di Milestone 13.
+// - Galeri: gambar besar + satu tombol per lembar (nama lembar) untuk
+//   mengganti gambar besar. Gambarnya foto lembar asli dari Excel
+//   (public/pratinjau/, Milestone 13). Yang tampil pertama = lembar sampul.
+// - "Isi template": daftar lembar dan kegunaannya (products.json).
 // - siapDijual true → tombol "Beli Sekarang" (masuk keranjang, lalu /checkout)
 //   dan "Masukkan Keranjang" (masuk keranjang, lalu /keranjang). Milestone 7.
 // - siapDijual false → badge dan kotak "Segera hadir", TANPA tombol beli.
@@ -29,7 +31,7 @@ export const getStaticPaths = (() =>
 
 const { p } = Astro.props as { p: Produk };
 const gambar = gambarPratinjau(p);
-const utama = gambar[0];
+const utama = gambar[p.sampul - 1];
 
 const keterangan: { ikon: NamaIkon; teks: string }[] = [
   { ikon: "berkas", teks: "Excel (.xlsx), bisa dibuka di Google Sheets" },
@@ -77,7 +79,7 @@ const keterangan: { ikon: NamaIkon; teks: string }[] = [
                   type="button"
                   data-src={g.src}
                   data-alt={g.alt}
-                  aria-pressed={i === 0 ? "true" : "false"}
+                  aria-pressed={i === p.sampul - 1 ? "true" : "false"}
                   class="min-h-11 w-full rounded-md border-2 border-ink bg-kobalt-50 px-1 py-3 text-xs shadow-sm transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-[3px] active:shadow-none aria-pressed:border-3 aria-pressed:border-kobalt-600 aria-pressed:font-bold motion-reduce:transition-none sm:text-sm md:py-6"
                 >
                   {g.label}
@@ -152,10 +154,26 @@ const keterangan: { ikon: NamaIkon; teks: string }[] = [
   <section class="bg-kobalt-50 py-12 md:py-16">
     <Container>
       <h2 class="text-3xl">Isi template</h2>
-      <p class="mt-6 rounded-lg border-2 border-dashed border-ink px-5 py-10 text-center text-ink-muted md:py-14">
-        Daftar lembar {p.nama} dan kegunaannya menyusul bersama tangkapan layar
-        asli.
+      <p class="mt-3 max-w-2xl text-ink-muted">
+        Satu file Excel berisi {p.lembar.length} lembar. Kolom berumus terisi
+        sendiri, jadi kamu cukup mengisi data.
       </p>
+      <ol class="mt-6 grid gap-4 md:grid-cols-2">
+        {p.lembar.map((l, i) => (
+          <li class="flex gap-4 rounded-lg border-2 border-ink bg-putih p-5">
+            <span
+              aria-hidden="true"
+              class="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-kuning-400 font-heading text-lg font-extrabold"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-xl">{l.nama}</h3>
+              <p class="mt-1 text-ink-muted">{l.isi}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Container>
   </section>
 </Base>

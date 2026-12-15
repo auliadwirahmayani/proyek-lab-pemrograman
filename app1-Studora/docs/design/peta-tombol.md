@@ -44,7 +44,7 @@ Cara membaca tabel:
 | Syarat Pembelian | `/kebijakan#syarat` |
 | Kebijakan Refund | `/kebijakan#refund` |
 | Cek Pesanan | `/cek-pesanan` |
-| Hubungi Kami | Aksi: membuka aplikasi email (`mailto:`) ke email toko. **Alamat email toko belum ada**, diisi di Milestone 13. |
+| Hubungi Kami | Aksi: membuka aplikasi email (`mailto:`) ke email toko (`src/data/toko.ts`, Milestone 13). |
 
 ## 1. Beranda `/`
 
@@ -75,7 +75,7 @@ Satu rancangan dipakai untuk ketiga template. Contoh di desain: TaskFlow.
 
 | Tombol / tautan | Tujuan / aksi |
 |---|---|
-| Gambar kecil pratinjau | Aksi: mengganti gambar besar |
+| Gambar kecil pratinjau | Aksi: mengganti gambar besar. *(Milestone 13)* Berupa tombol bernama lembar (misalnya "Cara Pakai", "Tugas"), gambar besar = foto lembar asli dari Excel, dan yang tampil pertama adalah lembar sampul. Di bawahnya bagian "Isi template" berisi daftar lembar dan gunanya. |
 | *(Milestone 6)* Produk dengan `siapDijual: false` di `products.json` | Tidak ada tombol beli. Tampil badge dan kotak "Segera hadir" dengan tombol Lihat Template Lain (`/template`). Sejak Milestone 7 ketiga template `siapDijual: true`, jadi tombol di bawah ini yang tampil. |
 | Beli Sekarang (tombol utama) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/checkout` |
 | Masukkan Keranjang (tombol kedua) | Aksi: memasukkan template ini ke keranjang, lalu membuka `/keranjang` |
@@ -147,7 +147,7 @@ Batas waktu bayar ditulis jelas: 24 jam setelah pesanan dibuat (sesuai `sumopod-
 | Tombol / tautan | Tujuan / aksi |
 |---|---|
 | Coba Bayar Lagi (tombol utama) | `/checkout` (nama dan email terisi lagi dari pesanan ini) |
-| Hubungi Kami | Aksi: `mailto:` email toko, subjek berisi nomor pesanan |
+| Hubungi Kami | Aksi: `mailto:` email toko, subjek berisi nomor pesanan. *(Milestone 13)* Juga muncul di tampilan lunas bila link tidak bisa dikirim ulang lagi. |
 
 ### 6d. Kedaluwarsa (expired)
 
@@ -188,11 +188,11 @@ Pesan galat: "Pesanan tidak ditemukan. Periksa lagi email dan nomor pesanan di e
 | Privasi / Syarat Pembelian / Refund (daftar isi samping, desktop; pilihan di atas, HP) | `#privasi`, `#syarat`, `#refund` |
 | Hubungi Kami | Aksi: `mailto:` email toko |
 
-Isi refund masih **usulan** (`fitur.md`) dan diberi tanda "Draf" di desain sampai pemilik menyetujuinya.
+*(Milestone 13)* Isi ketiga bagian sudah ditulis dan aturan refund sudah disetujui pemilik (lapor paling lambat 7 hari), jadi tanda "Draf" dihapus. Daftar isi tetap di atas untuk semua lebar layar. Tombol "Hubungi Kami" ada di kotak "Ada pertanyaan?" di bawah halaman.
 
 ## Hal yang belum pasti
 
 - ~~**Halaman bayar QRIS:**~~ Sudah dipastikan di Milestone 10: jawaban Sumopod memuat `payment_link_url`, jadi dipakai halaman bayar milik Sumopod dan QR tidak perlu digambar sendiri.
-- **Email toko** untuk "Hubungi Kami" belum ada.
-- **Isi template** (nama lembar, tangkapan layar TaskFlow, GradeFlow, MoneyFlow) menunggu file produk asli (Milestone 13). Di desain ditandai sebagai tempat gambar.
-- **Harga GradeFlow dan MoneyFlow** belum ditetapkan pemilik. Desain sementara memakai Rp 15.000, sama dengan TaskFlow.
+- ~~**Email toko**~~ Sudah ada (Milestone 13): Gmail yang sama dengan pengirim email pesanan.
+- ~~**Isi template**~~ Sudah ada (Milestone 13): foto lembar asli dan daftar lembar di `products.json`.
+- ~~**Harga GradeFlow dan MoneyFlow**~~ Ditetapkan pemilik (Milestone 13): Rp 15.000, sama dengan TaskFlow.

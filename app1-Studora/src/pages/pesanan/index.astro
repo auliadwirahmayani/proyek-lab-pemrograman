@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Container from "../../components/Container.astro";
 import Button from "../../components/Button.astro";
 import Badge from "../../components/Badge.astro";
+import { EMAIL_TOKO } from "../../data/toko";
 
 // Halaman /pesanan/[nomor] (Milestone 12; desain 6a–6d di
 // docs/design/peta-tombol.md bagian 6).
@@ -22,6 +23,9 @@ import Badge from "../../components/Badge.astro";
 // Keputusan pemilik M12: link unduhan HANYA dikirim lewat email. Tampilan
 // lunas menulis ke email mana file dikirim (disamarkan) dan menyediakan
 // tombol "Kirim Ulang Email" (POST /api/orders/resend-email).
+//
+// "Hubungi Kami" (mailto: email toko, subjek berisi nomor pesanan) muncul di
+// tampilan gagal (6c) dan di tampilan lunas bila link tidak bisa dikirim ulang.
 //
 // public/_redirects mengarahkan semua /pesanan/<nomor> ke halaman ini tanpa
 // mengubah alamat. ?tiruan=1 = datang dari penyedia tiruan di laptop.
@@ -147,6 +151,17 @@ import Badge from "../../components/Badge.astro";
             Cek Pesanan
           </Button>
         </span>
+        <span data-aksi="hubungi" hidden class="contents">
+          <Button
+            href={`mailto:${EMAIL_TOKO}`}
+            variant="kedua"
+            icon="surat"
+            data-link-hubungi
+            data-email={EMAIL_TOKO}
+          >
+            Hubungi Kami
+          </Button>
+        </span>
         <span data-aksi="ulang" hidden class="contents">
           <Button type="button" data-tombol-ulang>
             Coba Lagi
@@ -210,7 +225,15 @@ import Badge from "../../components/Badge.astro";
       akar.querySelector<HTMLElement>(`[data-aksi="${nama}"]`)!.hidden =
         !tampil;
     };
-    const semuaAksi = ["bayar", "perbarui", "checkout", "cek", "ulang"];
+    const semuaAksi = [
+      "bayar",
+      "perbarui",
+      "checkout",
+      "cek",
+      "ulang",
+      "hubungi",
+    ];
+    const linkHubungi = $<HTMLAnchorElement>("link-hubungi");
 
     const waktu = (iso: string) =>
       new Intl.DateTimeFormat("id-ID", {
@@ -255,6 +278,7 @@ import Badge from "../../components/Badge.astro";
       $("badge-wadah").hidden = false;
       nomorEl.textContent = info.nomor;
       kotakNomor.hidden = false;
+      linkHubungi.href = `mailto:${linkHubungi.dataset.email}?subject=${encodeURIComponent(`Pesanan ${info.nomor}`)}`;
 
       daftarItem.replaceChildren(
         ...info.item.map((i) => {
@@ -315,7 +339,8 @@ import Badge from "../../components/Badge.astro";
         tombolKirimUlang.classList.toggle("hidden", !bisaKirim);
         if (!bisaKirim) {
           emailIsi.textContent +=
-            " Masa berlaku atau jatah unduhan pesanan ini sudah habis, jadi link tidak bisa dikirim ulang.";
+            " Masa berlaku atau jatah unduhan pesanan ini sudah habis, jadi link tidak bisa dikirim ulang. Butuh file lagi? Hubungi kami dengan menyebut nomor pesanan.";
+          aksi("hubungi", true);
         }
       } else if (info.status === "failed") {
         setJudul("Pembayaran gagal");
@@ -324,6 +349,7 @@ import Badge from "../../components/Badge.astro";
         waktuEl.textContent = "";
         labelCheckout.textContent = "Coba Bayar Lagi";
         aksi("checkout", true);
+        aksi("hubungi", true);
       } else {
         setJudul("Waktu bayar habis");
         keterangan.textContent =

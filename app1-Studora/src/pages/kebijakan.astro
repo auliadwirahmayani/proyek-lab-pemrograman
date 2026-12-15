@@ -1,18 +1,27 @@
 ---
 import Base from "../layouts/Base.astro";
 import Container from "../components/Container.astro";
-import Badge from "../components/Badge.astro";
+import Button from "../components/Button.astro";
+import { EMAIL_TOKO, BATAS_LAPOR_HARI, mailtoToko } from "../data/toko";
 
-// Kerangka halaman kebijakan. Bagian #privasi, #syarat, dan #refund sudah ada
-// supaya tautan footer langsung menuju bagiannya. Isi lengkap ditulis di
-// milestone berikutnya; isi refund masih usulan (docs/fitur.md) dan belum
-// disetujui pemilik.
+// Halaman kebijakan (Milestone 13; desain docs/design/peta-tombol.md bagian 9).
+// Tiga bagian dengan id tetap (#privasi, #syarat, #refund) karena ditautkan
+// dari footer, checkout, dan halaman produk.
+// Isi harus cocok dengan cara kerja sistem yang sebenarnya. Kalau aturan di
+// kode berubah (misalnya masa berlaku link atau batas unduhan di
+// functions/lib/token-unduhan.ts), ubah juga teks di sini.
+// Aturan refund disetujui pemilik di Milestone 13 (lapor paling lambat
+// 7 hari setelah bayar).
 
 const bagian = [
   { id: "privasi", judul: "Kebijakan Privasi" },
   { id: "syarat", judul: "Syarat Pembelian" },
   { id: "refund", judul: "Kebijakan Refund" },
 ];
+
+const diperbarui = "15 Desember 2026";
+const tautanEmail =
+  "font-bold text-kobalt-600 underline underline-offset-4 break-all";
 ---
 
 <Base
@@ -22,7 +31,8 @@ const bagian = [
   <Container class="py-12 md:py-16">
     <h1 class="text-3xl md:text-5xl">Kebijakan Semestar</h1>
     <p class="mt-4 max-w-2xl text-lg text-ink-muted">
-      Aturan privasi, pembelian, dan refund untuk pembeli Semestar.
+      Data apa yang kami simpan, aturan pembelian, dan kapan uang bisa
+      dikembalikan. Terakhir diperbarui {diperbarui}.
     </p>
 
     <nav aria-label="Daftar isi" class="mt-8">
@@ -40,19 +50,221 @@ const bagian = [
       </ul>
     </nav>
 
-    <div class="mt-6 max-w-2xl divide-y-2 divide-ink border-t-2 border-ink">
-      {bagian.map((b) => (
-        <section id={b.id} class="scroll-mt-4 py-8">
-          <div class="flex flex-wrap items-center gap-3">
-            <h2 class="text-2xl">{b.judul}</h2>
-            <Badge variant="menunggu">Draf</Badge>
-          </div>
-          <p class="mt-3 text-ink-muted">
-            Isi bagian ini sedang disusun dan akan dipasang sebelum toko mulai
-            berjualan.
-          </p>
-        </section>
-      ))}
+    <div class="kebijakan mt-6 max-w-2xl divide-y-2 divide-ink border-t-2 border-ink">
+      <section id="privasi" class="scroll-mt-4 py-8">
+        <h2 class="text-2xl">Kebijakan Privasi</h2>
+
+        <h3>Data yang kami simpan</h3>
+        <ul>
+          <li>
+            <b>Nama dan email</b> yang kamu isi saat checkout, untuk mengirim
+            file dan untuk fitur Cek Pesanan.
+          </li>
+          <li>
+            <b>Isi pesanan</b>: nomor pesanan, template yang dibeli, total
+            harga, status pembayaran, dan waktunya.
+          </li>
+          <li>
+            <b>Catatan unduhan</b>: berapa kali link unduhan dipakai dan kapan
+            berakhir. Link unduhan disimpan dalam bentuk acak (hash), jadi kami
+            pun tidak bisa membaca link aslinya.
+          </li>
+          <li>
+            <b>Alamat IP dalam bentuk acak (hash)</b>, hanya untuk membatasi
+            percobaan Cek Pesanan dan Kirim Ulang Email. Catatan ini dihapus
+            otomatis setelah 24 jam.
+          </li>
+        </ul>
+        <p>
+          Kami <b>tidak</b> meminta akun atau kata sandi, dan tidak menyimpan
+          data rekening, kartu, atau saldo dompet digitalmu. Pembayaran QRIS
+          terjadi di aplikasi bank atau dompet digitalmu sendiri.
+        </p>
+        <p>
+          Isi keranjang disimpan di browser kamu sendiri (localStorage), bukan
+          di server kami. Kami tidak memasang iklan atau pelacak analitik.
+        </p>
+
+        <h3>Layanan lain yang ikut memproses data</h3>
+        <ul>
+          <li>
+            <b>Sumopod</b>: memproses pembayaran QRIS. Kami mengirim nomor
+            pesanan dan total harga ke Sumopod.
+          </li>
+          <li>
+            <b>Brevo</b>: mengirim email berisi link unduhan. Brevo menerima
+            nama dan emailmu.
+          </li>
+          <li>
+            <b>Cloudflare</b>: tempat website, database, dan file template
+            disimpan, serta pemeriksaan anti-bot (Turnstile) di form.
+          </li>
+        </ul>
+        <p>Kami tidak menjual atau membagikan datamu untuk keperluan lain.</p>
+
+        <h3>Menghapus data</h3>
+        <p>
+          Kirim email ke{" "}
+          <a href={mailtoToko("Hapus data")} class={tautanEmail}>
+            {EMAIL_TOKO}
+          </a>{" "}
+          dari alamat email yang kamu pakai saat memesan, sebut nomor pesananmu.
+          Kami menghapus nama dan emailmu dari pesanan itu. Nomor pesanan,
+          total, dan waktu bayar tetap kami simpan sebagai catatan transaksi.
+        </p>
+      </section>
+
+      <section id="syarat" class="scroll-mt-4 py-8">
+        <h2 class="text-2xl">Syarat Pembelian</h2>
+
+        <h3>Produk</h3>
+        <ul>
+          <li>
+            Yang dijual adalah file template spreadsheet (.xlsx), bukan barang
+            fisik. File bisa dibuka di Microsoft Excel 2010 atau lebih baru dan
+            di Google Sheets.
+          </li>
+          <li>
+            Gambar di halaman produk adalah foto lembar asli dari file yang kamu
+            terima. Isi contoh di dalamnya boleh kamu hapus atau timpa.
+          </li>
+          <li>
+            Hitungan IPK di GradeFlow adalah hitungan bantu. Untuk keperluan
+            resmi, pakai transkrip dari kampus.
+          </li>
+        </ul>
+
+        <h3>Pembayaran</h3>
+        <ul>
+          <li>
+            Harga tertulis dalam rupiah dan sudah final, tanpa biaya tambahan.
+          </li>
+          <li>
+            Pembayaran hanya lewat QRIS (diproses Sumopod). Pesanan harus
+            dibayar dalam 24 jam; setelah itu pesanan kedaluwarsa dan perlu
+            dibuat ulang.
+          </li>
+          <li>
+            Pesanan dianggap lunas setelah Sumopod mengonfirmasi pembayaran ke
+            sistem kami, bukan saat kamu kembali ke halaman toko.
+          </li>
+        </ul>
+
+        <h3>Pengiriman file</h3>
+        <ul>
+          <li>
+            Setelah lunas, link unduhan dikirim ke email yang kamu isi saat
+            checkout. Pastikan email itu benar dan aktif.
+          </li>
+          <li>
+            Setiap link berlaku 7 hari dan bisa dipakai 5 kali unduhan. Link
+            yang hilang bisa dikirim ulang dari halaman status pesanan, selama
+            masa berlaku dan jatahnya masih ada.
+          </li>
+          <li>
+            Simpan file yang sudah diunduh di perangkat atau Google Drive-mu
+            sendiri.
+          </li>
+        </ul>
+
+        <h3>Izin pemakaian</h3>
+        <ul>
+          <li>
+            Satu pembelian untuk dipakai sendiri, tanpa batas waktu. Kamu boleh
+            mengubah isi dan tampilan file sesukamu.
+          </li>
+          <li>
+            File tidak boleh dibagikan, diunggah ulang, atau dijual kembali,
+            baik utuh maupun diubah sedikit.
+          </li>
+        </ul>
+      </section>
+
+      <section id="refund" class="scroll-mt-4 py-8">
+        <h2 class="text-2xl">Kebijakan Refund</h2>
+        <p>
+          Karena produknya file digital, pembelian <b>tidak bisa dibatalkan</b>{" "}
+          atau dikembalikan setelah file diunduh, kecuali file rusak atau tidak
+          bisa dibuka.
+        </p>
+
+        <h3>Kalau file rusak atau tidak bisa dibuka</h3>
+        <ol>
+          <li>
+            Kirim email ke{" "}
+            <a href={mailtoToko("Laporan file rusak")} class={tautanEmail}>
+              {EMAIL_TOKO}
+            </a>{" "}
+            paling lambat <b>{BATAS_LAPOR_HARI} hari</b> setelah pembayaran.
+          </li>
+          <li>
+            Sebut nomor pesanan, aplikasi yang dipakai (Excel atau Google
+            Sheets), dan masalahnya. Tangkapan layar sangat membantu.
+          </li>
+          <li>
+            Kami memperbaiki file atau mengirim file pengganti. Kalau masalahnya
+            tetap tidak bisa diselesaikan, uangmu kami kembalikan penuh.
+          </li>
+        </ol>
+
+        <h3>Yang tidak bisa di-refund</h3>
+        <ul>
+          <li>
+            Berubah pikiran atau salah pilih template setelah file diunduh.
+          </li>
+          <li>Tidak punya aplikasi untuk membuka file spreadsheet.</li>
+          <li>
+            Laporan yang masuk lebih dari {BATAS_LAPOR_HARI} hari setelah
+            pembayaran.
+          </li>
+        </ul>
+
+        <h3>Pembayaran gagal atau saldo terpotong</h3>
+        <p>
+          Pesanan berstatus gagal atau kedaluwarsa tidak memotong uangmu. Kalau
+          saldomu terpotong tetapi status pesanan tidak menjadi lunas, kirim
+          email dengan nomor pesanan dan bukti bayar. Kami cek bersama Sumopod
+          dan mengirim file atau mengembalikan uangmu.
+        </p>
+      </section>
+    </div>
+
+    <div class="mt-4 max-w-2xl rounded-lg border-2 border-ink bg-kobalt-50 p-5 md:p-6">
+      <h2 class="text-xl">Ada pertanyaan?</h2>
+      <p class="mt-2 text-ink-muted">
+        Kirim email ke{" "}
+        <span class="font-bold break-all text-ink">{EMAIL_TOKO}</span>. Sebut
+        nomor pesanan kalau pertanyaannya tentang pesanan.
+      </p>
+      <div class="mt-4">
+        <Button href={mailtoToko()} variant="kedua" icon="surat">
+          Hubungi Kami
+        </Button>
+      </div>
     </div>
   </Container>
 </Base>
+
+<style>
+  .kebijakan :global(h3) {
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+  }
+  .kebijakan :global(p),
+  .kebijakan :global(ul),
+  .kebijakan :global(ol) {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+  .kebijakan :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .kebijakan :global(ol) {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .kebijakan :global(li + li) {
+    margin-top: 0.375rem;
+  }
+</style>

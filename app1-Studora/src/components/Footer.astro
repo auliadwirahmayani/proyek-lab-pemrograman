@@ -1,13 +1,14 @@
 ---
 // Footer situs (peta-tombol.md bagian 0). Latar hitam, logo versi putih.
-// "Hubungi Kami" belum dipasang karena alamat email toko belum ada
-// (direncanakan Milestone 13), supaya tidak ada tautan yang tidak berfungsi.
+// "Hubungi Kami" membuka aplikasi email ke email toko (Milestone 13).
+import { mailtoToko } from "../data/toko";
 
 const tautan = [
   { label: "Kebijakan Privasi", href: "/kebijakan#privasi" },
   { label: "Syarat Pembelian", href: "/kebijakan#syarat" },
   { label: "Kebijakan Refund", href: "/kebijakan#refund" },
   { label: "Cek Pesanan", href: "/cek-pesanan" },
+  { label: "Hubungi Kami", href: mailtoToko() },
 ];
 ---
 

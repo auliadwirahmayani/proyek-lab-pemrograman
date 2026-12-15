@@ -6,7 +6,7 @@ import { formatRupiah, gambarPratinjau, type Produk } from "../data/produk";
 // Seluruh kartu bisa diklik: tautan ada di nama produk, lalu diperluas
 // menutupi kartu dengan ::after. Jadi hanya satu tautan per kartu
 // (satu kali Tab), dan "Lihat Detail" hanya tampilan tombol.
-// Gambar = pratinjau lembar pertama (hiasan, alt kosong, karena nama produk
+// Gambar = pratinjau lembar sampul (hiasan, alt kosong, karena nama produk
 // sudah jadi teks tautan). Produk belum siap dijual diberi badge "Segera hadir".
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
 const { produk, headingLevel = "h3" } = Astro.props;
 const Heading = headingLevel;
 const href = `/template/${produk.slug}`;
-const sampul = gambarPratinjau(produk)[0];
+const sampul = gambarPratinjau(produk)[produk.sampul - 1];
 ---
 
 <article class="group relative flex h-full flex-col rounded-lg border-2 border-ink bg-putih p-4 shadow-md transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-kobalt-600 motion-reduce:transition-none md:p-5">

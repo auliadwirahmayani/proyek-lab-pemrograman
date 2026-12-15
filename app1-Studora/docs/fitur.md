@@ -17,9 +17,9 @@ Catatan: penarikan dana dikenai Rp 2.500 per permintaan (minimum contoh Rp 12.50
 
 Alasan Rp 15.000: produk pertama belum punya ulasan, jadi harga rendah memudahkan pembelian awal. Menaikkan harga nanti lebih mudah daripada menurunkannya. Biaya tetap Rp 300 menjadi sekitar 2% dari harga. Perbandingan dengan template serupa di marketplace belum diverifikasi.
 
-## Kebijakan refund (usulan)
+## Kebijakan refund (disetujui pemilik, Milestone 13)
 
-Produk digital tidak dapat dikembalikan setelah diunduh, kecuali file rusak atau tidak dapat dibuka. Dalam kasus itu penjual memperbaiki file atau mengembalikan dana. Dicantumkan di halaman Kebijakan Refund dan di halaman checkout. Perlu disetujui pemilik proyek.
+Produk digital tidak dapat dikembalikan setelah diunduh, kecuali file rusak atau tidak dapat dibuka. Dalam kasus itu penjual memperbaiki file atau mengembalikan dana. Pembeli melapor ke email toko paling lambat 7 hari setelah pembayaran, dengan menyebut nomor pesanan. Isi lengkapnya ada di `/kebijakan#refund`, dan checkout mewajibkan centang setuju.
 
 ## Fitur MVP (wajib)
 

@@ -19,6 +19,8 @@
 //
 // Semua rahasia (BREVO_API_KEY) ada di .dev.vars dan secret Cloudflare.
 
+import { BATAS_LAPOR_HARI } from "../../src/data/toko";
+
 export interface EnvEmail {
   EMAIL_PROVIDER?: string;
   BREVO_API_KEY?: string;
@@ -156,6 +158,8 @@ export function suratUnduhan(d: IsiSuratUnduhan): Omit<Surat, "ke"> {
     `Nomor pesanan: ${d.nomor}`,
     `Status pesanan: ${d.halamanPesanan}`,
     "",
+    `File rusak atau tidak bisa dibuka? Balas email ini paling lambat ${BATAS_LAPOR_HARI} hari setelah pembayaran, sebut nomor pesananmu.`,
+    "",
     "Kalau kamu tidak merasa memesan di Semestar, abaikan email ini.",
     "",
     "Salam,",
@@ -184,6 +188,7 @@ export function suratUnduhan(d: IsiSuratUnduhan): Omit<Surat, "ke"> {
   <p style="margin:16px 0 0;font-size:14px;line-height:1.5;color:#3f3f46">Setiap link berlaku sampai <b>${aman(sampai)}</b> dan bisa dipakai maksimal ${d.batasUnduhan} kali unduhan. Jangan bagikan link ini ke orang lain.</p>
   <p style="margin:16px 0 0;font-size:14px;line-height:1.5;color:#3f3f46">Nomor pesanan: <b>${aman(d.nomor)}</b><br>
   <a href="${aman(d.halamanPesanan)}" style="color:#1e3fc7">Lihat status pesanan</a></p>
+  <p style="margin:16px 0 0;font-size:14px;line-height:1.5;color:#3f3f46">File rusak atau tidak bisa dibuka? Balas email ini paling lambat ${BATAS_LAPOR_HARI} hari setelah pembayaran, sebut nomor pesananmu.</p>
   <p style="margin:20px 0 0;font-size:13px;color:#52525b">Kalau kamu tidak merasa memesan di Semestar, abaikan email ini.</p>
 </td></tr>
 </table>

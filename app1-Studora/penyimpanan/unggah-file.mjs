@@ -5,8 +5,9 @@
 //
 // File diambil dari .wrangler/file-produk/<slug>.xlsx (folder yang tidak
 // masuk git) dan disimpan dengan kunci templates/<slug>.xlsx.
-// Untuk Milestone 9 isinya file CONTOH dari penyimpanan/buat-file-contoh.mjs;
-// di Milestone 13 ganti dengan template asli di folder yang sama.
+// Sejak Milestone 13 isinya template ASLI, yang disalin ke folder itu dari
+// luar repo (lihat penyimpanan/README.md). File CONTOH dari
+// buat-file-contoh.mjs hanya untuk anggota yang tidak punya file asli.
 // Batas KV: maksimal 25 MiB per file.
 
 import { existsSync, readFileSync, statSync } from "node:fs";

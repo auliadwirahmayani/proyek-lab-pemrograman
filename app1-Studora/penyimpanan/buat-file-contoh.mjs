@@ -1,14 +1,19 @@
 // Membuat file .xlsx CONTOH (bukan template asli) untuk menguji unduhan di
-// Milestone 9. Template asli dibuat di Milestone 13.
+// Milestone 9. Template asli dibuat di Milestone 13 dan TIDAK ada di repo
+// (lihat penyimpanan/README.md).
 //
-//   npm run file:contoh
+//   npm run file:contoh             → hanya membuat file yang belum ada
+//   npm run file:contoh -- --timpa  → menimpa file yang sudah ada
+//
+// Tanpa --timpa, file yang sudah ada (misalnya template asli) dilewati,
+// supaya template asli tidak tertimpa file contoh tanpa sengaja.
 //
 // Hasilnya ditulis ke .wrangler/file-produk/<slug>.xlsx. Folder .wrangler/
 // sudah di-.gitignore, jadi file produk tidak pernah ikut ter-push.
 // Tanpa paket tambahan: file .xlsx sebenarnya arsip ZIP berisi beberapa
 // file XML, dan arsip itu dirakit di sini dengan modul bawaan Node.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { crc32 } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,8 +117,13 @@ function zip(berkas) {
   return Buffer.concat([...lokal, pusatB, akhir]);
 }
 
+const timpa = process.argv.includes("--timpa");
 for (const p of produk) {
   const file = join(folder, `${p.slug}.xlsx`);
+  if (existsSync(file) && !timpa) {
+    console.log(`Dilewati (sudah ada): ${file}`);
+    continue;
+  }
   writeFileSync(file, zip(isiXlsx(p.nama)));
   console.log(`Dibuat: ${file}`);
 }
