@@ -1,0 +1,461 @@
+{
+  "_catatan": "Data kurasi dari artikel media (lihat source_url). Hanya nama, alamat, jam buka, dan harga yang tertulis di artikel yang dimasukkan. Koordinat, place_id, rating, dan ulasan diisi oleh import_places.py. Harga adalah perkiraan dan bisa berubah; cek ulang sebelum dipakai di laporan. Kolom opened (YYYY-MM-DD) opsional untuk menandai resto 'Baru'.",
+  "restaurants": [
+    {
+      "name": "Mie Kopyok Pak Dhuwur",
+      "category": "Mie & Bakso",
+      "address": "Jl. Tanjung No. 18A, Pandansari, Semarang Tengah",
+      "hours": "08.00–20.00",
+      "description": "Mie kopyok legendaris dengan porsi reguler, jumbo, dan setengah. Punya beberapa cabang.",
+      "query": "Mie Kopyok Pak Dhuwur Jl. Tanjung Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Mie kopyok",
+          "price": 10000,
+          "note": "mulai",
+          "description": "Kisaran Rp10.000–20.000 menurut porsi."
+        }
+      ],
+      "lat": -6.97627,
+      "lng": 110.41628
+    },
+    {
+      "name": "Toko Oen",
+      "category": "Western",
+      "address": "Jl. Pemuda No. 52, Bangunharjo, Semarang Tengah",
+      "hours": "10.00–22.00",
+      "description": "Restoran kolonial dengan menu Eropa dan Italia.",
+      "query": "Toko Oen Jl. Pemuda Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Menu Eropa dan Italia (bestik ayam, mixed grill)",
+          "price": 30000,
+          "note": "mulai",
+          "description": "Kisaran Rp30.000–100.000 per porsi."
+        }
+      ],
+      "lat": -6.97346,
+      "lng": 110.42073
+    },
+    {
+      "name": "Nasi Gandul Pak Memet",
+      "category": "Nasi",
+      "address": "Jl. Dokter Cipto No. 12, Bugangan, Semarang Timur",
+      "hours": "Buka mulai 16.30",
+      "description": "Nasi gandul dengan pilihan lauk.",
+      "query": "Nasi Gandul Pak Memet Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Nasi gandul",
+          "price": 5000,
+          "note": "mulai",
+          "description": "Kisaran Rp5.000–12.000 tergantung lauk."
+        }
+      ],
+      "lat": -6.97075,
+      "lng": 110.43413
+    },
+    {
+      "name": "Soto Bangkong",
+      "category": "Soto & Sop",
+      "address": "Ruko Bangkong Plaza, Jl. Majapahit No. 1, Peterongan, Semarang Selatan",
+      "hours": "",
+      "description": "Soto ayam khas Semarang dengan aneka sate. Alamat di artikel lain disebut di sekitar Jl. Brigjen Katamso (Bangkong); koordinat dari Google akan menentukan lokasinya.",
+      "query": "Soto Bangkong Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025; JawaPos, 25 Apr 2026",
+      "menu": [
+        {
+          "name": "Soto ayam",
+          "price": 17000,
+          "note": "±",
+          "description": "JawaPos menyebut kisaran Rp15.000–25.000 dengan tambahan sate."
+        },
+        {
+          "name": "Sate ayam, sate tempe, atau sate bergedel",
+          "price": 6000,
+          "note": "±",
+          "description": "Harga per tusuk."
+        }
+      ],
+      "lat": -6.9891,
+      "lng": 110.431
+    },
+    {
+      "name": "Nasi Ayam Bu Wido",
+      "category": "Nasi",
+      "address": "Jl. Melati Selatan, Brumbungan, Semarang Tengah",
+      "hours": "Tutup sekitar 22.30",
+      "description": "Nasi ayam dengan kuah opor, sambal goreng, dan telur pindang.",
+      "query": "Nasi Ayam Bu Wido Jl. Melati Selatan Semarang",
+      "source_url": "https://www.jawapos.com/kuliner/2605020252/12-kuliner-nasi-ayam-paling-favorit-di-semarang-yang-selalu-ramai-dan-penuh-cita-rasa",
+      "source_note": "JawaPos, 3 Mei 2026; detikJateng 2025 menyebut Rp12.000",
+      "menu": [
+        {
+          "name": "Nasi ayam",
+          "price": 15000,
+          "note": "mulai",
+          "description": "Kisaran Rp15.000–25.000 per porsi (JawaPos 2026)."
+        }
+      ],
+      "lat": -6.9837,
+      "lng": 110.4262
+    },
+    {
+      "name": "Gudeg Koyor Mbak Tum",
+      "category": "Nasi",
+      "address": "Wonodri, Semarang Selatan",
+      "hours": "17.00–02.00",
+      "description": "Gudeg dengan lauk telur atau ayam opor. Harga tidak disebut di artikel.",
+      "query": "Gudeg Koyor Mbak Tum Wonodri Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [],
+      "lat": -6.9892,
+      "lng": 110.4357
+    },
+    {
+      "name": "Warung Makan Asem-Asem Koh Liem",
+      "category": "Nasi",
+      "address": "Jl. Karang Anyar No. 28/C4, Gabahan, Semarang Tengah",
+      "hours": "07.00–16.00",
+      "description": "Masakan Tionghoa-Jawa: capjay goreng, asem-asem, ca kangkung, jeroan, kikil, sayur bening.",
+      "query": "Warung Makan Asem-Asem Koh Liem Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Nasi asem-asem",
+          "price": 20000,
+          "note": "mulai",
+          "description": "Artikel menyebut menu mulai sekitar Rp20.000 per porsi."
+        },
+        {
+          "name": "Capjay goreng",
+          "price": 20000,
+          "note": "mulai",
+          "description": "Artikel menyebut menu mulai sekitar Rp20.000 per porsi."
+        }
+      ],
+      "lat": -6.98125,
+      "lng": 110.42676
+    },
+    {
+      "name": "Lunpia Gang Lombok",
+      "category": "Jajanan",
+      "address": "Gang Lombok No. 11, Purwodinatan, Semarang Tengah",
+      "hours": "",
+      "description": "Lunpia legendaris yang resepnya diwariskan turun-temurun.",
+      "query": "Lunpia Gang Lombok Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Lunpia",
+          "price": 22000,
+          "note": "±",
+          "description": "Harga per potong."
+        }
+      ],
+      "lat": -6.9698,
+      "lng": 110.4243
+    },
+    {
+      "name": "Tahu Gimbal Haji Edy",
+      "category": "Jajanan",
+      "address": "",
+      "hours": "",
+      "description": "Tahu gimbal berkonsep kaki lima di tepi jalan. Alamat tidak disebut di artikel.",
+      "query": "Tahu Gimbal Haji Edy Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [
+        {
+          "name": "Tahu gimbal",
+          "price": 20000,
+          "note": "±",
+          "description": "Sekitar Rp20.000-an per porsi."
+        }
+      ],
+      "lat": -6.98711,
+      "lng": 110.41511
+    },
+    {
+      "name": "Es Puter Cong Lik",
+      "category": "Kopi & Minuman",
+      "address": "Jl. KH Ahmad Dahlan No. 11, Karangkidul, Semarang Tengah",
+      "hours": "18.00–23.00",
+      "description": "Es puter rasa durian, kelapa, alpukat, cokelat, atau campuran dua rasa. Harga tidak disebut di artikel.",
+      "query": "Es Puter Cong Lik Semarang",
+      "source_url": "https://www.detik.com/jateng/kuliner/d-8154121/10-kuliner-semarang-legendaris-wajib-dicoba-gurih-manis-menggugah-selera",
+      "source_note": "detikJateng, 10 Okt 2025",
+      "menu": [],
+      "lat": -6.99227,
+      "lng": 110.42734
+    },
+    {
+      "name": "Lunpia Cik Me Me",
+      "category": "Jajanan",
+      "address": "Jl. Gajahmada No. 107, Miroto, Semarang Tengah",
+      "hours": "05.00–22.00 setiap hari",
+      "description": "Berdiri sejak 1870, kini generasi ke-5, dan disebut pelopor lunpia halal. Tersedia goreng atau basah.",
+      "query": "Lunpia Cik Me Me Jl. Gajahmada Semarang",
+      "source_url": "https://www.jawapos.com/kuliner/2512010105/12-rekomendasi-lumpia-legendaris-dan-paling-terkenal-asli-semarang",
+      "source_note": "JawaPos, 1 Des 2025",
+      "menu": [
+        {
+          "name": "Lunpia (original, kepiting, ikan kakap, kajamu, Raja Nusantara)",
+          "price": 17000,
+          "note": "mulai",
+          "description": "Kisaran Rp17.000–29.000 per biji."
+        }
+      ],
+      "lat": -6.98468,
+      "lng": 110.42181
+    },
+    {
+      "name": "Loenpia Mbak Lien",
+      "category": "Jajanan",
+      "address": "Jl. Pemuda Gg. Grajen No. 1, Semarang Tengah",
+      "hours": "Sen–Rab 07.00–21.00; Kam–Min 07.00–22.00",
+      "description": "Berdiri sejak 1930. Isian klasik (rebung, telur, udang, ayam), seafood, dan western style. Cabang di Ruko Semarang Bizpark, Jl. Madukoro Raya.",
+      "query": "Loenpia Mbak Lien Semarang",
+      "source_url": "https://www.jawapos.com/kuliner/2512010105/12-rekomendasi-lumpia-legendaris-dan-paling-terkenal-asli-semarang",
+      "source_note": "JawaPos, 1 Des 2025",
+      "menu": [
+        {
+          "name": "Loenpia",
+          "price": 21000,
+          "note": "mulai",
+          "description": "Kisaran Rp21.000–28.000 per biji."
+        }
+      ],
+      "lat": -6.9815,
+      "lng": 110.4135
+    },
+    {
+      "name": "Soto Ayam Bokoran",
+      "category": "Soto & Sop",
+      "address": "Jl. Plampitan No. 55, Semarang Tengah",
+      "hours": "",
+      "description": "Soto berkuah cokelat dari bumbu sate.",
+      "query": "Soto Ayam Bokoran Jl. Plampitan Semarang",
+      "source_url": "https://www.jawapos.com/kuliner/2604250152/15-rekomendasi-warung-soto-ayam-paling-mantap-di-semarang-cita-rasa-khas-bikin-pengunjung-pengen-cepat-cepat-sarapan",
+      "source_note": "JawaPos, 25 Apr 2026",
+      "menu": [
+        {
+          "name": "Soto ayam",
+          "price": 13000,
+          "note": "±",
+          "description": "Sekitar Rp13.000 per porsi."
+        }
+      ],
+      "lat": -6.97866,
+      "lng": 110.42328
+    },
+    {
+      "name": "Soto Pak Man",
+      "category": "Soto & Sop",
+      "address": "Jl. Taman Beringin, Sekayu, Semarang Tengah",
+      "hours": "",
+      "description": "Soto berkuah ringan kaya rempah.",
+      "query": "Soto Pak Man Sekayu Semarang",
+      "source_url": "https://www.jawapos.com/kuliner/2604250152/15-rekomendasi-warung-soto-ayam-paling-mantap-di-semarang-cita-rasa-khas-bikin-pengunjung-pengen-cepat-cepat-sarapan",
+      "source_note": "JawaPos, 25 Apr 2026",
+      "menu": [
+        {
+          "name": "Soto",
+          "price": 12000,
+          "note": "mulai",
+          "description": "Mulai Rp12.000 per porsi."
+        }
+      ],
+      "lat": -6.9912,
+      "lng": 110.4185
+    },
+    {
+      "name": "Warung Makan Pak Joned",
+      "category": "Nasi",
+      "address": "Jl. Banjarsari, Tembalang",
+      "hours": "Sarapan mulai 07.00",
+      "description": "Warung dekat Undip yang disebut warung soto ayam; nasi rames untuk sarapan. Harga dari artikel 2022.",
+      "query": "Warung Makan Pak Joned Jl. Banjarsari Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-4-warung-makan-akhir-bulan-buat-mahasiswa-undip/",
+      "source_note": "Mojok, 23 Feb 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Nasi rames",
+          "price": 8000,
+          "note": "±",
+          "description": "Perkiraan biaya makan menurut artikel 2022."
+        }
+      ],
+      "lat": -7.05966,
+      "lng": 110.43914
+    },
+    {
+      "name": "Prasmanan Gondang",
+      "category": "Nasi",
+      "address": "Jl. Gondang Raya, Tembalang",
+      "hours": "06.30–17.00",
+      "description": "Prasmanan dengan paket bernama fakultas (Paket Ekonomi: ayam, sup, sambal, lalapan, teh). Harga paket tidak disebut di artikel 2022.",
+      "query": "Prasmanan Gondang Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-4-warung-makan-akhir-bulan-buat-mahasiswa-undip/",
+      "source_note": "Mojok, 23 Feb 2022",
+      "menu": [],
+      "lat": -7.05,
+      "lng": 110.442
+    },
+    {
+      "name": "Warung Ijo 27",
+      "category": "Nasi",
+      "address": "Jl. Sirojudin, Tembalang (selatan Alfamart Sirojudin)",
+      "hours": "",
+      "description": "Sayur kacang, acar, tahu kuah kuning, tumis labu, tahu bakso, sop buah. Air minum gratis. Harga tidak disebut di artikel 2022.",
+      "query": "Warung Ijo 27 Jl. Sirojudin Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-4-warung-makan-akhir-bulan-buat-mahasiswa-undip/",
+      "source_note": "Mojok, 23 Feb 2022",
+      "menu": [],
+      "lat": -7.0535,
+      "lng": 110.4375
+    },
+    {
+      "name": "Warpad Yamien & Ayam Goreng",
+      "category": "Mie & Bakso",
+      "address": "Jl. Gondang Barat I, Tembalang",
+      "hours": "",
+      "description": "Mi yamien dan ayam lengkuas, di dalam gang kecil.",
+      "query": "Warpad Yamien Ayam Goreng Gondang Barat Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-4-warung-makan-akhir-bulan-buat-mahasiswa-undip/",
+      "source_note": "Mojok, 23 Feb 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi yamien",
+          "price": 15000,
+          "note": "maks",
+          "description": "Artikel 2022: makanan tidak lebih dari Rp15.000."
+        },
+        {
+          "name": "Ayam lengkuas",
+          "price": 15000,
+          "note": "maks",
+          "description": "Artikel 2022: makanan tidak lebih dari Rp15.000."
+        }
+      ],
+      "lat": -7.06272,
+      "lng": 110.43986
+    },
+    {
+      "name": "Mi Ayam Mas No",
+      "category": "Mie & Bakso",
+      "address": "Dekat Undip, Tembalang (alamat lengkap tidak disebut)",
+      "hours": "",
+      "description": "Mi ayam kuah, mi ayam goreng, dan bakso. Harga dari artikel 2022.",
+      "query": "Mi Ayam Mas No Undip Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-5-mi-ayam-dekat-undip-semarang-yang-pas-buat-mahasiswa/",
+      "source_note": "Mojok, 20 Jun 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi ayam kuah",
+          "price": 7000,
+          "note": "±",
+          "description": "Harga bisa berubah sesuai topping (artikel 2022)."
+        }
+      ],
+      "lat": -7.0525,
+      "lng": 110.4378
+    },
+    {
+      "name": "Mi Ayam Jakarta Bang Mail",
+      "category": "Mie & Bakso",
+      "address": "Jl. Baskoro, Tembalang",
+      "hours": "",
+      "description": "Mi ayam khas Jakarta.",
+      "query": "Mi Ayam Jakarta Bang Mail Jl. Baskoro Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-5-mi-ayam-dekat-undip-semarang-yang-pas-buat-mahasiswa/",
+      "source_note": "Mojok, 20 Jun 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi ayam Jakarta",
+          "price": 11000,
+          "note": "mulai",
+          "description": "Kisaran Rp11.000–17.000 (artikel 2022)."
+        }
+      ],
+      "lat": -7.0542,
+      "lng": 110.4395
+    },
+    {
+      "name": "Mi Ayam Bakso Salatiga",
+      "category": "Mie & Bakso",
+      "address": "Jl. Jatisari, Tembalang",
+      "hours": "",
+      "description": "Mi ayam goreng ceker direkomendasikan; harganya tidak disebut.",
+      "query": "Mi Ayam Bakso Salatiga Jl. Jatisari Tembalang Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-5-mi-ayam-dekat-undip-semarang-yang-pas-buat-mahasiswa/",
+      "source_note": "Mojok, 20 Jun 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi ayam",
+          "price": 10000,
+          "note": "±",
+          "description": "Sekitar Rp10.000 per porsi (artikel 2022)."
+        }
+      ],
+      "lat": -7.0601,
+      "lng": 110.442
+    },
+    {
+      "name": "Mi Ayam & Bakso Mas Mono",
+      "category": "Mie & Bakso",
+      "address": "Jl. Mulawarman (kota tidak disebut di artikel)",
+      "hours": "",
+      "description": "Mi ayam dan bakso. Harga dari artikel 2022.",
+      "query": "Mi Ayam Bakso Mas Mono Jl. Mulawarman Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-5-mi-ayam-dekat-undip-semarang-yang-pas-buat-mahasiswa/",
+      "source_note": "Mojok, 20 Jun 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi ayam biasa",
+          "price": 10000,
+          "note": "",
+          "description": "Harga artikel 2022."
+        },
+        {
+          "name": "Mi ayam bakso",
+          "price": 14000,
+          "note": "",
+          "description": "Harga artikel 2022."
+        }
+      ],
+      "lat": -7.06856,
+      "lng": 110.43608
+    },
+    {
+      "name": "Mi Ayam Yamin Timoho",
+      "category": "Mie & Bakso",
+      "address": "Jl. Timoho, Tembalang",
+      "hours": "",
+      "description": "Tersedia mi ayam pangsit (goreng atau basah) dan topping bakso; harganya menyesuaikan topping.",
+      "query": "Mi Ayam Yamin Timoho Semarang",
+      "source_url": "https://mojok.co/terminal/rekomendasi-5-mi-ayam-dekat-undip-semarang-yang-pas-buat-mahasiswa/",
+      "source_note": "Mojok, 20 Jun 2022 (harga mungkin sudah naik)",
+      "menu": [
+        {
+          "name": "Mi ayam yamin",
+          "price": 10000,
+          "note": "±",
+          "description": "Harga artikel 2022."
+        }
+      ],
+      "lat": -7.0605,
+      "lng": 110.4482
+    }
+  ]
+}

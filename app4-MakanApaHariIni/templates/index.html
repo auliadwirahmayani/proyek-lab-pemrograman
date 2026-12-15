@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Makan Apa Hari Ini — Semarang</title>
+  {% if not config.mapsKey %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  {% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <h1>Makan Apa Hari Ini</h1>
+        <span class="city-pill">Semarang</span>
+      </div>
+      <div class="loc" id="loc" role="status" aria-live="polite">
+        <span class="dot" id="loc-dot" aria-hidden="true"></span>
+        <span id="loc-text">Mencari lokasimu…</span>
+        <button type="button" class="link" id="loc-retry">Perbarui GPS</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice" id="notice" role="status" hidden></div>
+
+    <div class="top-grid">
+      <section class="card" aria-labelledby="filter-title">
+        <div class="card-head">
+          <h2 id="filter-title">Filter</h2>
+          <button type="button" class="link" id="reset-filters" hidden>Reset filter</button>
+        </div>
+
+        <div class="field">
+          <span class="label">Lokasi pencarian</span>
+          <div class="chips" id="area-chips" role="group" aria-label="Pilih area Semarang"></div>
+        </div>
+
+        <div class="field">
+          <label class="inline" for="search-q">Cari resto atau menu
+            <input type="search" id="search-q" placeholder="Contoh: soto, lunpia, nasi goreng…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="label">Kategori makanan</span>
+          <div class="chips" id="category-chips" role="group" aria-label="Kategori makanan"></div>
+        </div>
+
+        <div class="field">
+          <span class="label">Rentang harga per menu</span>
+          <div class="chips" id="price-chips" role="group" aria-label="Pilihan cepat rentang harga"></div>
+          <div class="row">
+            <label class="inline">Min (Rp)
+              <input type="number" id="min-price" min="0" step="1000" inputmode="numeric" placeholder="0">
+            </label>
+            <label class="inline">Maks (Rp)
+              <input type="number" id="max-price" min="0" step="1000" inputmode="numeric" placeholder="Tanpa batas">
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="inline">Radius maksimal
+            <select id="radius">
+              <option value="0.5">0,5 km</option>
+              <option value="1">1 km</option>
+              <option value="2">2 km</option>
+              <option value="3" selected>3 km</option>
+              <option value="5">5 km</option>
+              <option value="10">10 km</option>
+              <option value="25">25 km</option>
+              <option value="">Semua</option>
+            </select>
+          </label>
+          <label class="inline">Rating minimal
+            <select id="min-rating">
+              <option value="">Semua</option>
+              <option value="3">3 ke atas</option>
+              <option value="3.5">3,5 ke atas</option>
+              <option value="4">4 ke atas</option>
+              <option value="4.5">4,5 ke atas</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card pick" aria-labelledby="pick-title">
+        <h2 id="pick-title">Bingung mau makan apa?</h2>
+        <p class="hint">Acak satu menu yang sesuai dengan semua filter dan lokasimu saat ini.</p>
+        <button type="button" class="big" id="shuffle">Pilih untukku</button>
+        <div id="pick-result" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="explore-grid">
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-head">
+          <h2 id="list-title">Daftar resto <span class="count-pill" id="list-count"></span></h2>
+          <button type="button" class="link" id="live-sync-btn">Ambil dari Peta</button>
+        </div>
+        <div class="live-bar" id="live-bar" role="status" aria-live="polite">
+          <span id="live-status">Menyiapkan sinkronisasi peta…</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Jenis daftar resto" id="tabs">
+          <button type="button" role="tab" data-tab="hits" aria-selected="true">Hits</button>
+          <button type="button" role="tab" data-tab="baru" aria-selected="false">Baru</button>
+          <button type="button" role="tab" data-tab="populer" aria-selected="false">Populer</button>
+          <button type="button" role="tab" data-tab="terdekat" aria-selected="false">Terdekat</button>
+        </div>
+        <p class="hint" id="tab-hint"></p>
+        <div id="list" class="list" role="tabpanel"></div>
+      </section>
+
+      <section class="card map-card" id="map-card" aria-labelledby="map-title">
+        <div class="card-head">
+          <h2 id="map-title">Peta Lokasi</h2>
+          <span class="hint map-hint" id="map-hint">Klik peta untuk pindah titik cari</span>
+        </div>
+        <div id="map" class="map" aria-label="Peta resto di sekitarmu"></div>
+      </section>
+    </div>
+
+    <p class="foot">Data resto dikurasi dari artikel media (sumber tertera di tiap resto); harga dan koordinat adalah perkiraan dan bisa berubah. Peta menggunakan OpenStreetMap / Google Maps; ulasan berasal dari pengguna aplikasi ini dan Google Maps bila diimpor.</p>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-name">
+    <div class="dialog-body" id="detail-body"></div>
+  </dialog>
+
+  <script>window.APP_CONFIG = {{ config|tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
