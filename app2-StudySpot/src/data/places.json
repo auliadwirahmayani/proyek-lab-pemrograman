@@ -1,0 +1,101 @@
+[
+  {
+    "id": "SPT001",
+    "name": "Makabana All-Day Cafe",
+    "category": "Cafe / All-day cafe",
+    "address": "Jl. Diponegoro No. 22, Tegalsari, Kota Semarang, Jawa Tengah",
+    "district": "Candisari",
+    "hours": "Setiap hari 08.00–21.00 WIB",
+    "priceRange": "Rp15.000–Rp80.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      },
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/makabanasemarang/"
+      },
+      {
+        "name": "Glints",
+        "url": "https://glints.com/id/lowongan/cafe-di-semarang-wfc/"
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Jam operasional dicek pada Instagram resmi; alamat, harga, dan fasilitas merujuk sumber yang dicantumkan."
+    }
+  },
+  {
+    "id": "SPT002",
+    "name": "Kopi Kemenangan (Cabang Tembalang)",
+    "category": "Coffee shop",
+    "address": "Jl. Banyu Putih Raya, Tembalang, Kota Semarang, Jawa Tengah 50275",
+    "district": "Tembalang",
+    "hours": "Setiap hari 07.00–22.30 WIB",
+    "priceRange": "Rp15.000–Rp45.000",
+    "wifi": "Kencang menurut sumber Glints",
+    "powerOutlets": "Tersedia di setiap meja menurut Glints/Dealls",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      },
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/kopikemenangan.id/"
+      },
+      {
+        "name": "Glints",
+        "url": "https://glints.com/id/lowongan/cafe-di-semarang-wfc/"
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Tembalang",
+      "note": "Jam operasional diperiksa melalui Instagram resmi; harga dan fasilitas merujuk sumber yang dicantumkan."
+    }
+  },
+  {
+    "id": "SPT003",
+    "name": "Antarakata Coffee (Cabang Ahmad Yani)",
+    "category": "Coffee shop",
+    "address": "Jl. Ahmad Yani No. 162, Karangkidul, Kota Semarang, Jawa Tengah 50242",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 08.00–23.00 WIB",
+    "priceRange": "Rp13.000–Rp60.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      },
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/antarakata.coffee/"
+      },
+      {
+        "name": "Glints",
+        "url": "https://glints.com/id/lowongan/cafe-di-semarang-wfc/"
+      }
+    ],
+    "verification": {
+      "status": "Jam operasional perlu verifikasi lanjutan",
+      "note": "Jam pada data awal dipertahankan; sumber berbeda pernah menampilkan jam tutup berbeda."
+    }
+  }
+]
