@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block layout %}
+<div class="seller-shell">
+  <aside class="seller-sidebar" aria-label="Menu panel penjual">
+    <a class="seller-brand" href="{{ url_for('admin') }}">
+      <span class="brand-mark" aria-hidden="true">{{ icon('store', 18) }}</span>
+      <span class="brand-text">
+        <strong>KantinOrder</strong>
+        <span class="studio-tag">Seller Studio</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Navigasi penjual">
+      <a class="sidebar-link {% if request.endpoint == 'admin' %}is-active{% endif %}" href="{{ url_for('admin') }}">
+        {{ icon('dashboard', 17) }}
+        <span>Pesanan</span>
+      </a>
+      <a class="sidebar-link {% if request.endpoint == 'menus' %}is-active{% endif %}" href="{{ url_for('menus') }}">
+        {{ icon('utensils', 17) }}
+        <span>Kelola Menu</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="sidebar-link" href="{{ url_for('index') }}">
+        {{ icon('external', 16) }}
+        <span>Lihat Etalase</span>
+      </a>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="sidebar-link nav-btn btn-block" type="submit">
+          {{ icon('log-out', 16) }}
+          <span>Keluar</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="seller-content">
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ cat }}" role="status">
+        <span class="flash-ico">
+          {% if cat == 'ok' %}{{ icon('check-circle', 18) }}{% else %}{{ icon('alert', 18) }}{% endif %}
+        </span>
+        <span>{{ msg }}</span>
+      </div>
+    {% endfor %}
+    {% block seller_body %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

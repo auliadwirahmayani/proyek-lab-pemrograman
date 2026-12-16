@@ -1,1 +1,12 @@
-{% extends 'base.html' %}{% block body %}<div class="empty"><h1>Halaman tidak ditemukan</h1><a class="btn dark" href="/">Kembali</a></div>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Halaman Tidak Ditemukan | KantinOrder{% endblock %}
+{% block body %}
+<div class="empty-state" style="max-width: 560px; margin: 28px auto;">
+  <div class="empty-icon">{{ icon('compass', 26) }}</div>
+  <p class="eyebrow">404</p>
+  <h1>Halaman tidak ditemukan</h1>
+  <p class="muted">Periksa kembali alamat halaman atau kode pesanan yang kamu buka.</p>
+  <a class="btn dark" href="{{ url_for('index') }}">Kembali ke menu</a>
+</div>
+{% endblock %}

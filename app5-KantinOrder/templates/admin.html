@@ -1,1 +1,133 @@
-{% extends 'base.html' %}{% block body %}<div class="heading"><div><p class="eyebrow">PANEL PENJUAL</p><h1>Ringkasan pesanan</h1></div><a class="btn light" href="/admin/menu">Kelola menu</a></div><div class="stats">{% for x in counts %}<div class="stat"><small>{{x.status}}</small><b>{{x.n}}</b></div>{% endfor %}</div><h2>Daftar pesanan</h2><div class="panel">{% for x in orders %}<article class="order"><div><b>{{x.code}} · {{x.customer}}</b><p>{{x.contact}} · Ambil {{x.pickup}}</p><small>{{x.total|idr}} · {{x.status}}</small>{% if x.notes %}<p>Catatan: {{x.notes}}</p>{% endif %}</div><form method="post" action="/admin/order/{{x.id}}"><select name="status">{% for s in ['Diterima','Sedang disiapkan','Siap diambil','Selesai','Ditolak'] %}<option {% if x.status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select><button class="btn">Simpan</button></form></article>{% else %}<p>Belum ada pesanan. Coba buat pesanan dari halaman pembeli.</p>{% endfor %}</div>{% endblock %}
+{% extends '_seller_shell.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Dashboard Penjual | KantinOrder{% endblock %}
+{% block seller_body %}
+<div class="seller-topbar">
+  <div>
+    <p class="eyebrow">Ringkasan Operasional</p>
+    <h1>Ringkasan pesanan</h1>
+    <p class="muted" style="margin: 0;">Kelola pesanan masuk dan perbarui progres pengambilan secara real-time.</p>
+  </div>
+  <form class="search-form" method="get" action="{{ url_for('admin') }}">
+    {% if status_filter %}
+      <input type="hidden" name="status" value="{{ status_filter }}">
+    {% endif %}
+    <div class="input-icon-wrap">
+      {{ icon('search', 16) }}
+      <input type="search" name="q" value="{{ search }}" placeholder="Cari kode atau nama..." aria-label="Cari pesanan">
+    </div>
+    <button class="btn light" type="submit">Cari</button>
+  </form>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Total pesanan</span> {{ icon('receipt', 16) }}</div>
+    <div class="kpi-value">{{ counts|sum(attribute='n') }}</div>
+    <div class="kpi-sub">Semua transaksi tercatat</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Sedang berjalan</span> {{ icon('clock', 16) }}</div>
+    <div class="kpi-value">{{ active_count }}</div>
+    <div class="kpi-sub">Menunggu hingga siap diambil</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Siap diambil</span> {{ icon('check-circle', 16) }}</div>
+    <div class="kpi-value">{{ ready_count }}</div>
+    <div class="kpi-sub">Menunggu pembeli di kantin</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Estimasi omzet</span> {{ icon('bag', 16) }}</div>
+    <div class="kpi-value">{{ total_revenue|idr }}</div>
+    <div class="kpi-sub">Tidak termasuk pesanan ditolak</div>
+  </div>
+</div>
+
+<div class="status-tabs" aria-label="Filter status pesanan">
+  <a class="status-tab {% if not status_filter %}is-active{% endif %}" href="{{ url_for('admin', q=search or None) }}">
+    <span>Semua</span>
+    <span class="tab-count">{{ counts|sum(attribute='n') }}</span>
+  </a>
+  {% for x in counts %}
+    <a class="status-tab {% if status_filter == x.status %}is-active{% endif %}" href="{{ url_for('admin', status=x.status, q=search or None) }}">
+      <span>{{ x.status }}</span>
+      <span class="tab-count">{{ x.n }}</span>
+    </a>
+  {% endfor %}
+</div>
+
+<div class="order-queue">
+  {% for x in orders %}
+    <article class="order-card">
+      <div class="order-card-head">
+        <div>
+          <div class="order-id-group">
+            <span class="order-code-pill">{{ x.code }}</span>
+            <span class="order-customer">{{ x.customer }}</span>
+            <span class="status-badge status-{{ status_badge(x.status) }}">{{ x.status }}</span>
+          </div>
+          <div class="order-meta-bar" style="margin-top: 8px;">
+            <a class="order-meta-item" href="tel:{{ x.contact }}">{{ icon('phone', 14) }} {{ x.contact }}</a>
+            <span class="order-meta-item">{{ icon('clock', 14) }} Ambil: <strong>{{ x.pickup }}</strong></span>
+          </div>
+        </div>
+        <strong class="price-tag" style="font-size: 18px;">{{ x.total|idr }}</strong>
+      </div>
+
+      {% set ordered = items_by_order.get(x.id, []) %}
+      {% if ordered %}
+        <div class="order-items-box">
+          {% for item in ordered %}
+            <div class="order-item-line">
+              <span><strong>{{ item.qty }}&times;</strong> {{ item.name }}</span>
+              <span class="muted tabular">{{ item.subtotal|idr }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if x.notes %}
+        <div class="order-notes-box">
+          <strong>Catatan pembeli:</strong> {{ x.notes }}
+        </div>
+      {% endif %}
+
+      <div class="order-card-foot">
+        {% if x.status == 'Ditolak' %}
+          <span class="muted" style="font-size: 12px;">Pesanan ditolak &mdash; stok menu telah dikembalikan.</span>
+        {% else %}
+          <div class="order-controls">
+            {% if x.status in quick_next %}
+              {% set next_val, next_label = quick_next[x.status] %}
+              <form method="post" action="{{ url_for('status', order_id=x.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="{{ next_val }}">
+                <button class="btn sm" type="submit">
+                  {{ icon('arrow-right', 14) }}
+                  <span>{{ next_label }}</span>
+                </button>
+              </form>
+            {% endif %}
+          </div>
+
+          <form class="order-status-form" method="post" action="{{ url_for('status', order_id=x.id) }}" onsubmit="const sel = this.querySelector('select'); if (sel && sel.value === 'Ditolak') { return confirm({{ ('Tolak pesanan ' ~ x.code ~ ' dan kembalikan stok menu?')|tojson }}); } return true;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <select class="select-control" name="status" aria-label="Status pesanan {{ x.code }}">
+              {% for s in statuses %}
+                <option value="{{ s }}" {% if x.status == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn light sm" type="submit">Simpan</button>
+          </form>
+        {% endif %}
+      </div>
+    </article>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">{{ icon('receipt', 24) }}</div>
+      <h3>Belum ada pesanan</h3>
+      <p class="muted">Pesanan yang sesuai filter akan tampil di sini saat pembeli melakukan checkout.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

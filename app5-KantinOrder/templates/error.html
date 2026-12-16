@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}{{ title }} | KantinOrder{% endblock %}
+{% block body %}
+<div class="empty-state" style="max-width: 560px; margin: 28px auto;">
+  <div class="empty-icon">{{ icon('alert', 26) }}</div>
+  <p class="eyebrow">Kesalahan {{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a class="btn dark" href="{{ url_for('index') }}">Kembali ke menu</a>
+</div>
+{% endblock %}

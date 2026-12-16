@@ -1,1 +1,65 @@
-{% extends 'base.html' %}{% block body %}<div class="login"><h1>Login penjual</h1><p class="muted">Masuk untuk mengelola pesanan dan menu.</p><form method="post" class="panel form"><label>Username<input name="username" required></label><label>Password<input type="password" name="password" required></label><button class="btn dark">Masuk</button><small>Akun demo lokal: admin / kantin123. Ganti sebelum deployment.</small></form></div>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Login Penjual | KantinOrder{% endblock %}
+{% block body %}
+<div class="auth-split">
+  <section class="auth-showcase">
+    <div>
+      <span class="studio-tag" style="background: rgba(255,255,255,0.16); color: #ffffff;">Seller Studio</span>
+      <h2>Kelola pesanan kantin lebih teratur sebelum jam sibuk.</h2>
+      <p>Pantau antrean pesanan masuk, perbarui status penyiapan, dan atur ketersediaan menu dari satu tempat.</p>
+    </div>
+    <div class="auth-bullets">
+      <div class="auth-bullet">{{ icon('check-circle', 17) }} <span>Pembaruan status pesanan satu klik untuk pembeli</span></div>
+      <div class="auth-bullet">{{ icon('check-circle', 17) }} <span>Pengembalian stok otomatis saat pesanan ditolak</span></div>
+      <div class="auth-bullet">{{ icon('check-circle', 17) }} <span>Pengelolaan harga, stok, dan visibilitas katalog</span></div>
+    </div>
+  </section>
+
+  <section class="panel auth-card">
+    <p class="eyebrow">Akses Penjual</p>
+    <h1 style="font-size: 26px; margin-bottom: 6px;">Masuk ke dashboard</h1>
+    <p class="muted" style="margin: 0 0 20px;">Gunakan akun penjual untuk mengelola operasional kantin.</p>
+
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if next_url %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+      {% endif %}
+
+      <div class="field-group">
+        <label for="username">Username</label>
+        <input class="field-control" id="username" name="username" autocomplete="username" placeholder="Masukkan username" required>
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input class="field-control" id="password" type="password" name="password" autocomplete="current-password" placeholder="Masukkan password" style="padding-right: 40px;" required>
+          <button class="password-toggle" type="button" id="toggle-pw" aria-label="Tampilkan atau sembunyikan password">
+            {{ icon('eye', 17) }}
+          </button>
+        </div>
+      </div>
+
+      <button class="btn lg btn-block" type="submit">Masuk ke Seller Studio</button>
+
+      <div class="notice-box">
+        {{ icon('shield', 16) }}
+        <span>Akun demo lokal: <code>admin</code> / <code>kantin123</code>. Ubah kredensial sebelum deployment publik.</span>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('toggle-pw');
+  const input = document.getElementById('password');
+  if (!btn || !input) return;
+  btn.addEventListener('click', () => {
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+})();
+</script>
+{% endblock %}
