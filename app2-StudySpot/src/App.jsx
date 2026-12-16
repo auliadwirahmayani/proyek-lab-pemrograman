@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import places from './data/places.json'
 import Explore from './pages/Explore.jsx'
 import PlaceDetail, { PlaceNotFound } from './pages/PlaceDetail.jsx'
+import Support from './pages/Support.jsx'
 
 const categories = ['Cafe', 'Coworking', 'Library', 'Book cafe', 'Public space']
 
@@ -18,6 +19,7 @@ function readRoute() {
   const detail = hash.match(/^#\/places\/([^/]+)$/)
   if (detail) return { page: 'detail', id: detail[1] }
   if (hash === '#/explore') return { page: 'explore' }
+  if (hash === '#/support') return { page: 'support' }
   const homeSection = hash.match(/^#\/home\/(cerita|area)$/)
   if (homeSection) return { page: 'home', section: homeSection[1] }
   return { page: 'home' }
@@ -83,6 +85,7 @@ function SiteHeader({ route }) {
         <a href="#/explore">Jelajahi</a>
         <a href={homePath('cerita')}>Cerita kami</a>
         <a href={homePath('area')}>Area</a>
+        <a href="#/support">Dukung</a>
       </nav>
       <a className="header-link" href="#/explore">Lihat tempat <ArrowIcon /></a>
     </header>
@@ -145,6 +148,8 @@ function App() {
         selectedPlace
           ? <PlaceDetail place={selectedPlace} places={places} />
           : <PlaceNotFound />
+      ) : route.page === 'support' ? (
+        <Support />
       ) : route.page === 'explore' ? (
         <Explore query={query} setQuery={setQuery} />
       ) : (
