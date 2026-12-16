@@ -106,11 +106,13 @@ Webhook disetel di project **Semestar** (Managed Payment → Settings → Webhoo
 
 **Status 16 Desember 2026: KYC pertama DITOLAK**, alasan dari Sumopod: "Wajib menggunakan custom domain" (link `semestar.pages.dev` tidak diterima). Ini syarat yang tidak tertulis di dokumentasi. Pemilik membeli domain `semestar.site` (Hostinger) dan akan mengajukan ulang (Resubmit KYC) dengan link `https://semestar.site` setelah domain aktif. Situs online masih memakai Sumopod sandbox ("Test Mode").
 
+**Pembaruan 16 Desember 2026: KYC kedua (dengan `https://semestar.site`) DISETUJUI.** Alamat API Live dari Quick Start mode Live: `https://api-pay.sumopod.com` (`POST /api/v1/payments`, kiriman sama dengan sandbox). Dipasang di `[env.production.vars]` `wrangler.toml`, jadi hanya situs online (deploy `--branch main`) yang memakainya; laptop tetap sandbox. Pemilik mengisi di dashboard mode Live: Redirect URLs `https://semestar.site/cek-pesanan` (cadangan; toko selalu mengirim alamat kembali per pesanan) dan webhook `https://semestar.site/api/webhooks/sumopod`, lalu memasang secret production `SUMOPOD_API_KEY` dan `SUMOPOD_WEBHOOK_TOKEN` Live ("Success! Uploaded secret" dua kali). Biaya QRIS: ditanggung toko (bawaan, Fee Settings tidak diubah).
+
 Ibarat pindah dari kasir latihan ke kasir sungguhan: mesinnya sama, tetapi kunci laci, alamat bank, dan nomor rekeningnya baru. Sandbox dan Live dikonfigurasi terpisah, jadi SEMUA nilai di bawah harus diganti, tidak ada yang terbawa dari sandbox. Kodenya tidak perlu diubah.
 
 Langkah setelah Live Access disetujui (pemilik yang mengisi dan memasang rahasia, di tab Terminal folder `app1-Studora`):
 
-1. Dashboard Sumopod, mode **Live**: salin alamat API Live dari Quick Start (alamat Live tidak bisa dibaca dari dokumentasi saat M15; jangan menebak dari alamat sandbox). Ganti `SUMOPOD_API_BASE` di `wrangler.toml` (bukan rahasia).
+1. Dashboard Sumopod, mode **Live**: salin alamat API Live dari Quick Start. Isi `SUMOPOD_API_BASE` di `[env.production.vars]` `wrangler.toml` (bukan rahasia); `[vars]` atas tetap sandbox untuk laptop.
 2. Kunci API **Live**: `npx wrangler pages secret put SUMOPOD_API_KEY --project-name semestar` (menimpa kunci sandbox online). `.dev.vars` di laptop TETAP kunci sandbox, supaya uji laptop tidak membuat transaksi sungguhan.
 3. Webhook **Live**: isi alamat `https://semestar.site/api/webhooks/sumopod` di Settings → Webhook mode Live, lalu salin token `whtok_...` Live dan pasang `npx wrangler pages secret put SUMOPOD_WEBHOOK_TOKEN --project-name semestar`.
 4. Alamat kembali (redirect) default mode Live: `https://semestar.site/pesanan/` (kode juga mengirim alamat kembali per pesanan).

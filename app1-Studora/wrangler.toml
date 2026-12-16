@@ -29,7 +29,9 @@ id = "d47f18d5dca2409abc8e36bc41b2fde8"
 #   PAYMENT_PROVIDER sengaja TIDAK ditulis di sini: nilai [vars] di sini
 #   ternyata menimpa .dev.vars dan --binding saat wrangler pages dev. Untuk uji
 #   lokal dengan penyedia tiruan, tulis PAYMENT_PROVIDER=tiruan di .dev.vars.
-# - SUMOPOD_API_BASE: alamat SANDBOX. Diganti ke alamat Live di Milestone 15.
+# - SUMOPOD_API_BASE: di sini alamat SANDBOX, dipakai di laptop (wrangler pages
+#   dev) dan deploy pratinjau. Situs online (deploy --branch main = production)
+#   memakai alamat LIVE dari [env.production.vars] di bawah (Milestone 15).
 # - ALAMAT_SITUS: Sumopod hanya menerima alamat kembali https, jadi saat diuji
 #   dari laptop (http://127.0.0.1) pembeli dikembalikan ke situs online.
 # Email (Milestone 12): penyedia bawaan Brevo (functions/lib/email.ts).
@@ -38,4 +40,28 @@ id = "d47f18d5dca2409abc8e36bc41b2fde8"
 # PAYMENT_PROVIDER); untuk uji lokal tanpa kirim email: EMAIL_PROVIDER=tiruan.
 [vars]
 SUMOPOD_API_BASE = "https://api-pay-sandbox.sumopod.com"
+ALAMAT_SITUS = "https://semestar.site"
+
+# ---------------------------------------------------------------------------
+# Situs online / production (Milestone 15: Sumopod mode Live).
+# Ibarat dua laci kasir: laci di atas (sandbox) untuk latihan di laptop, laci
+# ini (live) hanya untuk toko sungguhan. npm run deploy (--branch main) memakai
+# laci ini; wrangler pages dev di laptop memakai laci di atas.
+# Aturan Cloudflare: bagian env.production TIDAK mewarisi isi di atas, jadi
+# database, KV, dan [vars] harus ditulis ulang di sini (nilainya sama, kecuali
+# SUMOPOD_API_BASE). Kalau mengubah binding di atas, ubah juga di sini.
+# Kunci API dan token webhook LIVE ada di secret Cloudflare (production),
+# bukan di sini; .dev.vars di laptop tetap kunci SANDBOX.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "semestar-db"
+database_id = "f2e53753-6219-4ac6-b4d2-8fad69227819"
+migrations_dir = "db/migrations"
+
+[[env.production.kv_namespaces]]
+binding = "FILES"
+id = "d47f18d5dca2409abc8e36bc41b2fde8"
+
+[env.production.vars]
+SUMOPOD_API_BASE = "https://api-pay.sumopod.com"
 ALAMAT_SITUS = "https://semestar.site"
