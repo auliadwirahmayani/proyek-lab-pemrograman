@@ -1,1 +1,138 @@
-{% extends 'base.html' %}{% block title %}Menu | KantinOrder{% endblock %}{% block body %}<section class="hero"><div><p class="eyebrow">CARA BARU PESAN MAKAN DI KAMPUS</p><h1>Waktu istirahat lebih singkat? <em>Pesan lebih awal.</em></h1><p>Pilih makanan, tentukan waktu pengambilan, lalu ambil pesanan tanpa harus mulai dari antrean.</p><a class="btn dark" href="#menu">Lihat menu ↓</a></div><div class="hero-art"><span>🍱</span><b>Sudah dipesan.</b><small>Tinggal ambil saat waktunya.</small></div></section><section id="menu"><div class="heading"><div><p class="eyebrow">PILIHAN HARI INI</p><h2>Menu kantin</h2></div><span>{{items|length}} menu tersedia</span></div><div class="grid">{% for x in items %}<article class="card"><div class="food">{{['🍗','🍳','🍜','🍞','🧋','☕'][loop.index0%6]}}</div><div class="pad"><span class="tag">{{x.category}}</span><h3>{{x.name}}</h3><p>{{x.description}}</p><div class="bottom"><b>{{x.price|idr}}</b><form method="post" action="/cart/add/{{x.id}}"><input type="hidden" name="qty" value="1"><button class="btn">+ Tambah</button></form></div><small class="muted">Stok {{x.stock}}</small></div></article>{% endfor %}</div></section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import icon, food_art %}
+{% block title %}Menu | KantinOrder{% endblock %}
+{% block body %}
+<section class="hero-shell">
+  <div class="hero-copy">
+    <div class="hero-pill">
+      {{ icon('clock', 14) }}
+      <span>Pre-Order Kantin Kampus</span>
+    </div>
+    <h1>Pesan makan sebelum jam istirahat, <em>ambil tepat waktu.</em></h1>
+    <p class="hero-lead">
+      Telusuri menu kantin yang tersedia hari ini, atur jadwal pengambilan sesuai jeda kuliah, dan pantau status pesanan langsung tanpa mengantre dari awal.
+    </p>
+    <div class="hero-actions">
+      <a class="btn lg" href="#menu">
+        <span>Jelajahi Menu</span>
+        {{ icon('arrow-right', 16) }}
+      </a>
+      <a class="btn light lg" href="{{ url_for('track') }}">
+        {{ icon('compass', 16) }}
+        <span>Lacak Pesanan</span>
+      </a>
+    </div>
+    <div class="hero-facts">
+      <span class="hero-fact">{{ icon('utensils', 15) }} {{ items|length }} menu tersedia</span>
+      <span class="hero-fact">{{ icon('clock', 15) }} Ambil mulai 15 menit ke depan</span>
+      <span class="hero-fact">{{ icon('shield', 15) }} Stok terverifikasi otomatis</span>
+    </div>
+  </div>
+
+  <aside class="hero-preview" aria-label="Ringkasan alur pemesanan">
+    <div class="preview-head">
+      <span class="preview-label">Alur Pemesanan KantinOrder</span>
+      <span class="status-badge status-ready">Siap Dipakai</span>
+    </div>
+    <div class="preview-card">
+      <div class="preview-top">
+        <span class="preview-code">KO-XXXXXX</span>
+        <span class="status-badge status-preparing">Dipantau Real-Time</span>
+      </div>
+      <div class="preview-steps">
+        <div class="preview-step is-done">
+          <span class="preview-dot">1</span>
+          <span>Pilih menu &amp; tentukan jam ambil</span>
+        </div>
+        <div class="preview-step is-done">
+          <span class="preview-dot">2</span>
+          <span>Penjual konfirmasi &amp; siapkan pesanan</span>
+        </div>
+        <div class="preview-step is-done">
+          <span class="preview-dot">3</span>
+          <span>Tunjukkan kode pesanan &amp; langsung ambil</span>
+        </div>
+      </div>
+      <div class="preview-foot">
+        <span>Pembayaran di tempat saat ambil</span>
+        <strong>Tanpa biaya admin</strong>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section id="menu">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Katalog Kantin</p>
+      <h2>Menu tersedia hari ini</h2>
+    </div>
+    <span class="count-pill">{{ items|length }} menu aktif</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="pills" aria-label="Filter kategori menu">
+      <a class="pill {% if not active_category %}active{% endif %}" href="{{ url_for('index', q=search_query or None) }}#menu">Semua</a>
+      {% for cat in categories %}
+        <a class="pill {% if active_category == cat %}active{% endif %}" href="{{ url_for('index', category=cat, q=search_query or None) }}#menu">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <form class="search-form" method="get" action="{{ url_for('index') }}#menu">
+      {% if active_category %}
+        <input type="hidden" name="category" value="{{ active_category }}">
+      {% endif %}
+      <div class="input-icon-wrap">
+        {{ icon('search', 16) }}
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Cari nama atau deskripsi menu..." aria-label="Cari menu">
+      </div>
+      <button class="btn light" type="submit">Cari</button>
+    </form>
+  </div>
+
+  {% if items %}
+    <div class="menu-grid-cards">
+      {% for x in items %}
+        {% set in_cart = cart.get(x.id|string, 0)|int %}
+        <article class="product-card">
+          <div class="product-media">
+            <span class="product-cat-badge">{{ x.category }}</span>
+            {% if in_cart > 0 %}
+              <span class="in-cart-chip">Di keranjang: {{ in_cart }}</span>
+            {% endif %}
+            {{ food_art(menu_kind(x)) }}
+          </div>
+
+          <div class="product-body">
+            <div class="product-title-row">
+              <h3>{{ x.name }}</h3>
+              <span class="stock-badge {% if x.stock <= 5 %}low{% endif %}">Stok {{ x.stock }}</span>
+            </div>
+            <p class="product-desc">{{ x.description or 'Menu segar siap dipesan dari kantin.' }}</p>
+
+            <div class="product-footer">
+              <strong class="price-tag">{{ x.price|idr }}</strong>
+              <form class="add-form" method="post" action="{{ url_for('add', item_id=x.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+                <input class="add-qty" type="number" name="qty" min="1" max="{{ [20, x.stock]|min }}" value="1" aria-label="Jumlah {{ x.name }}">
+                <button class="btn sm" type="submit">
+                  {{ icon('plus', 14) }}
+                  <span>Tambah</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">{{ icon('search', 24) }}</div>
+      <h3>Menu tidak ditemukan</h3>
+      <p class="muted">Coba kata kunci lain atau tampilkan semua kategori untuk melihat pilihan yang tersedia.</p>
+      <a class="btn dark" href="{{ url_for('index') }}#menu">Reset filter</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

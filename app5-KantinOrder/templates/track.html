@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Lacak Pesanan | KantinOrder{% endblock %}
+{% block body %}
+<div class="track-card">
+  <div class="panel" style="padding: 28px;">
+    <p class="eyebrow">Cek Status Real-Time</p>
+    <h1 style="font-size: 28px; margin-bottom: 6px;">Lacak pesanan kamu</h1>
+    <p class="muted" style="margin: 0 0 20px;">Masukkan kode pesanan yang diterima saat checkout untuk melihat progres penyiapan.</p>
+
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field-group">
+        <label for="track-code">Kode pesanan</label>
+        <input class="field-control mono" id="track-code" name="code" value="{{ code }}" placeholder="KO-A1B2C3" autocomplete="off" style="text-transform: uppercase; font-size: 15px;" required>
+        <span class="field-hint">Format kode diawali <code>KO-</code> diikuti 6 karakter huruf/angka.</span>
+      </div>
+      <button class="btn lg btn-block" type="submit">
+        {{ icon('search', 16) }}
+        <span>Cek Status Pesanan</span>
+      </button>
+    </form>
+
+    {% if recent_orders %}
+      <div class="recent-codes">
+        <small class="muted">Pesanan terakhir di perangkat ini:</small>
+        <div class="recent-codes-list">
+          {% for rc in recent_orders %}
+            <a class="pill mono" href="{{ url_for('confirmation', code=rc) }}">{{ rc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

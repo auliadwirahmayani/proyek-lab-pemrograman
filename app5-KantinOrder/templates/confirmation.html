@@ -1,1 +1,151 @@
-{% extends 'base.html' %}{% block body %}<div class="empty"><div class="check">✓</div><p class="eyebrow">PESANAN TERCATAT</p><h1>Pesanan berhasil dibuat.</h1><p>Simpan nomor pesanan untuk ditunjukkan saat pengambilan.</p><h2 class="code">{{order.code}}</h2><div class="panel receipt"><div class="line"><span>Nama</span><b>{{order.customer}}</b></div><div class="line"><span>Waktu ambil</span><b>{{order.pickup}}</b></div><div class="line"><span>Status</span><b>{{order.status}}</b></div>{% for x in items %}<div class="line"><span>{{x.name}} × {{x.qty}}</span><b>{{x.subtotal|idr}}</b></div>{% endfor %}<h3>Total {{order.total|idr}}</h3></div><a class="btn dark" href="/">Kembali ke menu</a></div>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Pesanan {{ order.code }} | KantinOrder{% endblock %}
+{% block body %}
+<div class="ticket-wrap">
+  <div class="flow-bar" aria-label="Tahap pemesanan">
+    <span class="flow-item is-done"><span class="flow-num">&#10003;</span> Keranjang</span>
+    <span class="flow-sep" aria-hidden="true"></span>
+    <span class="flow-item is-done"><span class="flow-num">&#10003;</span> Jadwal &amp; Kontak</span>
+    <span class="flow-sep" aria-hidden="true"></span>
+    <span class="flow-item is-active"><span class="flow-num">3</span> Konfirmasi</span>
+  </div>
+
+  <div class="ticket-card">
+    <div class="ticket-hero">
+      <div class="ticket-icon {% if order.status == 'Ditolak' %}is-rejected{% endif %}">
+        {% if order.status == 'Ditolak' %}
+          {{ icon('x', 26) }}
+        {% else %}
+          {{ icon('check', 26) }}
+        {% endif %}
+      </div>
+      <p class="eyebrow">Tiket Pesanan</p>
+      <h1 style="margin-bottom: 8px;">
+        {% if order.status == 'Ditolak' %}
+          Pesanan ditolak penjual
+        {% elif order.status == 'Diterima' %}
+          Pesanan telah diterima
+        {% elif order.status == 'Sedang disiapkan' %}
+          Pesanan sedang disiapkan
+        {% elif order.status == 'Siap diambil' %}
+          Pesanan siap diambil
+        {% elif order.status == 'Selesai' %}
+          Pesanan telah selesai
+        {% else %}
+          Pesanan berhasil dibuat
+        {% endif %}
+      </h1>
+      <p class="muted" style="margin: 0;">Simpan kode ini untuk melacak status atau ditunjukkan saat pengambilan di kantin.</p>
+
+      <div class="code-copy-box">
+        <strong id="order-code">{{ order.code }}</strong>
+        <button class="btn light sm" type="button" id="copy-code-btn">
+          {{ icon('copy', 14) }}
+          <span>Salin</span>
+        </button>
+      </div>
+    </div>
+
+    {% if order.status != 'Ditolak' %}
+      {% set current_idx = steps.index(order.status) if order.status in steps else 0 %}
+      <div class="timeline-stepper" aria-label="Progres status pesanan">
+        {% for step in steps %}
+          {% set idx = loop.index0 %}
+          <div class="timeline-step {% if idx < current_idx %}done{% elif idx == current_idx %}current{% endif %}">
+            <span class="timeline-step-num">Tahap {{ loop.index }}</span>
+            {{ step }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="flash error" style="margin-top: 20px;">
+        <span class="flash-ico">{{ icon('alert', 18) }}</span>
+        <span>Pesanan ini telah ditolak oleh penjual dan stok menu telah dikembalikan secara otomatis.</span>
+      </div>
+    {% endif %}
+
+    <div style="margin-top: 20px;">
+      <div class="summary-row">
+        <span class="muted">Nama pemesan</span>
+        <strong>{{ order.customer }}</strong>
+      </div>
+      <div class="summary-row">
+        <span class="muted">Jadwal pengambilan</span>
+        <strong>{{ order.pickup }}</strong>
+      </div>
+      <div class="summary-row">
+        <span class="muted">Status terkini</span>
+        <span class="status-badge status-{{ status_badge(order.status) }}">{{ order.status }}</span>
+      </div>
+      {% if order.notes %}
+        <div class="summary-row">
+          <span class="muted">Catatan</span>
+          <strong>{{ order.notes }}</strong>
+        </div>
+      {% endif %}
+    </div>
+
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+      <h3 style="font-size: 15px; margin-bottom: 8px;">Rincian menu</h3>
+      {% for x in items %}
+        <div class="summary-row">
+          <span>{{ x.name }} &times; {{ x.qty }}</span>
+          <strong class="tabular">{{ x.subtotal|idr }}</strong>
+        </div>
+      {% endfor %}
+      <div class="summary-total">
+        <span>Total pembayaran</span>
+        <strong>{{ order.total|idr }}</strong>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+      <a class="btn dark" href="{{ url_for('index') }}">Kembali ke menu</a>
+      <a class="btn light" href="{{ url_for('confirmation', code=order.code) }}">
+        {{ icon('refresh', 15) }}
+        <span>Segarkan status</span>
+      </a>
+    </div>
+    {% if order.status not in ('Selesai', 'Ditolak') %}
+      <p class="muted" style="text-align: center; font-size: 12px; margin: 14px 0 0;">
+        Halaman ini memantau pembaruan status otomatis setiap 15 detik.
+      </p>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('copy-code-btn');
+  const codeEl = document.getElementById('order-code');
+  if (btn && codeEl && navigator.clipboard) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent.trim());
+        const label = btn.querySelector('span');
+        if (label) {
+          label.textContent = 'Tersalin';
+          setTimeout(() => { label.textContent = 'Salin'; }, 1800);
+        }
+      } catch (_) {}
+    });
+  }
+
+  const currentStatus = {{ order.status|tojson }};
+  if (currentStatus !== 'Selesai' && currentStatus !== 'Ditolak') {
+    const statusUrl = {{ url_for('order_status_api', code=order.code)|tojson }};
+    setInterval(async () => {
+      try {
+        const res = await fetch(statusUrl, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.status && data.status !== currentStatus) {
+          window.location.reload();
+        }
+      } catch (_) {}
+    }, 15000);
+  }
+})();
+</script>
+{% endblock %}

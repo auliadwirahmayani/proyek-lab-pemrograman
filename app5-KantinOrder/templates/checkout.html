@@ -1,1 +1,99 @@
-{% extends 'base.html' %}{% block body %}<h1>Atur pengambilan</h1><div class="two"><form method="post" class="panel form"><label>Nama pemesan<input name="customer" minlength="2" maxlength="80" required></label><label>Nomor WhatsApp / telepon<input name="contact" minlength="8" maxlength="20" required></label><label>Waktu pengambilan<input type="datetime-local" name="pickup" required></label><label>Catatan (opsional)<textarea name="notes" maxlength="300"></textarea></label><p class="notice">Pembayaran versi demo dilakukan langsung saat mengambil pesanan. Belum ada pembayaran online.</p><button class="btn dark">Buat pesanan</button></form><aside class="panel"><h3>Ringkasan</h3>{% for x,q,sub in rows %}<div class="line"><span>{{x.name}} × {{q}}</span><b>{{sub|idr}}</b></div>{% endfor %}<h3>Total {{total|idr}}</h3></aside></div>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block title %}Checkout | KantinOrder{% endblock %}
+{% block body %}
+<div class="flow-bar" aria-label="Tahap pemesanan">
+  <a class="flow-item is-done" href="{{ url_for('cart') }}"><span class="flow-num">&#10003;</span> Keranjang</a>
+  <span class="flow-sep" aria-hidden="true"></span>
+  <span class="flow-item is-active"><span class="flow-num">2</span> Jadwal &amp; Kontak</span>
+  <span class="flow-sep" aria-hidden="true"></span>
+  <span class="flow-item"><span class="flow-num">3</span> Konfirmasi</span>
+</div>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Jadwal Pengambilan</p>
+    <h1>Atur detail pemesan</h1>
+  </div>
+  <a class="btn light" href="{{ url_for('cart') }}">
+    {{ icon('arrow-left', 15) }}
+    <span>Kembali ke keranjang</span>
+  </a>
+</div>
+
+<div class="split-layout">
+  <form method="post" class="panel form-stack" id="checkout-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-grid-2">
+      <div class="field-group">
+        <label for="customer">Nama pemesan</label>
+        <input class="field-control" id="customer" name="customer" minlength="2" maxlength="80" value="{{ form_data.customer }}" placeholder="Contoh: Budi Santoso" required>
+      </div>
+
+      <div class="field-group">
+        <label for="contact">Nomor WhatsApp / telepon</label>
+        <input class="field-control" id="contact" name="contact" minlength="8" maxlength="20" value="{{ form_data.contact }}" placeholder="Contoh: 081234567890" required>
+        <span class="field-hint">8&ndash;15 digit angka untuk konfirmasi pengambilan.</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="pickup">Waktu pengambilan</label>
+      <input class="field-control" id="pickup" type="datetime-local" name="pickup" value="{{ form_data.pickup }}" min="{{ min_pickup }}" max="{{ max_pickup }}" required>
+      <div class="preset-chips" aria-label="Pilih cepat waktu ambil">
+        <button class="preset-chip" type="button" data-offset="20">+20 menit</button>
+        <button class="preset-chip" type="button" data-offset="30">+30 menit</button>
+        <button class="preset-chip" type="button" data-offset="60">+1 jam</button>
+        <button class="preset-chip" type="button" data-offset="120">+2 jam</button>
+      </div>
+      <span class="field-hint">Tersedia mulai 15 menit hingga 2 hari ke depan.</span>
+    </div>
+
+    <div class="field-group">
+      <label for="notes">Catatan untuk penjual (opsional)</label>
+      <textarea class="field-control" id="notes" name="notes" maxlength="300" placeholder="Contoh: Sambal dipisah, sedikit es">{{ form_data.notes }}</textarea>
+    </div>
+
+    <div class="notice-box">
+      {{ icon('shield', 18) }}
+      <span>Pembayaran versi demo dilakukan langsung di kantin saat pengambilan pesanan. Belum tersedia pembayaran online.</span>
+    </div>
+
+    <button class="btn lg btn-block" type="submit">
+      <span>Buat Pesanan Sekarang</span>
+      {{ icon('arrow-right', 16) }}
+    </button>
+  </form>
+
+  <aside class="panel sticky-summary">
+    <h3 style="margin-bottom: 14px;">Ringkasan pesanan</h3>
+    {% for x, q, sub in rows %}
+      <div class="summary-row">
+        <span>{{ x.name }} &times; {{ q }}</span>
+        <strong class="tabular">{{ sub|idr }}</strong>
+      </div>
+    {% endfor %}
+    <div class="summary-total">
+      <span>Total bayar di tempat</span>
+      <strong>{{ total|idr }}</strong>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const input = document.getElementById('pickup');
+  if (!input) return;
+  const pad = (n) => String(n).padStart(2, '0');
+  document.querySelectorAll('.preset-chip[data-offset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mins = Number(btn.dataset.offset || 30);
+      const d = new Date(Date.now() + mins * 60000);
+      const formatted = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      input.value = formatted;
+    });
+  });
+})();
+</script>
+{% endblock %}

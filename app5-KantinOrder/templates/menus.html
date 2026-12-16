@@ -1,1 +1,174 @@
-{% extends 'base.html' %}{% block body %}<div class="heading"><h1>Kelola menu</h1><a class="btn light" href="/admin">Dashboard</a></div><form method="post" class="panel form"><h3>Tambah menu</h3><label>Nama<input name="name" required></label><label>Kategori<input name="category" value="Makanan"></label><label>Deskripsi<input name="description"></label><label>Harga<input type="number" name="price" min="0" required></label><label>Stok<input type="number" name="stock" min="0" required></label><button class="btn dark">Tambah menu</button></form>{% for x in items %}<form method="post" action="/admin/menu/{{x.id}}" class="panel form menu-edit"><b>{{x.name}}</b><label>Nama<input name="name" value="{{x.name}}"></label><label>Kategori<input name="category" value="{{x.category}}"></label><label>Deskripsi<input name="description" value="{{x.description}}"></label><label>Harga<input type="number" name="price" value="{{x.price}}"></label><label>Stok<input type="number" name="stock" value="{{x.stock}}"></label><label><input type="checkbox" name="available" {% if x.available %}checked{% endif %}> Tampilkan di katalog</label><button class="btn">Simpan</button></form>{% endfor %}{% endblock %}
+{% extends '_seller_shell.html' %}
+{% from '_macros.html' import icon, food_art %}
+{% block title %}Kelola Menu | KantinOrder{% endblock %}
+{% block seller_body %}
+<div class="seller-topbar">
+  <div>
+    <p class="eyebrow">Inventaris Katalog</p>
+    <h1>Kelola menu kantin</h1>
+    <p class="muted" style="margin: 0;">Tambahkan menu baru, perbarui stok harian, atau atur visibilitas katalog pembeli.</p>
+  </div>
+  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+    <form class="search-form" method="get" action="{{ url_for('menus') }}">
+      <div class="input-icon-wrap">
+        {{ icon('search', 16) }}
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Cari nama atau kategori..." aria-label="Cari menu">
+      </div>
+      <button class="btn light" type="submit">Cari</button>
+    </form>
+    <a class="btn light" href="{{ url_for('admin') }}">
+      {{ icon('arrow-left', 15) }}
+      <span>Kembali ke Pesanan</span>
+    </a>
+  </div>
+</div>
+
+<div class="kpi-grid kpi-grid-3">
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Total menu</span> {{ icon('utensils', 16) }}</div>
+    <div class="kpi-value">{{ total_menu_count }}</div>
+    <div class="kpi-sub">Terdaftar di sistem</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Tampil di katalog</span> {{ icon('check-circle', 16) }}</div>
+    <div class="kpi-value">{{ active_menu_count }}</div>
+    <div class="kpi-sub">Aktif dan stok tersedia</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span>Stok menipis (&le; 5)</span> {{ icon('alert', 16) }}</div>
+    <div class="kpi-value">{{ low_stock_count }}</div>
+    <div class="kpi-sub">Perlu restok segera</div>
+  </div>
+</div>
+
+<div class="menu-admin-layout">
+  <form method="post" class="panel form-stack sticky-summary">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h3 style="margin: 0;">Tambah menu baru</h3>
+    <div class="field-group">
+      <label for="new-name">Nama menu</label>
+      <input class="field-control" id="new-name" name="name" minlength="2" maxlength="80" placeholder="Contoh: Nasi Goreng Spesial" required>
+    </div>
+    <div class="field-group">
+      <label for="new-cat">Kategori</label>
+      <input class="field-control" id="new-cat" name="category" list="menu-categories" value="Makanan" maxlength="30" required>
+      <datalist id="menu-categories">
+        {% for cat in categories %}
+          <option value="{{ cat }}">
+        {% endfor %}
+      </datalist>
+    </div>
+    <div class="field-group">
+      <label for="new-desc">Deskripsi singkat</label>
+      <input class="field-control" id="new-desc" name="description" maxlength="200" placeholder="Komposisi atau detail porsi">
+    </div>
+    <div class="form-grid-2">
+      <div class="field-group">
+        <label for="new-price">Harga (Rp)</label>
+        <input class="field-control" id="new-price" type="number" name="price" min="0" max="10000000" required>
+      </div>
+      <div class="field-group">
+        <label for="new-stock">Stok awal</label>
+        <input class="field-control" id="new-stock" type="number" name="stock" min="0" max="10000" required>
+      </div>
+    </div>
+    <button class="btn btn-block" type="submit">
+      {{ icon('plus', 15) }}
+      <span>Tambah Menu</span>
+    </button>
+  </form>
+
+  <div class="inventory-list">
+    {% for x in items %}
+      <article class="inventory-card">
+        <div class="inventory-top">
+          <div class="inventory-title">
+            <div class="inventory-thumb">{{ food_art(menu_kind(x)) }}</div>
+            <div>
+              <strong style="font-size: 16px;">{{ x.name }}</strong>
+              <div class="inventory-meta">
+                <span>{{ x.category }}</span>
+                <span>&middot;</span>
+                <strong class="tabular" style="color: var(--ink);">{{ x.price|idr }}</strong>
+                <span>&middot;</span>
+                <span class="stock-badge {% if x.stock <= 5 %}low{% endif %}">Stok {{ x.stock }}</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="status-badge {% if x.available and x.stock > 0 %}status-ready{% elif not x.available %}status-done{% else %}status-rejected{% endif %}">
+            {% if x.available and x.stock > 0 %}Aktif{% elif not x.available %}Disembunyikan{% else %}Stok habis{% endif %}
+          </span>
+        </div>
+
+        {% if x.description %}
+          <p class="muted" style="font-size: 13px; margin: 10px 0 0;">{{ x.description }}</p>
+        {% endif %}
+
+        <details class="edit-drawer">
+          <summary>
+            {{ icon('edit', 14) }}
+            <span>Edit detail, harga, atau stok</span>
+          </summary>
+
+          <div class="edit-drawer-body">
+            <form method="post" action="{{ url_for('update_menu', item_id=x.id) }}" class="form-stack">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>Nama</label>
+                  <input class="field-control" name="name" value="{{ x.name }}" minlength="2" maxlength="80" required>
+                </div>
+                <div class="field-group">
+                  <label>Kategori</label>
+                  <input class="field-control" name="category" list="menu-categories" value="{{ x.category }}" maxlength="30" required>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Deskripsi</label>
+                <input class="field-control" name="description" value="{{ x.description }}" maxlength="200">
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label>Harga (Rp)</label>
+                  <input class="field-control" type="number" name="price" value="{{ x.price }}" min="0" max="10000000" required>
+                </div>
+                <div class="field-group">
+                  <label>Stok</label>
+                  <input class="field-control" type="number" name="stock" value="{{ x.stock }}" min="0" max="10000" required>
+                </div>
+              </div>
+
+              <label class="check-label">
+                <input type="checkbox" name="available" {% if x.available %}checked{% endif %}>
+                <span>Tampilkan di katalog pembeli</span>
+              </label>
+
+              <div class="drawer-action-row">
+                <button class="btn sm" type="submit">Simpan perubahan</button>
+                <button class="btn danger sm" type="submit" form="delete-menu-{{ x.id }}" onclick="return confirm({{ ('Hapus menu ' ~ x.name ~ '?')|tojson }});">
+                  {{ icon('trash', 14) }}
+                  <span>Hapus menu</span>
+                </button>
+              </div>
+            </form>
+
+            <form id="delete-menu-{{ x.id }}" method="post" action="{{ url_for('delete_menu', item_id=x.id) }}" style="display: none;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            </form>
+          </div>
+        </details>
+      </article>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">{{ icon('utensils', 24) }}</div>
+        <h3>Menu tidak ditemukan</h3>
+        <p class="muted">Tidak ada menu yang cocok dengan pencarian Anda, atau belum ada menu ditambahkan.</p>
+        {% if search_query %}
+          <a class="btn dark" href="{{ url_for('menus') }}">Tampilkan semua menu</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
