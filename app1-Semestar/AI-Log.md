@@ -1,4 +1,4 @@
-# AI Log — Semestar (dulu Studora)
+# AI Log — Semestar
 
 Versi ringkas. Catatan lengkap per milestone (semua prompt, bukti uji, dan kendala) ada di [docs/AI-Log-lengkap.md](docs/AI-Log-lengkap.md). Entri lama tetap menulis nama lama (Studora, app1-Studora) karena itu catatan sejarah.
 
