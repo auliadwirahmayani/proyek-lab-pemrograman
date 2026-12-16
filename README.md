@@ -1,4 +1,5 @@
-# Kelompok 6 – Lab Pemrograman
+# Kelompok 6
+# Lab Pemrograman
 
 Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 list ide proyek 
 
