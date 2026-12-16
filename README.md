@@ -4,11 +4,11 @@ Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 lis
 
 ## Daftar Proyek
 
-### 1. Studora
+### 1. Semestar
 
 **Pengembang:** Mayra Nabila Kinasih
 
-Studora merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
+Semestar merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
 
 ### 2. StudySpot
 
