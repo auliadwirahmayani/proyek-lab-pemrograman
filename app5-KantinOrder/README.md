@@ -20,11 +20,13 @@ Dosen, penguji, dan pengguna dapat membuka website langsung melalui browser desk
 
 > **Catatan pengujian:** Menu awal merupakan data simulasi/demo, bukan bukti kerja sama dengan kantin sungguhan. Pesanan percobaan bukan transaksi riil. Untuk uji operasional, penjual perlu memasukkan menu, harga, dan stok kantin sebenarnya.
 
-## Dashboard Penjual
+**Akses Dashboard Penjual**
 
-Dashboard penjual: https://kantinorder-zeta.vercel.app/login
+Login: https://kantinorder-zeta.vercel.app/login
 
-Dashboard digunakan untuk melihat pesanan, memperbarui status, serta mengelola menu, harga, kategori, dan stok. Akses memerlukan akun yang dikelola pemilik aplikasi. **Kredensial administrator tidak dicantumkan dalam README publik.** Untuk demonstrasi akademik, mintalah akun demo terpisah kepada pengelola proyek. Jangan membagikan password administrator produksi.
+Dashboard penjual digunakan untuk mengelola pesanan, memperbarui status pesanan, serta mengelola menu, harga, kategori, dan stok.
+
+Akun demonstrasi tersedia melalui pengelola proyek untuk keperluan pengujian akademik. Kredensial diberikan secara terbatas dan tidak dipublikasikan dalam repository.
 
 ## Fitur Utama
 
