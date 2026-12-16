@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import places from './data/places.json'
+import Explore from './pages/Explore.jsx'
 
 const categories = ['Cafe', 'Coworking', 'Library', 'Book cafe', 'Public space']
 
@@ -14,7 +15,11 @@ function ArrowIcon() {
 function readRoute() {
   const hash = window.location.hash
   const detail = hash.match(/^#\/places\/(SPT\d+)$/)
-  return detail ? { page: 'detail', id: detail[1] } : { page: 'home' }
+  if (detail) return { page: 'detail', id: detail[1] }
+  if (hash === '#/explore') return { page: 'explore' }
+  const homeSection = hash.match(/^#\/home\/(cerita|area)$/)
+  if (homeSection) return { page: 'home', section: homeSection[1] }
+  return { page: 'home' }
 }
 
 function PlaceCard({ place, index }) {
@@ -64,19 +69,21 @@ function SearchForm({ value, onChange, onSubmit, compact = false }) {
   )
 }
 
-function SiteHeader() {
+function SiteHeader({ route }) {
+  const onSubpage = route.page !== 'home'
+  const homePath = (section) => onSubpage ? `#/home/${section}` : `#${section}`
   return (
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label="StudySpot beranda">
+      <a className="wordmark" href={onSubpage ? '#/home' : '#top'} aria-label="StudySpot beranda">
         <span className="wordmark__mark">✳</span>
         <span>Study<span>Spot</span></span>
       </a>
       <nav className="main-nav" aria-label="Navigasi utama">
-        <a href="#jelajahi">Jelajahi</a>
-        <a href="#cerita">Cerita kami</a>
-        <a href="#area">Area</a>
+        <a href="#/explore">Jelajahi</a>
+        <a href={homePath('cerita')}>Cerita kami</a>
+        <a href={homePath('area')}>Area</a>
       </nav>
-      <a className="header-link" href="#jelajahi">Lihat tempat <ArrowIcon /></a>
+      <a className="header-link" href="#/explore">Lihat tempat <ArrowIcon /></a>
     </header>
   )
 }
@@ -98,8 +105,13 @@ function App() {
 
   useEffect(() => {
     const updateRoute = () => {
-      setRoute(readRoute())
-      window.scrollTo(0, 0)
+      const nextRoute = readRoute()
+      setRoute(nextRoute)
+      requestAnimationFrame(() => {
+        const target = nextRoute.section ? document.getElementById(nextRoute.section) : null
+        if (target) target.scrollIntoView()
+        else window.scrollTo(0, 0)
+      })
     }
     window.addEventListener('hashchange', updateRoute)
     return () => window.removeEventListener('hashchange', updateRoute)
@@ -122,15 +134,15 @@ function App() {
   function submitSearch(event) {
     event.preventDefault()
     setSubmittedQuery(query)
-    window.location.hash = 'jelajahi'
+    window.location.hash = '/explore'
   }
 
   return (
     <div className="site-shell" id="top">
-      <SiteHeader />
+      <SiteHeader route={route} />
       {selectedPlace ? (
         <main className="detail-page">
-          <a className="back-link" href="#jelajahi">← Kembali ke jelajah</a>
+          <a className="back-link" href="#/explore">← Kembali ke jelajah</a>
           <div className="detail-page__layout">
             <div className="detail-page__visual">
               {selectedPlace.photo ? (
@@ -163,6 +175,8 @@ function App() {
             </div>
           </div>
         </main>
+      ) : route.page === 'explore' ? (
+        <Explore query={query} setQuery={setQuery} />
       ) : (
         <main>
           <section className="hero" aria-labelledby="hero-title">
@@ -174,7 +188,7 @@ function App() {
                 sesi fokusmu di seluruh Semarang.
               </p>
               <SearchForm value={query} onChange={setQuery} onSubmit={submitSearch} />
-              <a className="hero__explore-link" href="#jelajahi">atau langsung jelajahi tempat <ArrowIcon /></a>
+              <a className="hero__explore-link" href="#/explore">atau langsung jelajahi tempat <ArrowIcon /></a>
               <p className="hero__aside">Dibuat dengan rasa ingin tahu<br />dari Semarang, untuk Semarang.</p>
             </div>
             <div className="hero__visual" aria-label="Ilustrasi suasana ruang belajar, bukan foto lokasi tertentu">
@@ -265,7 +279,7 @@ function App() {
             <p className="section-kicker">05 / mulai dari sini</p>
             <h2>Petualanganmu<br /><em>dimulai di sini.</em></h2>
             <p>Temukan sudut Semarang yang pas untuk ceritamu berikutnya.</p>
-            <a className="button button--cream" href="#jelajahi">Jelajahi tempat <ArrowIcon /></a>
+              <a className="button button--cream" href="#/explore">Jelajahi tempat <ArrowIcon /></a>
           </section>
         </main>
       )}
