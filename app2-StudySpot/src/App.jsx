@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import places from './data/places.json'
 import Explore from './pages/Explore.jsx'
+import PlaceDetail, { PlaceNotFound } from './pages/PlaceDetail.jsx'
 
 const categories = ['Cafe', 'Coworking', 'Library', 'Book cafe', 'Public space']
 
@@ -14,7 +15,7 @@ function ArrowIcon() {
 
 function readRoute() {
   const hash = window.location.hash
-  const detail = hash.match(/^#\/places\/(SPT\d+)$/)
+  const detail = hash.match(/^#\/places\/([^/]+)$/)
   if (detail) return { page: 'detail', id: detail[1] }
   if (hash === '#/explore') return { page: 'explore' }
   const homeSection = hash.match(/^#\/home\/(cerita|area)$/)
@@ -34,7 +35,7 @@ function PlaceCard({ place, index }) {
             <span className="visual-fallback__label">ruang untuk jeda</span>
           </span>
         )}
-        <span className="image-tag">foto tempat segera hadir</span>
+        <span className="image-tag">{place.photo ? `Foto: ${place.photoCredit || 'sumber'}` : 'foto tempat segera hadir'}</span>
       </div>
       <div className="place-card__body">
         <div>
@@ -140,41 +141,10 @@ function App() {
   return (
     <div className="site-shell" id="top">
       <SiteHeader route={route} />
-      {selectedPlace ? (
-        <main className="detail-page">
-          <a className="back-link" href="#/explore">← Kembali ke jelajah</a>
-          <div className="detail-page__layout">
-            <div className="detail-page__visual">
-              {selectedPlace.photo ? (
-                <img src={selectedPlace.photo} alt="" />
-              ) : (
-                <span className="visual-fallback" aria-hidden="true">
-                  <span className="visual-fallback__sun">☼</span>
-                  <span className="visual-fallback__label">foto tempat belum tersedia</span>
-                </span>
-              )}
-            </div>
-            <div className="detail-page__copy">
-              <p className="section-kicker">{selectedPlace.category} / {selectedPlace.district}</p>
-              <h1>{selectedPlace.name}</h1>
-              <p className="detail-page__address">{selectedPlace.address}</p>
-              <dl className="place-facts">
-                <div><dt>Jam</dt><dd>{selectedPlace.hours}</dd></div>
-                <div><dt>Kisaran harga</dt><dd>{selectedPlace.priceRange}</dd></div>
-                <div><dt>Wi-Fi</dt><dd>{selectedPlace.wifi}</dd></div>
-                <div><dt>Stopkontak</dt><dd>{selectedPlace.powerOutlets}</dd></div>
-              </dl>
-              <p className="verification-note">{selectedPlace.verification.status}. {selectedPlace.verification.note}</p>
-              <h2 className="sources-title">Sumber informasi</h2>
-              <ul className="source-list">
-                {selectedPlace.sources.map((source) => (
-                  <li key={source.name}><a href={source.url} target="_blank" rel="noreferrer">{source.name} ↗</a></li>
-                ))}
-              </ul>
-              <a className="button button--sage" href="#jelajahi">Jelajahi tempat lain <ArrowIcon /></a>
-            </div>
-          </div>
-        </main>
+      {route.page === 'detail' ? (
+        selectedPlace
+          ? <PlaceDetail place={selectedPlace} places={places} />
+          : <PlaceNotFound />
       ) : route.page === 'explore' ? (
         <Explore query={query} setQuery={setQuery} />
       ) : (

@@ -1,7 +1,7 @@
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 
-function isVerifiedCoordinate(coordinates) {
+export function isVerifiedCoordinate(coordinates) {
   return Array.isArray(coordinates)
     && coordinates.length === 2
     && Number.isFinite(coordinates[0])
@@ -21,7 +21,7 @@ function PlaceMap({ places }) {
         <span className="map-empty__mark" aria-hidden="true">⌖</span>
         <h2>Belum ada titik di peta.</h2>
         <p>
-          Lokasi pada peta akan tersedia setelah koordinat tempat diverifikasi.
+          Peta lokasi akan tersedia setelah koordinat diverifikasi.
           Sementara ini, kamu tetap bisa melihat semua tempat dalam tampilan List.
         </p>
       </div>
@@ -31,7 +31,9 @@ function PlaceMap({ places }) {
   return (
     <div className="place-map" aria-label="Peta tempat belajar di Semarang">
       <MapContainer
-        bounds={mappedPlaces.map((place) => place.coordinates)}
+        {...(mappedPlaces.length === 1
+          ? { center: mappedPlaces[0].coordinates, zoom: 15 }
+          : { bounds: mappedPlaces.map((place) => place.coordinates) })}
         scrollWheelZoom={false}
         className="place-map__canvas"
       >

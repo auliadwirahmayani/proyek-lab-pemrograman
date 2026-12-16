@@ -12,7 +12,8 @@
     "coordinates": null,
     "rating": null,
     "reviewCount": null,
-    "photo": null,
+    "photo": "https://cdn.sejutacita.id/dealls-blog-cms/Makabana_All_Day_Cafe_02c077478e.webp",
+    "photoCredit": "Dealls",
     "sources": [
       {
         "name": "Dealls",
@@ -45,7 +46,8 @@
     "coordinates": null,
     "rating": null,
     "reviewCount": null,
-    "photo": null,
+    "photo": "https://cdn.sejutacita.id/dealls-blog-cms/Kopi_Kemenangan_fcb05e62d4.webp",
+    "photoCredit": "Dealls",
     "sources": [
       {
         "name": "Dealls",
@@ -78,7 +80,8 @@
     "coordinates": null,
     "rating": null,
     "reviewCount": null,
-    "photo": null,
+    "photo": "https://cdn.sejutacita.id/dealls-blog-cms/Antarakata_Coffee_2acba293ed.webp",
+    "photoCredit": "Dealls",
     "sources": [
       {
         "name": "Dealls",

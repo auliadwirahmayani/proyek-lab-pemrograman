@@ -48,7 +48,9 @@ function PlaceCard({ place }) {
             <span className="visual-fallback__label">ruang untuk jeda</span>
           </span>
         )}
-        {!place.photo && <span className="image-tag">foto tempat belum tersedia</span>}
+        <span className="image-tag">
+          {place.photo ? `Foto: ${place.photoCredit || 'sumber'}` : 'foto tempat belum tersedia'}
+        </span>
       </div>
       <div className="explore-card__body">
         <p className="place-card__note">{place.category} <span>·</span> {place.district}</p>
