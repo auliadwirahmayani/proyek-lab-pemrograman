@@ -1,14 +1,14 @@
-# Kelompok 6 – Lab Pemrograman
+# Kelompok 6 - Lab. Pemrograman
 
 Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 list ide proyek 
 
 ## Daftar Proyek
 
-### 1. Studora
+### 1. Semestar
 
 **Pengembang:** Mayra Nabila Kinasih
 
-Studora merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
+Semestar merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
 
 ### 2. StudySpot
 
@@ -26,7 +26,7 @@ BukuBalik merupakan platform jual beli dan pertukaran buku bekas, terutama buku 
 
 **Pengembang:** Muhammad Afandi Hilmi Nurudin
 
-MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga.
+MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga.  
 
 ### 5. KantinOrder
 
