@@ -4,11 +4,11 @@ Repositori ini berisi lima proyek pengembangan website yang terpilih dari 30 lis
 
 ## Daftar Proyek
 
-### 1. MakanApaHariIni
+### 1. Semestar
 
-**Pengembang:** Muhammad Afandi Hilmi Nurudin
+**Pengembang:** Mayra Nabila Kinasih
 
-MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga. 
+Semestar merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
 
 ### 2. StudySpot
 
@@ -22,11 +22,11 @@ StudySpot merupakan platform informasi dan ulasan tempat belajar, seperti kafe, 
 
 BukuBalik merupakan platform jual beli dan pertukaran buku bekas, terutama buku kuliah dan buku referensi mahasiswa. Platform ini bertujuan mempermudah mahasiswa mendapatkan buku yang dibutuhkan dengan memanfaatkan buku yang sudah tidak digunakan.
 
-### 4. Semestar
+### 4. MakanApaHariIni
 
-**Pengembang:** Mayra Nabila Kinasih
+**Pengembang:** Muhammad Afandi Hilmi Nurudin
 
-Semestar merupakan platform penjualan template spreadsheet digital yang membantu pelajar dan mahasiswa dalam mengelola tugas akademik, aktivitas sehari-hari, keuangan, serta produktivitas secara lebih praktis dan terorganisir.
+MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga.  
 
 ### 5. KantinOrder
 
