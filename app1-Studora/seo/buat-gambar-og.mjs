@@ -103,7 +103,7 @@ p { font-size: 30px; color: #dce3ff; margin-top: 20px; max-width: 820px; }
   <p>Template spreadsheet untuk tugas, nilai, dan uang saku mahasiswa.</p>
   <div class="bawah"><span class="chip">${rupiah(15000)} · Bayar QRIS · Tanpa akun</span></div>
 </div>
-<div style="margin-top:28px" class="alamat">semestar.pages.dev</div>
+<div style="margin-top:28px" class="alamat">semestar.site</div>
 </body></html>`;
 }
 
@@ -128,7 +128,7 @@ p { font-size: 30px; line-height: 1.3; color: #dce3ff; margin-top: 18px; }
     <p>${aman(p.ringkas)}</p>
     <div class="harga"><span class="chip">${rupiah(p.harga)} · Bayar QRIS</span></div>
   </div>
-  <div class="alamat" style="margin-top:28px">semestar.pages.dev</div>
+  <div class="alamat" style="margin-top:28px">semestar.site</div>
 </div>
 <div class="kanan"><div class="kartu"><img src="${foto}" alt=""></div></div>
 </body></html>`;

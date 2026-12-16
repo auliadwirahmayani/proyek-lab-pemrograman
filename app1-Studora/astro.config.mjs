@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 // Bagian server (API) ada di folder functions/ (Cloudflare Pages Functions).
 export default defineConfig({
   // Alamat situs, dipakai untuk tautan kanonik dan meta Open Graph (SEO).
-  site: "https://semestar.pages.dev",
+  site: "https://semestar.site",
   output: "static",
   // Milestone 14: semua CSS dan skrip menjadi file sendiri di /_astro/, tidak
   // ditempel di dalam HTML. Dengan begitu aturan keamanan CSP di

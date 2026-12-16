@@ -184,3 +184,16 @@ Di laptop (`npm run build`, `wrangler pages dev --port 8790 --binding EMAIL_PROV
 Belum diuji (menunggu Live Access Sumopod, belum diajukan): kunci Live dan
 satu pembelian nyata sampai file terunduh. Langkahnya di
 `docs/sumopod-notes.md` bagian "Pindah ke Live".
+
+### Domain semestar.site (16 Desember 2026, laptop)
+
+Server laptop yang sama, dengan header `Host` diganti untuk meniru alamat online:
+
+| Uji | Hasil |
+|---|---|
+| `Host: semestar.pages.dev`, `GET /template/taskflow/?a=1` | LULUS: 301 ke `https://semestar.site/template/taskflow/?a=1` |
+| `Host: www.semestar.site`, jalur sama | LULUS: 301 ke `https://semestar.site/template/taskflow/?a=1` |
+| `Host: semestar.site` dan `Host: abc123.semestar.pages.dev` (pratinjau) | LULUS: 200, tidak dialihkan |
+| `Host: semestar.pages.dev`, `GET /api/health` dan `POST /api/webhooks/sumopod` | LULUS: tidak dialihkan (200; webhook dijawab server, 503 karena penyedia tiruan menolak hostname bukan laptop, sesuai aturan gagal-tertutup) |
+| Sitemap, canonical, og:image | LULUS: semuanya `https://semestar.site/...`; gambar Open Graph dibuat ulang bertuliskan semestar.site |
+| `npm run uji:webhook` | LULUS: 26 lulus, 0 gagal |

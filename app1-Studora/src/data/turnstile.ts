@@ -9,14 +9,14 @@
 //
 // Kunci mana yang dipakai ditentukan saat build:
 // - npm run build        → kunci uji (untuk wrangler pages dev di laptop,
-//                          karena kunci asli hanya berlaku di semestar.pages.dev).
+//                          karena kunci asli hanya berlaku di hostname online).
 // - npm run build:online → kunci asli (dipakai npm run deploy).
 // - PUBLIC_TURNSTILE_SITE_KEY, bila diisi, mengalahkan keduanya.
 
 /** Kunci situs uji resmi Cloudflare: selalu lolos, bertuliskan "Hanya untuk pengujian". */
 export const KUNCI_SITUS_UJI = "1x00000000000000000000AA";
 
-/** Kunci situs asli widget "Semestar" (hostname semestar.pages.dev). */
+/** Kunci situs asli widget "Semestar" (hostname semestar.site, www.semestar.site, semestar.pages.dev). */
 export const KUNCI_SITUS_ASLI = "0x4AAAAAAGwmFQjeqAoDmnLZ";
 
 function pilihKunci(): string {

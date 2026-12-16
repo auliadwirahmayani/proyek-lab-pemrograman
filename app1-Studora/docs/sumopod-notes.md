@@ -104,7 +104,7 @@ Webhook disetel di project **Semestar** (Managed Payment → Settings → Webhoo
 
 ## Pindah ke Live (Milestone 15)
 
-**Status 15 Desember 2026: Live Access BELUM diajukan.** Situs online masih memakai Sumopod sandbox (halaman bayar bertuliskan "Test Mode", tidak ada uang sungguhan). Pengajuan KYC dilakukan pemilik sendiri (lihat "Verifikasi Live (KYC)"); link website yang diisi: `https://semestar.pages.dev`.
+**Status 16 Desember 2026: KYC pertama DITOLAK**, alasan dari Sumopod: "Wajib menggunakan custom domain" (link `semestar.pages.dev` tidak diterima). Ini syarat yang tidak tertulis di dokumentasi. Pemilik membeli domain `semestar.site` (Hostinger) dan akan mengajukan ulang (Resubmit KYC) dengan link `https://semestar.site` setelah domain aktif. Situs online masih memakai Sumopod sandbox ("Test Mode").
 
 Ibarat pindah dari kasir latihan ke kasir sungguhan: mesinnya sama, tetapi kunci laci, alamat bank, dan nomor rekeningnya baru. Sandbox dan Live dikonfigurasi terpisah, jadi SEMUA nilai di bawah harus diganti, tidak ada yang terbawa dari sandbox. Kodenya tidak perlu diubah.
 
@@ -112,8 +112,8 @@ Langkah setelah Live Access disetujui (pemilik yang mengisi dan memasang rahasia
 
 1. Dashboard Sumopod, mode **Live**: salin alamat API Live dari Quick Start (alamat Live tidak bisa dibaca dari dokumentasi saat M15; jangan menebak dari alamat sandbox). Ganti `SUMOPOD_API_BASE` di `wrangler.toml` (bukan rahasia).
 2. Kunci API **Live**: `npx wrangler pages secret put SUMOPOD_API_KEY --project-name semestar` (menimpa kunci sandbox online). `.dev.vars` di laptop TETAP kunci sandbox, supaya uji laptop tidak membuat transaksi sungguhan.
-3. Webhook **Live**: isi alamat `https://semestar.pages.dev/api/webhooks/sumopod` di Settings → Webhook mode Live, lalu salin token `whtok_...` Live dan pasang `npx wrangler pages secret put SUMOPOD_WEBHOOK_TOKEN --project-name semestar`.
-4. Alamat kembali (redirect) default mode Live: `https://semestar.pages.dev/pesanan/` (kode juga mengirim alamat kembali per pesanan).
+3. Webhook **Live**: isi alamat `https://semestar.site/api/webhooks/sumopod` di Settings → Webhook mode Live, lalu salin token `whtok_...` Live dan pasang `npx wrangler pages secret put SUMOPOD_WEBHOOK_TOKEN --project-name semestar`.
+4. Alamat kembali (redirect) default mode Live: `https://semestar.site/pesanan/` (kode juga mengirim alamat kembali per pesanan).
 5. Putuskan opsi "Charge fee to customer" mode Live (biaya QRIS 0,7% + Rp 300; tanpa opsi ini Rp 15.000 menjadi sekitar Rp 14.595 bersih).
 6. `npm run deploy` (secret baru baru dipakai setelah deploy), lalu cek halaman bayar TIDAK lagi bertuliskan "Test Mode".
 7. Satu transaksi nyata Rp 15.000 oleh pemilik sendiri sampai file terunduh; catat nomor pesanan, status `paid`, email, dan unduhan di AI-Log dan `docs/testing.md`.

@@ -9,4 +9,4 @@ Disallow: /checkout/
 Disallow: /keranjang/
 Disallow: /cek-pesanan
 
-Sitemap: https://semestar.pages.dev/sitemap.xml
+Sitemap: https://semestar.site/sitemap.xml

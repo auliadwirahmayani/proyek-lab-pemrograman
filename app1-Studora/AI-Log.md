@@ -221,3 +221,15 @@
 - Keputusan teknis: (1) Tetap semestar.pages.dev (poin 18). (2) Sitemap dari products.json, gambar Open Graph PNG dari skrip (poin 19). (3) CSP tidak diubah karena gambar dari situs sendiri.
 - Diperiksa manual: ya. AI melihat sendiri keempat gambar Open Graph dan isi sitemap/robots di server laptop.
 - Deploy (atas persetujuan pemilik, "Ya, lanjut"): commit e776053 di-push ke main; npm run deploy (https://fead793e.semestar.pages.dev). Cek https://semestar.pages.dev: beranda, /robots.txt (text/plain), /sitemap.xml (application/xml, 6 alamat), /og/semestar.png dan /og/gradeflow.png (image/png) menjawab 200; /template/taskflow/ memakai og:image https://semestar.pages.dev/og/taskflow.png dan twitter:card summary_large_image; checkout tetap memakai kunci Turnstile asli; header CSP tetap ada. Pembayaran online masih Sumopod sandbox (Live Access belum diajukan).
+
+## Milestone 15 (lanjutan) — Domain semestar.site (16 Desember 2026)
+- AI/harness: Claude Code (aplikasi desktop), model Claude Opus 5.5.
+- Tujuan penggunaan AI: menyiapkan website untuk domain sendiri setelah KYC Live Sumopod ditolak, dan memandu pemilik menyambungkan domain.
+- Prompt penting: pemilik mengirim tangkapan layar dashboard Sumopod "KYC Rejected — Reason: Wajib menggunakan custom domain" dan menulis "aku udah beli domain di hostinger. semestar.site". Jawaban pemilik atas dua pertanyaan pilihan: "Pindah DNS ke Cloudflare" dan alamat lama "Dialihkan ke semestar.site".
+- File dibuat/diubah: functions/_middleware.ts (baru), astro.config.mjs, wrangler.toml (ALAMAT_SITUS), public/robots.txt, src/pages/sitemap.xml.ts, src/data/turnstile.ts (komentar), seo/buat-gambar-og.mjs, public/og/*.png (dibuat ulang), README.md, docs/keputusan-teknis.md (poin 18 dicoret, poin 20), docs/sumopod-notes.md, docs/testing.md, AI-Log.md.
+- Hasil: alamat resmi website menjadi https://semestar.site (canonical, Open Graph, sitemap, robots.txt, gambar pratinjau, alamat kembali Sumopod saat uji laptop). Halaman di semestar.pages.dev dan www.semestar.site dialihkan 301 ke semestar.site dengan jalur yang sama; /api/* (webhook) tidak dialihkan.
+- Status Live Access: KYC pertama DITOLAK ("Wajib menggunakan custom domain"); syarat ini tidak tertulis di dokumentasi Sumopod. Akan diajukan ulang oleh pemilik dengan https://semestar.site setelah domain aktif. Transaksi nyata belum dilakukan.
+- Bukti uji: di laptop (port 8790) dengan header Host tiruan: pages.dev dan www → 301 ke semestar.site; semestar.site dan alamat pratinjau → 200; /api/* tidak dialihkan. npm run uji:webhook 26 lulus, 0 gagal; build, lint, tsc functions, format:check, cek:rahasia lolos. Rincian di docs/testing.md bagian 6.
+- Kendala dan solusi: alamat tanpa www (semestar.site) tidak bisa disambungkan ke Cloudflare Pages dengan CNAME biasa di DNS Hostinger, jadi DNS dipindah ke Cloudflare (domain tetap terdaftar di Hostinger).
+- Keputusan teknis: keputusan-teknis poin 20 (domain, pengalihan lewat Functions, Turnstile hostname).
+- Diperiksa manual: ya. AI menguji pengalihan di laptop dan melihat ulang gambar Open Graph baru.

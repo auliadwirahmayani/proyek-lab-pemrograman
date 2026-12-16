@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { produk } from "../data/produk";
 
-// Peta situs untuk mesin pencari (Milestone 15): https://semestar.pages.dev/sitemap.xml
+// Peta situs untuk mesin pencari (Milestone 15): https://semestar.site/sitemap.xml
 //
 // Ibarat daftar isi buku yang diberikan ke Google: halaman mana saja yang
 // boleh dan perlu dicari orang. Dibuat otomatis saat build, jadi produk baru
