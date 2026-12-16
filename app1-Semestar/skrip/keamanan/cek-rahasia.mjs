@@ -4,7 +4,7 @@
 //
 // Repo kelompok ini PUBLIK. Rahasia yang pernah ter-commit tetap bisa dibaca
 // siapa pun di riwayat git, walaupun file-nya sudah dihapus. Jadi skrip ini
-// memeriksa dua tempat, khusus folder app1-Studora:
+// memeriksa dua tempat, khusus folder app1 (app1-Semestar, dulu app1-Studora):
 //   1. File sekarang (yang dilacak git dan yang baru, kecuali yang di-.gitignore).
 //   2. SELURUH riwayat git (setiap perubahan di setiap commit, semua branch).
 //
@@ -26,7 +26,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 /** Pola kunci yang dikenal. Contoh yang memang publik ada di IZIN_NILAI. */
 const POLA = [
@@ -50,7 +50,7 @@ const IZIN_NILAI = new Set([
   // Token webhook tiruan untuk uji di laptop (functions/lib/payments/mock.ts);
   // hanya diterima di localhost/127.0.0.1.
   "whtok_tiruan_semestar_lokal",
-  // Token PALSU di keamanan/uji-webhook.mjs untuk menguji webhook palsu ditolak.
+  // Token PALSU di skrip/keamanan/uji-webhook.mjs untuk menguji webhook palsu ditolak.
   "whtok_palsu_dari_penyerang_123",
 ]);
 
@@ -141,16 +141,25 @@ for (const f of daftarFile) {
   const isi = readFileSync(jalur);
   if (isi.includes(0)) continue; // file biner (gambar, font)
   // Skrip ini sendiri berisi pola, bukan rahasia.
-  if (f === "keamanan/cek-rahasia.mjs") continue;
+  if (f === "skrip/keamanan/cek-rahasia.mjs") continue;
   jumlahFile++;
   periksaTeks(isi.toString("utf8"), f);
 }
 
 // --- 2. Seluruh riwayat git ---
-const jumlahCommit = git(["rev-list", "--all", "--count", "--", "."]).trim();
+// Folder ini dulu bernama app1-Studora dan skrip-skrip dulu ada di akar folder
+// (diganti nama/dipindah 16 Desember 2026); riwayat lama ikut diperiksa.
+const JALUR_RIWAYAT = [".", ":(top)app1-Studora"];
+const jumlahCommit = git([
+  "rev-list",
+  "--all",
+  "--count",
+  "--",
+  ...JALUR_RIWAYAT,
+]).trim();
 // Nama file yang pernah ada di commit mana pun (termasuk yang sudah dihapus).
 for (const f of new Set(
-  git(["log", "--all", "--name-only", "--format=", "--", "."])
+  git(["log", "--all", "--name-only", "--format=", "--", ...JALUR_RIWAYAT])
     .split(/\r?\n/)
     .filter(Boolean),
 )) {
@@ -168,8 +177,9 @@ const riwayat = git([
   "--no-ext-diff",
   "--format=@@COMMIT %h",
   "--",
-  ".",
-  ":(exclude)keamanan/cek-rahasia.mjs",
+  ...JALUR_RIWAYAT,
+  // Skrip ini sendiri (di lokasi mana pun, dulu dan sekarang) berisi pola.
+  ":(exclude,glob)**/cek-rahasia.mjs",
 ]);
 let commit = "?";
 let file = "?";
@@ -184,7 +194,7 @@ for (const baris of riwayat.split("\n")) {
 }
 
 // --- Laporan ---
-console.log("Audit rahasia app1-Studora");
+console.log("Audit rahasia app1-Semestar (dulu app1-Studora)");
 console.log(`- File sekarang diperiksa: ${jumlahFile} file teks`);
 console.log(
   `- Riwayat git: ${jumlahCommit} commit, ${jumlahBaris} baris tambahan`,

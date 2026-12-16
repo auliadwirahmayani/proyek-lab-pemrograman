@@ -1,4 +1,4 @@
-# db/
+# skrip/db/
 
 Skema dan migrasi database Cloudflare D1 untuk Semestar (Milestone 8).
 
@@ -6,7 +6,7 @@ Skema dan migrasi database Cloudflare D1 untuk Semestar (Milestone 8).
 - `migrations/`: file SQL berurutan (`0001_...`, `0002_...`). File yang sudah dijalankan di database online **jangan diubah**; perubahan skema ditulis sebagai file baru.
 - `seed-produk.mjs`: menyalin nama, harga, dan `siapDijual` dari `src/data/products.json` ke tabel `products`. Server menghitung harga dari tabel ini, jadi jalankan lagi setiap kali harga di `products.json` berubah.
 
-| Perintah (dari folder `app1-Studora`) | Fungsi |
+| Perintah (dari folder `app1-Semestar`) | Fungsi |
 |---|---|
 | `npm run db:migrate:local` | Membuat/memperbarui tabel di database laptop (`.wrangler/`) |
 | `npm run db:seed:local` | Mengisi tabel `products` di laptop dari `products.json` |

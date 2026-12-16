@@ -11,7 +11,7 @@ sampai akhir (uji alur).
 
 ## Cara mengulang uji
 
-Semua perintah dari folder `app1-Studora`.
+Semua perintah dari folder `app1-Semestar` (dulu `app1-Studora`).
 
 | Uji | Perintah |
 |---|---|
@@ -25,7 +25,7 @@ berjalan terhadap localhost/127.0.0.1 dan hanya mengubah database lokal.
 
 ## 1. Audit rahasia
 
-Alat: `keamanan/cek-rahasia.mjs` (dibuat sendiri, tanpa mengunduh alat luar).
+Alat: `skrip/keamanan/cek-rahasia.mjs` (dibuat sendiri, tanpa mengunduh alat luar).
 Memeriksa file sekarang dan **seluruh riwayat git** folder `app1-Studora`
 (semua commit, semua branch), karena repo ini publik dan rahasia yang pernah
 ter-commit tetap bisa dibaca walaupun file-nya sudah dihapus.
@@ -36,7 +36,7 @@ ter-commit tetap bisa dibaca walaupun file-nya sudah dihapus.
 | Isi asli `.dev.vars` (SUMOPOD_API_KEY, SUMOPOD_WEBHOOK_TOKEN, BREVO_API_KEY) dicari apa adanya di file dan riwayat; nilainya tidak pernah dicetak | LULUS: tidak ditemukan di mana pun |
 | File terlarang pernah di-commit (`.dev.vars`, `.env`, `.xlsx/.xls/.ods`, `.pem/.key`) | LULUS: tidak pernah |
 | Email pribadi | LULUS: selain email toko `semestar26@gmail.com`, yang muncul hanya alamat contoh di teks/kode (`nama@gmail.com`, `uji@gmail.com`, `a@gmail.com`, `nadia@gmail.com`, `mayra@gmail.com` di komentar contoh samaran) dan `onboarding@resend.dev`. Gmail pribadi pemilik tidak ada |
-| Token PALSU di skrip uji `keamanan/uji-webhook.mjs` (`whtok_palsu_dari_penyerang_123`, untuk uji webhook palsu) | Audit kedua menandainya (3 temuan). Diperiksa: bukan rahasia; dimasukkan ke daftar izin di `cek-rahasia.mjs`. Audit ulang LULUS |
+| Token PALSU di skrip uji `skrip/keamanan/uji-webhook.mjs` (`whtok_palsu_dari_penyerang_123`, untuk uji webhook palsu) | Audit kedua menandainya (3 temuan). Diperiksa: bukan rahasia; dimasukkan ke daftar izin di `cek-rahasia.mjs`. Audit ulang LULUS |
 | Skrip benar-benar bisa menemukan rahasia (uji skrip itu sendiri): file sementara berisi kunci Brevo dan token webhook PALSU | LULUS: keduanya ditemukan, skrip keluar dengan kode 1; file sementara dihapus |
 
 Cakupan: 89 file teks sekarang, 32 commit yang menyentuh `app1-Studora`

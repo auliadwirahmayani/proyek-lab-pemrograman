@@ -16,11 +16,11 @@ import { fileURLToPath } from "node:url";
 
 const tujuan = process.argv[2];
 if (tujuan !== "--local" && tujuan !== "--remote") {
-  console.error("Pakai: node db/seed-produk.mjs --local atau --remote");
+  console.error("Pakai: node skrip/db/seed-produk.mjs --local atau --remote");
   process.exit(1);
 }
 
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const produk = JSON.parse(
   readFileSync(join(akar, "src/data/products.json"), "utf8"),
 );

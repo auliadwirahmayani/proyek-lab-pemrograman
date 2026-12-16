@@ -24,7 +24,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const argumen = process.argv.slice(2);
 const pakaiTokenAsli =
   argumen.includes("--token") &&

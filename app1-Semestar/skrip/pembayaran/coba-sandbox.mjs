@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 
 const ALAMAT = "https://api-pay-sandbox.sumopod.com/api/v1/payments";
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const fileVars = join(akar, ".dev.vars");
 
 /** Baca satu nilai dari .dev.vars (format NAMA=nilai, baris # diabaikan). */

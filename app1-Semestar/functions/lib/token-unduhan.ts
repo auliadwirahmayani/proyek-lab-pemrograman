@@ -7,7 +7,7 @@
 //
 // Dipakai oleh functions/api/download.ts (memeriksa token) dan
 // functions/api/webhooks/sumopod.ts (membuat token saat pesanan lunas).
-// Aturannya sama dengan db/tandai-lunas-dev.mjs (khusus laptop).
+// Aturannya sama dengan skrip/db/tandai-lunas-dev.mjs (khusus laptop).
 
 /** Masa berlaku token unduhan: 7 hari sejak pesanan lunas. */
 export const MASA_TOKEN_MS = 7 * 24 * 60 * 60 * 1000;

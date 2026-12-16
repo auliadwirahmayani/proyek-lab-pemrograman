@@ -7,7 +7,7 @@ File template asli (TaskFlow, GradeFlow, MoneyFlow) **tidak disimpan di repo**, 
 
 ## Mengganti template di toko
 
-1. Salin file asli ke `app1-Studora/.wrangler/file-produk/<slug>.xlsx` (folder `.wrangler/` di-.gitignore).
+1. Salin file asli ke `app1-Semestar/.wrangler/file-produk/<slug>.xlsx` (folder `.wrangler/` di-.gitignore).
 2. Unggah ke KV:
    - lokal: `npm run file:upload:local`
    - online: `npm run file:upload:remote` (butuh login Cloudflare, tanyakan pemilik dulu)

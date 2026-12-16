@@ -54,7 +54,7 @@ if (!Number.isInteger(maks) || maks < 1) {
   process.exit(1);
 }
 
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 function d1(perintahAtauFile, json = false) {
   const arg = ["wrangler", "d1", "execute", "semestar-db", "--local"];

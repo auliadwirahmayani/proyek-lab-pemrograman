@@ -28,7 +28,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const AKAR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const AKAR = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const KELUAR = join(AKAR, "public", "og");
 const LEBAR = 1200;
 const TINGGI = 630;

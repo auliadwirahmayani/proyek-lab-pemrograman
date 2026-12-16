@@ -38,7 +38,7 @@ Koreksi dari roadmap awal yang menulis "QRIS saja".
 
 ## Hasil percobaan sandbox (Milestone 10, 14 Desember 2026)
 
-Dicoba dengan `npm run bayar:coba-sandbox` (`pembayaran/coba-sandbox.mjs`), API key sandbox dari `.dev.vars`.
+Dicoba dengan `npm run bayar:coba-sandbox` (`skrip/pembayaran/coba-sandbox.mjs`), API key sandbox dari `.dev.vars`.
 
 **Kiriman:** `{"order_id": "UJI-M10-07C8B13BFDF7", "amount": 15000, "currency": "IDR", "payment_method_type_code": "QRIS", "expires_in_hours": 24}`
 
@@ -110,7 +110,7 @@ Webhook disetel di project **Semestar** (Managed Payment → Settings → Webhoo
 
 Ibarat pindah dari kasir latihan ke kasir sungguhan: mesinnya sama, tetapi kunci laci, alamat bank, dan nomor rekeningnya baru. Sandbox dan Live dikonfigurasi terpisah, jadi SEMUA nilai di bawah harus diganti, tidak ada yang terbawa dari sandbox. Kodenya tidak perlu diubah.
 
-Langkah setelah Live Access disetujui (pemilik yang mengisi dan memasang rahasia, di tab Terminal folder `app1-Studora`):
+Langkah setelah Live Access disetujui (pemilik yang mengisi dan memasang rahasia, di tab Terminal folder `app1-Semestar`):
 
 1. Dashboard Sumopod, mode **Live**: salin alamat API Live dari Quick Start. Isi `SUMOPOD_API_BASE` di `[env.production.vars]` `wrangler.toml` (bukan rahasia); `[vars]` atas tetap sandbox untuk laptop.
 2. Kunci API **Live**: `npx wrangler pages secret put SUMOPOD_API_KEY --project-name semestar` (menimpa kunci sandbox online). `.dev.vars` di laptop TETAP kunci sandbox, supaya uji laptop tidak membuat transaksi sungguhan.

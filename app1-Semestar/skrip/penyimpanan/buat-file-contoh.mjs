@@ -1,6 +1,6 @@
 // Membuat file .xlsx CONTOH (bukan template asli) untuk menguji unduhan di
 // Milestone 9. Template asli dibuat di Milestone 13 dan TIDAK ada di repo
-// (lihat penyimpanan/README.md).
+// (lihat skrip/penyimpanan/README.md).
 //
 //   npm run file:contoh             → hanya membuat file yang belum ada
 //   npm run file:contoh -- --timpa  → menimpa file yang sudah ada
@@ -18,7 +18,7 @@ import { crc32 } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const akar = join(dirname(fileURLToPath(import.meta.url)), "..");
+const akar = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const produk = JSON.parse(
   readFileSync(join(akar, "src/data/products.json"), "utf8"),
 );
