@@ -197,3 +197,17 @@ Server laptop yang sama, dengan header `Host` diganti untuk meniru alamat online
 | `Host: semestar.pages.dev`, `GET /api/health` dan `POST /api/webhooks/sumopod` | LULUS: tidak dialihkan (200; webhook dijawab server, 503 karena penyedia tiruan menolak hostname bukan laptop, sesuai aturan gagal-tertutup) |
 | Sitemap, canonical, og:image | LULUS: semuanya `https://semestar.site/...`; gambar Open Graph dibuat ulang bertuliskan semestar.site |
 | `npm run uji:webhook` | LULUS: 26 lulus, 0 gagal |
+
+### Transaksi nyata mode Live (16 Desember 2026, online)
+
+Pembelian sungguhan oleh pemilik di https://semestar.site setelah deploy mode Live (commit 910f2dc).
+
+| Uji | Hasil |
+|---|---|
+| Pesanan SMT-FR1XPQDD3Y5KFZFEA0D3 (GradeFlow, Rp 15.000), bayar QRIS sungguhan | LULUS: Sumopod Live mencatat completed (fee 405, net 14.595) |
+| Webhook pertama (17.40 WIB, 2 kiriman + 1 sebelum deploy ulang) | GAGAL: 401 `ditolak-token`. Secret SUMOPOD_WEBHOOK_TOKEN yang terpasang bukan token webhook Live (panjang 38 huruf; token whtok_ asli 70 huruf). Pesanan tertahan pending |
+| Perbaikan: pemilik memasang ulang token Live, deploy ulang (004510fb), Resend sekali dari tab Webhooks | LULUS: `lunas-token-1`, status paid 10.50.54 UTC |
+| Email link unduhan | LULUS: terkirim 10.50.54 UTC tanpa galat |
+| Unduh file | LULUS: 1 unduhan 10.53.29 UTC; pemilik: "file bisa dibuka" |
+
+Pelajaran: setelah memasang token webhook baru, langsung cek pesanan pertama; tab Webhooks Sumopod menampilkan balasan 401 "Token webhook tidak valid" bila token salah.
