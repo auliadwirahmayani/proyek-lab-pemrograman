@@ -1,7 +1,8 @@
 # Makan Apa Hari Ini
 
 Pengacak makanan berbasis lokasi untuk Semarang. Flask + SQLite + HTML/CSS/JS biasa, tanpa framework front-end.
-
+# live Url Vercel 
+https://proyek-lab-pemrograman-v9rz-ion33dmp2-fndihilmi.vercel.app/
 ## Fitur
 
 - Lokasi realtime lewat `watchPosition` atau pilih cepat area Semarang (*Tembalang*, *Simpang Lima*, *Kota Lama*, atau klik peta langsung); daftar dimuat ulang otomatis bila kamu berpindah lebih dari 100 m.
