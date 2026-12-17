@@ -28,6 +28,27 @@ Dashboard penjual digunakan untuk mengelola pesanan, memperbarui status pesanan,
 
 Akun demonstrasi tersedia melalui pengelola proyek untuk keperluan pengujian akademik. Kredensial diberikan secara terbatas dan tidak dipublikasikan dalam repository.
 
+## Tampilan Aplikasi
+
+Berikut dokumentasi visual aplikasi KantinOrder pada sisi pelanggan dan penjual.
+
+### Halaman Pelanggan
+
+Halaman utama untuk melihat katalog makanan dan minuman, mencari menu, dan melakukan pemesanan.
+
+![Halaman pelanggan KantinOrder](docs/screenshots/01-halaman-pelanggan.png)
+
+### Dashboard Penjual (Seller Studio)
+
+Dashboard untuk memantau pesanan masuk, melihat ringkasan operasional, dan memperbarui status pesanan.
+
+![Dashboard penjual KantinOrder](docs/screenshots/02-dashboard-penjual.png)
+
+### Kelola Menu
+
+Halaman untuk menambahkan menu, mengubah harga, mengatur stok, dan mengelola ketersediaan menu.
+
+![Kelola menu KantinOrder](docs/screenshots/03-kelola-menu.png)
 ## Fitur Utama
 
 ### Sisi pelanggan
