@@ -25,6 +25,7 @@ BukuBalik merupakan platform jual beli dan pertukaran buku bekas, terutama buku 
 ### 4. MakanApaHariIni
 
 **Pengembang:** Muhammad Afandi Hilmi Nurudin
+
 Live Url https://proyek-lab-pemrograman-v9rz-ion33dmp2-fndihilmi.vercel.app/
 
 MakanApaHariIni merupakan platform pengacak menu makanan di sekitar kampus berdasarkan anggaran pengguna. Platform ini membantu mahasiswa menentukan pilihan makanan sesuai anggaran yang dimiliki, dilengkapi dengan informasi harga.  
