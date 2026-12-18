@@ -100,5 +100,1259 @@
       "status": "Jam operasional perlu verifikasi lanjutan",
       "note": "Jam pada data awal dipertahankan; sumber berbeda pernah menampilkan jam tutup berbeda."
     }
+  },
+  {
+    "id": "SPT004",
+    "name": "Kayo Coffee and Space",
+    "category": "Coffee shop",
+    "address": "Jl. Melati Selatan No. 8A, Brumbungan, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 10.00–24.00 WIB",
+    "priceRange": "Rp12.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      },
+      {
+        "name": "Glints",
+        "url": "https://glints.com/id/lowongan/cafe-di-semarang-wfc/"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Alamat, jam operasional, harga, dan fasilitas WFC merujuk pada direktori Dealls dan Glints."
+    }
+  },
+  {
+    "id": "SPT005",
+    "name": "Cold 'N Brew (Cabang D.I. Panjaitan)",
+    "category": "Coffee shop",
+    "address": "Jl. Mayor Jend. D.I. Panjaitan No. 9A, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp20.000–Rp60.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia di hampir setiap meja",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Suara Merdeka & JatengLive",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Jam operasional 24 jam dan fasilitas meja WFC merujuk liputan media lokal Semarang."
+    }
+  },
+  {
+    "id": "SPT006",
+    "name": "Folkafe (Cabang Setiabudi)",
+    "category": "Coffee shop",
+    "address": "Jl. Dr. Setiabudi No. 79, Srondol Kulon, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": "Setiap hari 07.00–24.00 WIB",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kumparan",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Setiabudi",
+      "note": "Alamat dan jam operasional merujuk artikel rekomendasi kafe belajar di Semarang."
+    }
+  },
+  {
+    "id": "SPT007",
+    "name": "Folkafe (Cabang Ngaliyan)",
+    "category": "Coffee shop",
+    "address": "Jl. Prof. Dr. Hamka (Depan Lapas), Kedungpane, Kec. Ngaliyan, Kota Semarang",
+    "district": "Ngaliyan",
+    "hours": "Setiap hari 07.00–24.00 WIB",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia di setiap meja",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kompasiana",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Ngaliyan",
+      "note": "Alamat, area indoor/outdoor, dan fasilitas colokan merujuk ulasan publik."
+    }
+  },
+  {
+    "id": "SPT008",
+    "name": "Moment Coffee & Space",
+    "category": "Cafe / Coworking",
+    "address": "Jl. Rajabasa No. 82–83, Karangrejo, Kec. Gajahmungkur, Kota Semarang",
+    "district": "Gajahmungkur",
+    "hours": "Setiap hari 09.00–23.00 WIB",
+    "priceRange": "Rp20.000–Rp60.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "XL & Direktori Kafe Semarang",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Menyediakan area khusus coworking di dalam kafe."
+    }
+  },
+  {
+    "id": "SPT009",
+    "name": "Anak Panah Kopi (Cabang Tembalang)",
+    "category": "Coffee shop",
+    "address": "Jl. Banjarsari Selatan No. 48, Tembalang, Kec. Tembalang, Kota Semarang",
+    "district": "Tembalang",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kumparan & Foom",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Tembalang",
+      "note": "Populer untuk mahasiswa Tembalang dengan area indoor ber-AC dan semi-outdoor."
+    }
+  },
+  {
+    "id": "SPT010",
+    "name": "Anak Panah Kopi (Cabang Gajah Mada Plus)",
+    "category": "Coffee shop",
+    "address": "Jl. Gajahmada No. 91, Miroto, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "WFC Hunters",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Gajahmada",
+      "note": "Cabang pusat kota dekat kawasan Pandanaran/Simpang Lima dengan operasional 24 jam."
+    }
+  },
+  {
+    "id": "SPT011",
+    "name": "Lupa Waktu Coffee",
+    "category": "Coffee shop",
+    "address": "Jl. Banyu Putih Raya, Tembalang, Kec. Tembalang, Kota Semarang",
+    "district": "Tembalang",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia di hampir setiap meja",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "WFC Hunters",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori WFC",
+      "note": "Suasana relatif tenang untuk fokus mengerjakan tugas dan WFC."
+    }
+  },
+  {
+    "id": "SPT012",
+    "name": "Ejaankoffie (Cabang Tembalang)",
+    "category": "Coffee shop",
+    "address": "Jl. Banjarsari Selatan No. 48B, Pedalangan, Kec. Tembalang, Kota Semarang",
+    "district": "Tembalang",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Detik & Kumparan",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Tembalang",
+      "note": "Menyediakan area indoor ber-AC, koleksi buku bacaan, dan stopkontak."
+    }
+  },
+  {
+    "id": "SPT013",
+    "name": "Ejaan Coffee House (Cabang Gajahmada)",
+    "category": "Coffee shop",
+    "address": "Jl. Gajahmada No. 22, Kembangsari, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Pemerintah Kota Semarang",
+        "url": "https://semarangkota.go.id"
+      },
+      {
+        "name": "AsliSemarang",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Gajahmada",
+      "note": "Alamat dan jam buka 24 jam merujuk direktori resmi dan media lokal."
+    }
+  },
+  {
+    "id": "SPT014",
+    "name": "Lingkar Coffee & Idea",
+    "category": "Coffee shop",
+    "address": "Jl. KH. Sirojudin No. 5, Tembalang, Kec. Tembalang, Kota Semarang",
+    "district": "Tembalang",
+    "hours": "Setiap hari 10.00–24.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Jawa Pos",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Jam operasional umum pukul 10.00–24.00 WIB; disarankan cek pembaruan pengelola."
+    }
+  },
+  {
+    "id": "SPT015",
+    "name": "Semasa Kopi",
+    "category": "Coffee shop",
+    "address": "Jl. Mulawarman Raya No. 4, Pedalangan, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": "Setiap hari 09.00–24.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Detik",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Desain minimalis dengan suasana homey untuk mengerjakan tugas."
+    }
+  },
+  {
+    "id": "SPT016",
+    "name": "Atap Langit Coffee and Eatery",
+    "category": "Cafe",
+    "address": "Jl. Durian Raya, Pedalangan, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": "Setiap hari 10.00–02.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Menyediakan pilihan duduk kursi dan lesehan untuk belajar santai."
+    }
+  },
+  {
+    "id": "SPT017",
+    "name": "Genius Idea Coworking Space (MG Setos)",
+    "category": "Coworking space",
+    "address": "MG SETOS Building, Jl. Gajahmada No. 6, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Senin–Jumat 08.00–17.00 WIB",
+    "priceRange": "Rp50.000–Rp100.000/hari",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Genius Idea",
+        "url": "https://geniusidea.id"
+      },
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Coworking space khusus kerja (bukan kafe) dengan flexible desk harian dan bulanan."
+    }
+  },
+  {
+    "id": "SPT018",
+    "name": "Hetero Space Semarang",
+    "category": "Coworking space / Creative space",
+    "address": "Gedung UMKM Center, Jl. Setia Budi No. 192, Srondol Wetan, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": "Senin–Jumat 09.00–17.00 WIB",
+    "priceRange": "Mulai Rp30.000/hari",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Hetero Space",
+        "url": "https://hetero.space"
+      },
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/heterospace.semarang/"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Creative hub dan coworking space kolaborasi Pemprov Jateng & Impala Network."
+    }
+  },
+  {
+    "id": "SPT019",
+    "name": "Collabox Creative Hub",
+    "category": "Coworking space / Creative space",
+    "address": "Jl. Sadewa I No. 57, Pendrikan Kidul, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Senin–Jumat 08.30–17.00 WIB, Sabtu 09.30–14.00 WIB",
+    "priceRange": "Rp28.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Collabox",
+        "url": "https://collabox.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Tersedia paket pass 2–3 jam (Rp28.000) dan fullday 8 jam (Rp50.000)."
+    }
+  },
+  {
+    "id": "SPT020",
+    "name": "DS CoWork Peterongan",
+    "category": "Coworking space",
+    "address": "Jl. Letjend MT Haryono No. 970 (Metro Plaza / Ruko Peterongan Plaza), Kec. Semarang Selatan, Kota Semarang",
+    "district": "Semarang Selatan",
+    "hours": "Setiap hari 24 jam (konfirmasi akses harian)",
+    "priceRange": "Mulai Rp990.000/bulan",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Dealls & Xwork",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Disarankan konfirmasi langsung untuk akses harian non-member."
+    }
+  },
+  {
+    "id": "SPT021",
+    "name": "¾ (Tiga Perempat) Coworking Space",
+    "category": "Coworking space",
+    "address": "Jl. Imam Soeparto No. 9, Bulusan, Kec. Tembalang, Kota Semarang",
+    "district": "Tembalang",
+    "hours": "Senin–Jumat 09.00–02.00 WIB, Sabtu–Minggu 09.00–00.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kumparan",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Coworking space di kawasan kampus Tembalang dengan jam operasional hingga dini hari."
+    }
+  },
+  {
+    "id": "SPT022",
+    "name": "Perpustakaan Arpusda Kota Semarang",
+    "category": "Library / Perpustakaan",
+    "address": "Jl. Prof. Sudarto No. 116, Sumurboto, Kec. Banyumanik, Kota Semarang 50269",
+    "district": "Banyumanik",
+    "hours": "Senin–Kamis 08.00–15.00 WIB, Jumat 08.00–11.00 WIB",
+    "priceRange": "Gratis",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Arpusda Kota Semarang",
+        "url": "https://arpusda.semarangkota.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Perpustakaan umum milik Pemerintah Kota Semarang; tutup pada hari libur nasional."
+    }
+  },
+  {
+    "id": "SPT023",
+    "name": "Perpustakaan Provinsi Jawa Tengah",
+    "category": "Library / Perpustakaan",
+    "address": "Jl. Sriwijaya No. 29A, Tegalsari, Kec. Candisari, Kota Semarang 50614",
+    "district": "Candisari",
+    "hours": "Senin–Kamis 07.00–15.30 WIB, Jumat 07.00–14.00 WIB",
+    "priceRange": "Gratis",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": [-6.9947, 110.4283],
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Perpustakaan Provinsi Jawa Tengah",
+        "url": "https://perpus.jatengprov.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Perpustakaan umum provinsi dengan ruang baca representatif dan layanan digital."
+    }
+  },
+  {
+    "id": "SPT024",
+    "name": "Toko Merekah",
+    "category": "Book cafe",
+    "address": "Jl. Stadion Timur No. 48–49, Karangkidul, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": null,
+    "priceRange": null,
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/tokomerekah/"
+      },
+      {
+        "name": "Nibble & Suara Merdeka",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi sebagai book cafe",
+      "note": "Memadukan kedai kopi dan ruang literasi dengan koleksi buku bacaan."
+    }
+  },
+  {
+    "id": "SPT025",
+    "name": "Kafe Deqiko",
+    "category": "Book cafe",
+    "address": "Jl. Tusam Timur Raya No. 24, Pedalangan, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": null,
+    "priceRange": null,
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Inibaru",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi sebagai book cafe",
+      "note": "Memiliki area perpustakaan di lantai dua dengan ratusan koleksi buku."
+    }
+  },
+  {
+    "id": "SPT026",
+    "name": "Aksara Kafe D' Rooftop",
+    "category": "Book cafe",
+    "address": "Lt. 3 Dinas Kearsipan dan Perpustakaan Provinsi Jateng, Jl. Sriwijaya No. 29A, Kec. Candisari, Kota Semarang",
+    "district": "Candisari",
+    "hours": null,
+    "priceRange": null,
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": [-6.9947, 110.4283],
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Pemerintah Provinsi Jawa Tengah",
+        "url": "https://perpus.jatengprov.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Kafe literasi di area rooftop gedung Perpustakaan Provinsi Jawa Tengah."
+    }
+  },
+  {
+    "id": "SPT027",
+    "name": "WWW Creative Space (Where We Work)",
+    "category": "Creative space",
+    "address": "Jl. Depok No. 38E, Kembangsari, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": null,
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Sugar & Cream / Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Creative space 3 lantai di pusat kota untuk bekerja, berdiskusi, dan belajar."
+    }
+  },
+  {
+    "id": "SPT028",
+    "name": "RV Cafe",
+    "category": "Cafe",
+    "address": "Jl. KH Ahmad Dahlan No. 6, Pekunden, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp25.000–Rp80.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Joglosemarbus",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Tersedia area indoor dan rooftop; area dalam lebih kondusif untuk fokus."
+    }
+  },
+  {
+    "id": "SPT029",
+    "name": "Dirasa Kopi",
+    "category": "Coffee shop",
+    "address": "Jl. Veteran No. 60, Mugassari, Kec. Semarang Selatan, Kota Semarang",
+    "district": "Semarang Selatan",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Traveloka",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Salah satu kafe WFC 24 jam di kawasan Mugassari dengan Wi-Fi stabil."
+    }
+  },
+  {
+    "id": "SPT030",
+    "name": "Terra (Coffee at Terra)",
+    "category": "Coffee shop",
+    "address": "Jl. Erlangga Barat II No. 1, Pleburan, Kec. Semarang Selatan, Kota Semarang",
+    "district": "Semarang Selatan",
+    "hours": "Setiap hari 10.00–20.00 WIB",
+    "priceRange": "Rp25.000–Rp45.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Campusnesia",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Memiliki area outdoor dan titik stopkontak untuk laptop."
+    }
+  },
+  {
+    "id": "SPT031",
+    "name": "Yuffee Coffee and Eatery",
+    "category": "Cafe",
+    "address": "Jl. Raya Mr. Moch Ichsan No. 91, Kec. Ngaliyan, Kota Semarang",
+    "district": "Ngaliyan",
+    "hours": "Setiap hari 10.00–22.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "IDN Times",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Kafe berkonsep glass house dengan pilihan area indoor dan outdoor."
+    }
+  },
+  {
+    "id": "SPT032",
+    "name": "Converso Coffee & Eatery",
+    "category": "Coffee shop",
+    "address": "Jl. Pamularsih Raya No. 15, Salamanmloyo, Kec. Semarang Barat, Kota Semarang",
+    "district": "Semarang Barat",
+    "hours": "Setiap hari 10.00–23.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Area indoor luas berkonsep industrial modern dengan Wi-Fi untuk bekerja."
+    }
+  },
+  {
+    "id": "SPT033",
+    "name": "Antarakata Coffee (Cabang BSB City)",
+    "category": "Coffee shop",
+    "address": "Jl. BSB Boulevard, Pesantren, Kec. Mijen, Kota Semarang 50212",
+    "district": "Mijen",
+    "hours": "Setiap hari 07.00–23.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Glints",
+        "url": "https://glints.com/id/lowongan/cafe-di-semarang-wfc/"
+      },
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/antarakata.coffee/"
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang BSB City",
+      "note": "Cabang 3 lantai di kawasan Mijen; berbeda lokasi dengan cabang Ahmad Yani."
+    }
+  },
+  {
+    "id": "SPT034",
+    "name": "Kopi Ukhuwah",
+    "category": "Coffee shop",
+    "address": "Perumahan Ganesha, Jl. Ganesha Selatan III No. 79, Pedurungan Tengah, Kec. Pedurungan, Kota Semarang",
+    "district": "Pedurungan",
+    "hours": "Setiap hari 17.00–24.00 WIB",
+    "priceRange": null,
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Lokanesia",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Buka sore hingga tengah malam di kawasan Pedurungan."
+    }
+  },
+  {
+    "id": "SPT035",
+    "name": "PES Internet & Cafe",
+    "category": "Cafe",
+    "address": "Jl. Wolter Monginsidi RT.01/RW.06, Pedurungan Tengah, Kec. Pedurungan, Kota Semarang",
+    "district": "Pedurungan",
+    "hours": "Setiap hari 07.00–23.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Lokanesia",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori lokal",
+      "note": "Menyediakan koneksi internet untuk belajar atau bekerja."
+    }
+  },
+  {
+    "id": "SPT036",
+    "name": "Atas Kota Coffee & Space",
+    "category": "Coffee shop",
+    "address": "Gg. Kedawung V, Patemon, Kec. Gunungpati, Kota Semarang",
+    "district": "Gunungpati",
+    "hours": null,
+    "priceRange": null,
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kumparan",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Berlokasi di kawasan teduh dekat kampus UNNES Gunungpati."
+    }
+  },
+  {
+    "id": "SPT037",
+    "name": "Light Garden Cafe",
+    "category": "Cafe",
+    "address": "Jl. Raya Manyaran Gunungpati No. 88, Getas Cepoko, Kec. Gunungpati, Kota Semarang",
+    "district": "Gunungpati",
+    "hours": "Setiap hari 12.00–21.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori lokal",
+      "note": "Tersedia ruangan indoor ber-AC, Wi-Fi gratis, dan area parkir luas."
+    }
+  },
+  {
+    "id": "SPT038",
+    "name": "KOV Factory",
+    "category": "Coffee shop",
+    "address": "Jl. Rinjani No. 9, Bendungan, Kec. Gajahmungkur, Kota Semarang",
+    "district": "Gajahmungkur",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp25.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Gajahmungkur",
+      "note": "Menyediakan area indoor ber-AC, non-smoking, ruang rapat, dan stopkontak."
+    }
+  },
+  {
+    "id": "SPT039",
+    "name": "KOV Koffie Heritage",
+    "category": "Coffee shop",
+    "address": "Jl. Letjen Suprapto No. 3, Tanjung Mas, Kec. Semarang Utara, Kota Semarang",
+    "district": "Semarang Utara",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Pemerintah Kota Semarang",
+        "url": "https://semarangkota.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Data khusus cabang Kota Lama",
+      "note": "Berada di kawasan Kota Lama Semarang dengan operasional 24 jam."
+    }
+  },
+  {
+    "id": "SPT040",
+    "name": "Strada Coffee & Cafe",
+    "category": "Coffee shop / Coworking",
+    "address": "Jl. Letnan Jenderal S. Parman No. 47A, Gajahmungkur, Kec. Gajahmungkur, Kota Semarang",
+    "district": "Gajahmungkur",
+    "hours": "Minggu–Kamis 07.00–22.00 WIB, Jumat–Sabtu 07.00–24.00 WIB",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Strada Coffee",
+        "url": "https://stradacoffee.com"
+      },
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi & direktori",
+      "note": "Kedai kopi sekaligus roastery dan ruang kerja yang kondusif untuk fokus."
+    }
+  },
+  {
+    "id": "SPT041",
+    "name": "MonkeyBaa Dimsum & Coffee",
+    "category": "Cafe",
+    "address": "Jl. Letjen S. Parman No. 76, Lempongsari, Kec. Gajahmungkur, Kota Semarang",
+    "district": "Gajahmungkur",
+    "hours": "Minggu–Rabu 10.00–03.00 WIB, Kamis–Sabtu 24 jam",
+    "priceRange": "Rp20.000–Rp60.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Joglosemarbus",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Jam operasional hingga dini hari dan 24 jam pada akhir pekan."
+    }
+  },
+  {
+    "id": "SPT042",
+    "name": "Djajanti Kitchen and Coffee",
+    "category": "Cafe",
+    "address": "Jl. Semeru Raya No. 4B, Karangrejo, Kec. Gajahmungkur, Kota Semarang",
+    "district": "Gajahmungkur",
+    "hours": "Setiap hari 09.00–22.00 WIB",
+    "priceRange": "Rp20.000–Rp50.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Perlu verifikasi lanjutan",
+      "note": "Kafe bernuansa hijau industrial-tropis dengan area semi-indoor dan outdoor."
+    }
+  },
+  {
+    "id": "SPT043",
+    "name": "Tekodeko Koffiehuis",
+    "category": "Coffee shop",
+    "address": "Jl. Letjen Suprapto No. 44, Purwodinatan, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Setiap hari 09.00–22.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Instagram resmi",
+        "url": "https://www.instagram.com/tekodekokoffiehuis/"
+      },
+      {
+        "name": "Kompas & Rukita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media nasional",
+      "note": "Menempati bangunan heritage Kota Lama; lebih tenang dikunjungi pada pagi hari atau weekday."
+    }
+  },
+  {
+    "id": "SPT044",
+    "name": "Sorak Sorai Alterego",
+    "category": "Cafe",
+    "address": "Jl. Cendrawasih No. 23B, Tanjung Mas, Kec. Semarang Utara, Kota Semarang",
+    "district": "Semarang Utara",
+    "hours": "Setiap hari 09.00–24.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Semarangkita",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori lokal",
+      "note": "Menyediakan Wi-Fi gratis dan stopkontak untuk WFC di kawasan Kota Lama."
+    }
+  },
+  {
+    "id": "SPT045",
+    "name": "Miles Cafe & Eatery",
+    "category": "Cafe",
+    "address": "Jl. Taman Srigunting No. 8, Tanjung Mas, Kec. Semarang Utara, Kota Semarang",
+    "district": "Semarang Utara",
+    "hours": "Setiap hari 10.00–22.00 WIB",
+    "priceRange": null,
+    "wifi": "Tersedia",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Dealls",
+        "url": "https://dealls.com/pengembangan-karir/coffee-shop-semarang"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari direktori publik",
+      "note": "Lokasi di sekitar Taman Srigunting dengan suasana tenang dan Wi-Fi stabil."
+    }
+  },
+  {
+    "id": "SPT046",
+    "name": "Microlibrary Warak Kayu",
+    "category": "Library / Ruang publik",
+    "address": "Taman Kasmaran, Jl. Dr. Sutomo, Barusari, Kec. Semarang Selatan, Kota Semarang",
+    "district": "Semarang Selatan",
+    "hours": "Senin–Sabtu 08.30–12.00 WIB & 13.00–15.30 WIB",
+    "priceRange": "Gratis",
+    "wifi": "Belum diketahui",
+    "powerOutlets": "Belum diketahui",
+    "coordinates": [-6.9909, 110.4064],
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Pemerintah Kota Semarang",
+        "url": "https://semarangkota.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Taman baca ramah lingkungan dengan koordinat lokasi Taman Kasmaran terverifikasi."
+    }
+  },
+  {
+    "id": "SPT047",
+    "name": "Taman Indonesia Kaya",
+    "category": "Public space / Ruang publik",
+    "address": "Jl. Menteri Supeno No. 11A, Mugassari, Kec. Semarang Selatan, Kota Semarang",
+    "district": "Semarang Selatan",
+    "hours": "Setiap hari 24 jam (area terbuka)",
+    "priceRange": "Gratis",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tidak tersedia",
+    "coordinates": [-6.9926, 110.4201],
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Wikipedia & Wikimedia",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi",
+      "note": "Ruang terbuka publik dengan tempat duduk dan akses Wi-Fi publik."
+    }
+  },
+  {
+    "id": "SPT048",
+    "name": "Taman Srigunting",
+    "category": "Public space / Ruang publik",
+    "address": "Jl. Letjen Suprapto, Tanjung Mas, Kec. Semarang Utara, Kota Semarang",
+    "district": "Semarang Utara",
+    "hours": "Setiap hari 24 jam (area terbuka)",
+    "priceRange": "Gratis",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tidak tersedia",
+    "coordinates": [-6.9691, 110.4267],
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Kompas & Inibaru",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi",
+      "note": "Taman publik di depan Gereja Blenduk dengan kursi taman dan Wi-Fi publik."
+    }
+  },
+  {
+    "id": "SPT049",
+    "name": "Pusat Informasi Publik (PIP) Balai Kota Semarang",
+    "category": "Public space / Ruang publik",
+    "address": "Komplek Balai Kota Semarang, Jl. Pemuda No. 148, Sekayu, Kec. Semarang Tengah, Kota Semarang",
+    "district": "Semarang Tengah",
+    "hours": "Senin–Jumat (jam kerja pemerintahan)",
+    "priceRange": "Gratis",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Pemerintah Kota Semarang",
+        "url": "https://semarangkota.go.id"
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari situs resmi",
+      "note": "Fasilitas indoor Pemkot Semarang untuk pelajar, mahasiswa, dan komunitas mengakses internet dan belajar."
+    }
+  },
+  {
+    "id": "SPT050",
+    "name": "Peacockoffie Gombel",
+    "category": "Coffee shop",
+    "address": "Jl. Gombel Lama No. 11, Tinjomoyo, Kec. Banyumanik, Kota Semarang",
+    "district": "Banyumanik",
+    "hours": "Setiap hari 24 jam",
+    "priceRange": "Rp25.000–Rp60.000",
+    "wifi": "Tersedia",
+    "powerOutlets": "Tersedia",
+    "coordinates": null,
+    "rating": null,
+    "reviewCount": null,
+    "photo": null,
+    "photoCredit": null,
+    "sources": [
+      {
+        "name": "Rumah123 & AsliSemarang",
+        "url": null
+      }
+    ],
+    "verification": {
+      "status": "Terverifikasi dari media lokal",
+      "note": "Suasana asri dan tenang di Semarang Atas, buka 24 jam."
+    }
   }
 ]

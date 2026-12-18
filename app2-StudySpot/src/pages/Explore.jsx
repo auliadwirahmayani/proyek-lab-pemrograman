@@ -18,7 +18,7 @@ const facilityOptions = [
 function knownFacility(value) {
   return typeof value === 'string'
     && value.trim() !== ''
-    && !/belum (ditemukan|diketahui|tersedia)|tidak diketahui/i.test(value)
+    && !/belum (ditemukan|diketahui|tersedia)|tidak (diketahui|tersedia)/i.test(value)
 }
 
 function priceBoundary(place, side = 'low') {

@@ -219,10 +219,16 @@ function App() {
             {submittedQuery && <p className="results-summary">Hasil untuk “{submittedQuery}” · {filteredPlaces.length} tempat</p>}
             {filteredPlaces.length > 0 ? (
               <div className="place-grid">
-                {filteredPlaces.map((place, index) => <PlaceCard key={place.id} place={place} index={index} />)}
+                {filteredPlaces.slice(0, 3).map((place, index) => <PlaceCard key={place.id} place={place} index={index} />)}
               </div>
             ) : (
               <p className="empty-results">Belum ada tempat yang cocok. Coba nama tempat, kecamatan, atau lokasi lain.</p>
+            )}
+            {filteredPlaces.length > 3 && (
+              <p className="data-note">
+                Menampilkan 3 dari {filteredPlaces.length} tempat.{' '}
+                <a href="#/explore" style={{ textDecoration: 'underline' }}>Lihat semua di halaman Jelajahi →</a>
+              </p>
             )}
             <p className="data-note">Informasi awal dari sumber yang tercantum di tiap detail. Mohon verifikasi ulang sebelum berkunjung.</p>
           </section>
